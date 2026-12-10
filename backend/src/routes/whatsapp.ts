@@ -58,6 +58,39 @@ function isValidMetaSignature(req: import('express').Request): boolean {
   return crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected));
 }
 
+// Hands the untouched Meta payload (with Meta's signature) to SafeGuard, which verifies it with the same app
+// secret. Returns true when SafeGuard owns the conversation. Any failure means "not claimed", except that a
+// message which is clearly a safeguarding start gets a safety reply instead of reaching the marketing agent.
+async function offerToSafeguard(req: Request): Promise<boolean> {
+  const url = env.whatsapp.safeguardUrl;
+  if (!url || url === 'off' || env.mockMode) return false;
+  const raw: Buffer | undefined = (req as any).rawBody;
+  const sig = req.get('x-hub-signature-256');
+  if (!raw || !sig) return false;
+  const text: string = req.body?.entry?.[0]?.changes?.[0]?.value?.messages?.[0]?.text?.body ?? '';
+  const isStart = /^\s*(safe\s?guard|speak\s?up)\b/i.test(text);
+  try {
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-hub-signature-256': sig },
+      body: new Uint8Array(raw),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (r.ok) {
+      const j = (await r.json().catch(() => ({}))) as { claimed?: boolean };
+      if (j.claimed) return true;
+    }
+  } catch (e) {
+    console.error('[whatsapp:safeguard] forward failed', (e as Error).message);
+  }
+  if (isStart) {
+    const from = req.body?.entry?.[0]?.changes?.[0]?.value?.messages?.[0]?.from as string | undefined;
+    if (from) await sendWhatsAppMessage(from, 'SafeGuard reporting is temporarily unavailable. If someone is in danger now, call 112. Please try again later or tell a trusted adult at school.').catch(() => {});
+    return true;
+  }
+  return false;
+}
+
 // Step 2: Meta POSTs every inbound message (and delivery/read receipts) here.
 // This is the single ingestion point for tenant intake, guarantor consent
 // replies, rent-reminder replies, and maintenance reports.
@@ -92,6 +125,10 @@ whatsappRouter.post('/webhooks/whatsapp', async (req, res) => {
 
     const message = change?.messages?.[0];
     if (!message) return; // status/receipt callback, not a message
+
+    // SafeGuard first. Safeguarding reports must never be logged, stored or answered here, so if SafeGuard
+    // claims the message we stop before the inbound log line below.
+    if (await offerToSafeguard(req)) return;
 
     const from = message.from as string;
     const body = message.text?.body ?? `[${message.type}]`;

@@ -70,6 +70,10 @@ export const env = {
     metaPhoneNumberId: process.env.META_WHATSAPP_PHONE_NUMBER_ID,
     metaVerifyToken: process.env.META_WEBHOOK_VERIFY_TOKEN ?? 'change-me-verify-token',
     metaAppSecret: process.env.META_APP_SECRET,
+    // SafeGuard (school safeguarding system) shares this number. Every inbound message is offered to it first;
+    // it claims only conversations that start with SAFEGUARD or SPEAK UP and stays silent otherwise.
+    // Set SAFEGUARD_WA_URL=off to stop forwarding.
+    safeguardUrl: process.env.SAFEGUARD_WA_URL ?? 'https://safeguard-api.john-180.workers.dev/wa',
     // Meta Graph API version for outbound sends. Bump deliberately — a new
     // version can change payload/field shapes.
     graphVersion: process.env.WA_GRAPH_VERSION ?? 'v23.0',
