@@ -40,7 +40,7 @@ export default function Login({ meta, onDone }: { meta: Meta | null; onDone: () 
   return (
     <div className="flex min-h-screen flex-col justify-center px-6 py-8">
       <div className="mb-6 text-center">
-        <img src="/icons/icon-192.png" alt="" className="mx-auto mb-3 h-16 w-16 rounded-2xl" />
+        <img src={`${import.meta.env.BASE_URL}icons/icon-192.png`} alt="" className="mx-auto mb-3 h-16 w-16 rounded-2xl" />
         <h1 className="text-2xl font-extrabold">{t('login.title')}</h1>
         <p className="mt-1 text-sm text-[#5f6f63]">{t('app.tagline')}</p>
       </div>
