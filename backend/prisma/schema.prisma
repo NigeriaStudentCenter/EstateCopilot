@@ -1016,3 +1016,119 @@ model PushDevice {
 
   @@index([role, accountId])
 }
+
+// ---- Poultry Care (farmer app): farmers, their flocks, AI health checks, and the vet directory ----
+// A farmer signs in with a phone number + WhatsApp code (same code store as artisans). Vets register themselves with a
+// Veterinary Council of Nigeria licence number and are only shown to farmers once staff have checked it (status ACTIVE).
+model Farmer {
+  id           String       @id @default(cuid())
+  phone        String       @unique
+  name         String
+  state        String
+  lga          String
+  language     String       @default("en") // en | ha | yo | ig | pcm
+  createdAt    DateTime     @default(now())
+  lastActiveAt DateTime     @default(now())
+  flocks       Flock[]
+  checks       FarmCheck[]
+  vetContacts  VetContact[]
+  supplyRequests FarmSupplyRequest[]
+}
+
+model Flock {
+  id         String      @id @default(cuid())
+  farmerId   String
+  farmer     Farmer      @relation(fields: [farmerId], references: [id], onDelete: Cascade)
+  name       String
+  kind       String // BROILER | LAYER | LOCAL | TURKEY | DUCK | OTHER
+  birds      Int
+  hatchedOn  DateTime?
+  house      String? // DEEP_LITTER | CAGE | FREE_RANGE | SEMI
+  createdAt  DateTime    @default(now())
+  archivedAt DateTime?
+  checks     FarmCheck[]
+
+  @@index([farmerId, archivedAt])
+}
+
+model FarmCheck {
+  id         String   @id @default(cuid())
+  farmerId   String
+  farmer     Farmer   @relation(fields: [farmerId], references: [id], onDelete: Cascade)
+  flockId    String?
+  flock      Flock?   @relation(fields: [flockId], references: [id], onDelete: SetNull)
+  note       String?
+  signs      String[]
+  sick       Int?
+  dead24h    Int?
+  photoKeys  String[]
+  outcome    String // DIAGNOSED | NEEDS_MORE_INFO | NOT_POULTRY
+  confidence String // LOW | MEDIUM (never HIGH)
+  level      String // NORMAL | CAUTION | STOP
+  result     Json
+  model      String
+  createdAt  DateTime @default(now())
+
+  @@index([farmerId, createdAt])
+}
+
+model Vet {
+  id          String       @id @default(cuid())
+  phone       String       @unique
+  name        String
+  clinic      String?
+  licenceNo   String // Veterinary Council of Nigeria registration number, checked by staff
+  state       String
+  lga         String
+  town        String?
+  address     String?
+  whatsapp    String?
+  services    String[] // POULTRY | LIVESTOCK | PETS | LAB | FARM_VISITS
+  emergency   Boolean      @default(false) // takes emergency calls
+  status      String       @default("PENDING") // PENDING | ACTIVE | SUSPENDED | REJECTED
+  staffNote   String?
+  verifiedAt  DateTime?
+  submittedAt DateTime     @default(now())
+  contacts    VetContact[]
+
+  @@index([state, status])
+}
+
+model VetContact {
+  id        String   @id @default(cuid())
+  vetId     String
+  vet       Vet      @relation(fields: [vetId], references: [id], onDelete: Cascade)
+  farmerId  String
+  farmer    Farmer   @relation(fields: [farmerId], references: [id], onDelete: Cascade)
+  channel   String // CALL | WHATSAPP
+  createdAt DateTime @default(now())
+
+  @@index([vetId, createdAt])
+}
+
+// Where to report suspected bird flu or mass deaths, per state. Entered and checked by staff; never guessed.
+model StateVetOffice {
+  id         String    @id @default(cuid())
+  state      String
+  name       String
+  phone      String?
+  email      String?
+  address    String?
+  source     String? // where staff got it (call, letter, website)
+  verifiedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@unique([state, name])
+}
+
+// A feed / equipment request sent to nearby suppliers through Kolo (trade POULTRY). Medicines are never requested here.
+model FarmSupplyRequest {
+  id              String   @id @default(cuid())
+  farmerId        String
+  farmer          Farmer   @relation(fields: [farmerId], references: [id], onDelete: Cascade)
+  supplyRequestId String? // Kolo's id, null when Kolo was not reachable and only the WhatsApp desk was used
+  items           Json
+  createdAt       DateTime @default(now())
+
+  @@index([farmerId, createdAt])
+}
