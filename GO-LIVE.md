@@ -119,6 +119,14 @@ No Paystack secret key or Plan code needed.
 
 - Set `VITE_WALKTHROUGH_VIDEO_URL` in `marketing/.env.production` to a YouTube/Vimeo watch URL or a direct `.mp4`. Until then the homepage shows a "video coming soon" card.
 
+## 8. Poultry Care (farmer app, optional)
+
+- Backend: `FARM_CARE_MODE` = `off` (default: every farm route 404s) | `beta` (only the phones in `FARM_BETA_PHONES`, comma-separated) | `live` (everyone). `FARM_VET_SIGNUP=false` closes vet sign-up while the app is off. `FARM_DAILY_LIMIT` (default 15 photo checks per farmer per day). Uses `ANTHROPIC_API_KEY` and `DIAGNOSE_MODEL`.
+- **Medicine list:** `backend/src/lib/poultryFormulary.ts` holds every medicine name, dose and waiting time the app can show (the AI never writes them). A veterinarian must confirm that file, then set `FARM_FORMULARY_REVIEWED=true`. Until then, in `live` mode medicine names show but doses are withheld (`beta` shows doses to the testers).
+- Front end: `farm-portal/` deploys to its own static web app (`.github/workflows/deploy-farm.yml`; secret `AZURE_SWA_TOKEN_FARM`).
+- Staff: open `<portal>/#/staff` and type `ADMIN_API_KEY` to check vets' VCN licence numbers and enter each state's veterinary office (only what staff have confirmed).
+- Kolo: the POULTRY supply trade stays hidden from shops until `SUPPLY_TRADES_VISIBLE` lists it.
+
 ## Pilot go / no-go checklist
 
 - [ ] Postgres provisioned, `prisma migrate deploy` applied

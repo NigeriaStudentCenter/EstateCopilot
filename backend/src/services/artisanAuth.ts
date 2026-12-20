@@ -20,7 +20,10 @@ export function signArtisanToken(payload: ArtisanTokenPayload): string {
 }
 
 export function verifyArtisanToken(token: string): ArtisanTokenPayload {
-  return jwt.verify(token, env.artisanAuth.jwtSecret) as ArtisanTokenPayload;
+  const p = jwt.verify(token, env.artisanAuth.jwtSecret) as ArtisanTokenPayload & { role?: string };
+  // The farmer app (Poultry Care) signs its tokens with this same secret, tagged role "farmer". They must never open artisan routes.
+  if (!p.artisanId || (p.role && p.role !== 'artisan')) throw new Error('Not an artisan token');
+  return p;
 }
 
 // ---- OTP store ----

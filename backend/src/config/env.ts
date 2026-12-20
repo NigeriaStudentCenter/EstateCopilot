@@ -16,6 +16,16 @@ export const env = {
     // The WhatsApp number that receives parts requests until suppliers are connected through the Kolo partner app.
     tradeDeskWhatsapp: (process.env.TRADE_DESK_WHATSAPP ?? '2348074932438').replace(/\D/g, ''),
   },
+  // Poultry Care (farmer app). off = every farm route 404s (except vet sign-up when FARM_VET_SIGNUP is not "false"); beta = only the
+  // phones in FARM_BETA_PHONES; live = everyone. Starts OFF so it can be deployed before a vet has reviewed the advice.
+  farm: {
+    mode: (process.env.FARM_CARE_MODE ?? 'off').trim().toLowerCase(),
+    betaPhones: (process.env.FARM_BETA_PHONES ?? '').split(',').map((x) => x.trim()).filter(Boolean),
+    vetSignup: process.env.FARM_VET_SIGNUP !== 'false',
+    dailyLimit: Number(process.env.FARM_DAILY_LIMIT ?? 15), // photo checks per farmer per 24h (cost guard)
+    // A veterinarian has confirmed the medicine list (lib/poultryFormulary.ts). While this is not "true" and the mode is live, medicine names are shown but doses are withheld.
+    formularyReviewed: process.env.FARM_FORMULARY_REVIEWED === 'true',
+  },
   solar: {
     // Label scans per artisan per 24h (each one is a vision-model call, so this is a cost guard).
     scanDailyLimit: Number(process.env.SOLAR_SCAN_DAILY_LIMIT ?? 60),
