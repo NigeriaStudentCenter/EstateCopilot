@@ -9,6 +9,7 @@ import { requireArtisanAuth, type ArtisanAuthedRequest } from './artisan.js';
 import { mockArtisans } from '../lib/mockArtisans.js';
 import { putPrivateDoc } from '../lib/blobStorage.js';
 import { runPlumbingDiagnosis, DiagnosisUnavailable, type Diagnosis } from '../lib/plumbingDiagnosis.js';
+import { translateDiagnosis, isDiagnosisLang, type DiagnosisText } from '../lib/diagnosisTranslate.js';
 import { vehicleSchema, clientSchema, type Vehicle, type Client } from '../lib/diagnosisSchema.js';
 import { TRADE_IDS, tradeConfig, tradeAccess, parseTrade, isDiagnosisTrade, type TradeRollout } from '../lib/diagnosisTrades/index.js';
 import { supplyConfigured, getCatalogue, rateSupplyRequest, createSupplyRequest, getSupplyRequest, acceptSupplyQuote, cancelSupplyRequest, confirmSupplyOrder, disputeSupplyOrder, externalRefFor, SupplyError, type SupplyRequestView } from '../lib/supplyClient.js';
@@ -41,7 +42,7 @@ const mockStore: StoredDiagnosis[] = [];
 // ratings all reuse the diagnosis flow. It does not count toward the daily photo-diagnosis limit.
 const MATERIALS_MODEL = 'materials-list';
 
-const full = (d: StoredDiagnosis) => ({ id: d.id, trade: d.trade ?? 'PLUMBING', createdAt: d.createdAt.toISOString(), note: d.note, photoCount: d.photoKeys.length, partsRequestedAt: d.partsRequestedAt?.toISOString() ?? null, supplyRequestId: d.supplyRequestId ?? null, materials: d.model === MATERIALS_MODEL, ...d.result });
+const full = (d: StoredDiagnosis) => ({ id: d.id, trade: d.trade ?? 'PLUMBING', createdAt: d.createdAt.toISOString(), note: d.note, photoCount: d.photoKeys.length, partsRequestedAt: d.partsRequestedAt?.toISOString() ?? null, supplyRequestId: d.supplyRequestId ?? null, materials: d.model === MATERIALS_MODEL, ...d.result, translations: undefined });
 const card = (d: StoredDiagnosis) => ({
   id: d.id,
   trade: d.trade ?? 'PLUMBING',
@@ -193,6 +194,38 @@ artisanDiagnoseRouter.get('/artisan/me/diagnoses/:id', requireArtisanAuth, async
   const d = await loadMine(req.artisan!.artisanId, req.params.id);
   if (!d) return res.status(404).json({ error: 'Diagnosis not found' });
   res.json(full(d));
+});
+
+// ---- the same diagnosis in Hausa, Yoruba or Igbo ----------------------------
+// Translated when first asked for and kept with the diagnosis, so each one is paid for once per language.
+type Translated = Diagnosis & { translations?: Record<string, DiagnosisText> };
+const translating = new Map<string, Promise<DiagnosisText>>();
+
+artisanDiagnoseRouter.post('/artisan/me/diagnoses/:id/translate', requireArtisanAuth, async (req: ArtisanAuthedRequest, res) => {
+  const lang: unknown = req.body?.lang;
+  if (!isDiagnosisLang(lang)) return res.status(400).json({ error: 'Unknown language.' });
+  const d = await loadMine(req.artisan!.artisanId, req.params.id);
+  if (!d) return res.status(404).json({ error: 'Diagnosis not found' });
+  const saved = (d.result as Translated).translations?.[lang];
+  if (saved) return res.json({ lang, text: saved });
+  const key = `${d.id}:${lang}`;
+  try {
+    let job = translating.get(key);
+    if (!job) {
+      job = translateDiagnosis(d.result, lang).then(async (text) => {
+        const latest = (await loadMine(d.artisanId, d.id)) ?? d; // another language may have been saved meanwhile
+        const result: Translated = { ...latest.result, translations: { ...(latest.result as Translated).translations, [lang]: text } };
+        if (env.mockMode) latest.result = result;
+        else await prisma.artisanDiagnosis.update({ where: { id: d.id }, data: { result: result as unknown as Prisma.InputJsonValue } });
+        return text;
+      }).finally(() => translating.delete(key));
+      translating.set(key, job);
+    }
+    res.json({ lang, text: await job });
+  } catch (e) {
+    if (!(e instanceof DiagnosisUnavailable)) console.error('[diagnose] translation', e);
+    res.status(503).json({ error: 'The translation did not come through. The answer is shown in English.' });
+  }
 });
 
 // ---- send the parts list to the trade desk on WhatsApp ----------------------

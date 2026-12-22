@@ -185,6 +185,7 @@ export const api = {
     request<{ id: string; message: string; whatsappUrl: string; tradeDesk: string; supply: { requestId: string; suppliersAlerted: number; escalated: boolean } | null }>('/api/artisan/me/materials-request', { method: 'POST', body: JSON.stringify({ trade: 'BUILDING', title, items }) }),
   diagnoses: () => request<DiagnosisCard[]>('/api/artisan/me/diagnoses'),
   diagnosis: (id: string) => request<Diagnosis>(`/api/artisan/me/diagnoses/${id}`),
+  translateDiagnosis: (id: string, lang: string) => request<{ lang: string; text: Partial<Diagnosis> }>(`/api/artisan/me/diagnoses/${id}/translate`, { method: 'POST', body: JSON.stringify({ lang }) }),
   partsRequest: (id: string, parts?: DiagnosisPart[], confirmedChecks?: boolean) =>
     request<{ message: string; whatsappUrl: string; tradeDesk: string; parts: DiagnosisPart[]; supply: { requestId: string; suppliersAlerted: number; escalated: boolean } | null }>(`/api/artisan/me/diagnoses/${id}/parts-request`, {
       method: 'POST',

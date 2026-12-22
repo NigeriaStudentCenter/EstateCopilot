@@ -1024,5 +1024,10 @@
  "Panels are live whenever there is light, and batteries hold huge energy. Shut down in order (loads, inverter, battery breaker, PV isolator) and prove dead with a DC-rated meter. No help is given for fires, swollen or hot batteries, opening battery packs or inverters, the meter or supply side, grid-tie, or high voltage. You stay responsible for safe work that follows the manufacturer and the regulations.": "Panel nwere ọkụ mgbe ọ bụla ìhè dị, batrị nwekwara ike dị ukwuu. Gbanyụọ n'usoro (ibu, inverter, breaker batrị, PV isolator) ma jiri mita DC gosi na ọ nwụọla. Enyeghị enyemaka maka ọkụ ọgbụgba, batrị zara aza ma ọ bụ na-ekpo ọkụ, imeghe ngwugwu batrị ma ọ bụ inverter, mita ma ọ bụ akụkụ nnyefe ọkụ, grid-tie, ma ọ bụ voltaji dị elu. Ọ bụ gị ga-ahụ maka ọrụ dị nchebe nke na-eso onye mere ya na iwu.",
  "e.g. nuts, hair dye (PPD), latex": "dịka ahụekere, agba ntutu (PPD), latex",
  "e.g. Emeka, Yaba Sparks": "dịka Emeka, Yaba Sparks",
- "e.g. 1HGCM82633A004352": "dịka 1HGCM82633A004352"
+ "e.g. 1HGCM82633A004352": "dịka 1HGCM82633A004352",
+ "Translating the answer into your language…": "A na-asụgharị azịza ahụ n'asụsụ gị…",
+ "The translation did not come through. The answer is shown in English.": "Nsụgharị ahụ abịaghị. E gosiri azịza ahụ n'asụsụ Bekee.",
+ "This translation was made by AI. Where it differs from the English, follow the English.": "Ọ bụ AI mere nsụgharị a. Ebe ọ dị iche na Bekee, soro Bekee.",
+ "Show the translation": "Gosi nsụgharị ahụ",
+ "Show English": "Gosi Bekee"
 }

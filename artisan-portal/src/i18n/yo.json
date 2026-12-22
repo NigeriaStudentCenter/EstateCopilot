@@ -1024,5 +1024,10 @@
  "Panels are live whenever there is light, and batteries hold huge energy. Shut down in order (loads, inverter, battery breaker, PV isolator) and prove dead with a DC-rated meter. No help is given for fires, swollen or hot batteries, opening battery packs or inverters, the meter or supply side, grid-tie, or high voltage. You stay responsible for safe work that follows the manufacturer and the regulations.": "Pánẹ́ẹ̀lì ní iná nígbàkigbà tí ìmọ́lẹ̀ bá wà, bátìrì sì ní agbára púpọ̀ gan-an. Pa wọ́n ní ìtẹ̀léǹtẹ̀lé (ohun èlò, inverter, breaker bátìrì, PV isolator) kí o sì fi mítà DC fihàn pé kò sí iná. A kò fúnni ní ìrànwọ́ fún iná jíjó, bátìrì tó wú tàbí gbóná, ṣíṣí àpótí bátìrì tàbí inverter, mítà tàbí apá ìpèsè iná, grid-tie, tàbí iná alágbára gíga. Ìwọ ni o ni ojúṣe iṣẹ́ àìléwu tí ó tẹ̀lé olùṣe àti òfin.",
  "e.g. nuts, hair dye (PPD), latex": "bí àpẹẹrẹ ẹ̀pà, aró irun (PPD), latex",
  "e.g. Emeka, Yaba Sparks": "bí àpẹẹrẹ Emeka, Yaba Sparks",
- "e.g. 1HGCM82633A004352": "bí àpẹẹrẹ 1HGCM82633A004352"
+ "e.g. 1HGCM82633A004352": "bí àpẹẹrẹ 1HGCM82633A004352",
+ "Translating the answer into your language…": "A ń túmọ̀ ìdáhùn sí èdè rẹ…",
+ "The translation did not come through. The answer is shown in English.": "Ìtumọ̀ kò dé. A fi ìdáhùn hàn ní èdè Gẹ̀ẹ́sì.",
+ "This translation was made by AI. Where it differs from the English, follow the English.": "AI ni ó ṣe ìtumọ̀ yìí. Níbi tí ó bá yàtọ̀ sí èdè Gẹ̀ẹ́sì, tẹ̀lé ti Gẹ̀ẹ́sì.",
+ "Show the translation": "Fi ìtumọ̀ hàn",
+ "Show English": "Fi èdè Gẹ̀ẹ́sì hàn"
 }

@@ -31,6 +31,7 @@ function children(c: unknown): unknown {
 
 export function localise<P>(type: unknown, props: P): P {
   if (!active() || !props || (typeof type !== 'string' && type !== Fragment)) return props;
+  if ((props as Record<string, unknown>).translate === 'no') return props; // the HTML way to say "leave this in English"
   const next = { ...(props as Record<string, unknown>) };
   // an <option> with no value of its own sends its text: keep sending the English
   if (type === 'option' && next.value === undefined && typeof next.children === 'string') next.value = next.children;
