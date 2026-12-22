@@ -5,6 +5,7 @@ import { loadList, loadOne, saveList, saveOne } from '../lib/diagnoseCache';
 import BeautyForm, { BEAUTY_CONSENT, BEAUTY_TERMS, clientFromDraft, emptyClient, type ClientDraft } from './BeautyForm';
 import VehicleForm, { AUTO_TERMS, emptyVehicle, vehicleFromDraft, type VehicleDraft } from './VehicleForm';
 import { Button, Card, Field, Screen, input } from '../lib/ui';
+import { lang } from '../i18n/core';
 
 const MAX_PHOTOS = 3;
 type Photo = { file: File; url: string };
@@ -230,6 +231,25 @@ function Pill({ children, tone }: { children: React.ReactNode; tone: 'good' | 'w
   return <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${c}`}>{children}</span>;
 }
 
+function useTranslation(d: Diagnosis) {
+  const [text, setText] = React.useState<Partial<Diagnosis> | null>(null);
+  const [state, setState] = React.useState<'' | 'loading' | 'failed'>('');
+  const [attempt, setAttempt] = React.useState(0);
+  React.useEffect(() => {
+    setText(null);
+    setState('');
+    if (!lang || d.materials) return;
+    let live = true;
+    setState('loading');
+    api.translateDiagnosis(d.id, lang).then(
+      (r) => { if (live) { setText(r.text); setState(''); } },
+      () => { if (live) setState('failed'); },
+    );
+    return () => { live = false; };
+  }, [d.id, d.materials, attempt]);
+  return { text, state, retry: () => setAttempt((n) => n + 1) };
+}
+
 function Result({ d, me, flash, onNew, onRetry, onSent }: { d: Diagnosis; me: Me; flash: (t: string) => void; onNew: () => void; onRetry: () => void; onSent: () => void }) {
   void me;
   const [sel, setSel] = React.useState(() => d.parts.map((p) => ({ on: !p.critical, qty: p.qty })));
@@ -239,6 +259,12 @@ function Result({ d, me, flash, onNew, onRetry, onSent }: { d: Diagnosis; me: Me
   const [sending, setSending] = React.useState(false);
   const [showQuotes, setShowQuotes] = React.useState(!!d.supplyRequestId);
   const stop = d.safety.level === 'STOP';
+  // The answer in the reader's language. `view` is only what is shown: parts are still sent from `d`, in English.
+  const translation = useTranslation(d);
+  const [english, setEnglish] = React.useState(false);
+  const view: Diagnosis = translation.text && !english ? { ...d, ...translation.text } : d;
+  // under each safety line, the English it was translated from
+  const original = (shown: string, source?: string) => (source && source !== shown ? <span translate="no" className="mt-0.5 block text-xs font-normal opacity-70">{source}</span> : null);
 
   const gateOk = () => (d.verifyFirst?.length ?? 0) === 0 || !chosen().some((p) => p.gated) || checked.every(Boolean);
   const chosen = (): DiagnosisPart[] => d.parts.map((p, i) => ({ ...p, qty: sel[i].qty })).filter((_, i) => sel[i].on);
@@ -267,12 +293,17 @@ function Result({ d, me, flash, onNew, onRetry, onSent }: { d: Diagnosis; me: Me
 
   return (
     <Screen title={d.materials ? 'Materials list' : d.trade === 'BEAUTY' && d.outcome === 'DIAGNOSED' ? 'Consultation notes' : d.outcome === 'DIAGNOSED' ? 'Diagnosis' : d.outcome === 'NEEDS_MORE_PHOTOS' ? 'Need a clearer look' : d.outcome === 'NOT_ELECTRICAL' ? 'Not an electrical fault' : d.outcome === 'NOT_CARPENTRY' ? 'Not a carpentry fault' : d.outcome === 'NOT_SOLAR' ? 'Not a solar or inverter fault' : d.outcome === 'NOT_BUILDING' ? 'Not a building fault' : d.outcome === 'NOT_HVAC' ? 'Not an AC or refrigeration fault' : d.outcome === 'NOT_AUTOMOTIVE' ? 'Not a vehicle fault' : d.outcome === 'NOT_BEAUTY' ? 'Not skin, hair or nails' : 'Not a plumbing fault'}>
+      {translation.state === 'loading' && <p role="status" className="mb-3 rounded-xl bg-black/5 p-3 text-sm">Translating the answer into your language…</p>}
+      {translation.state === 'failed' && <p className="mb-3 rounded-xl bg-black/5 p-3 text-sm">The translation did not come through. The answer is shown in English. <button onClick={translation.retry} className="font-semibold text-ochre-600 underline">Try again</button></p>}
+      {translation.text && (
+        <p className="mb-3 rounded-xl bg-black/5 p-3 text-xs">This translation was made by AI. Where it differs from the English, follow the English. <button onClick={() => setEnglish((v) => !v)} className="font-semibold text-ochre-600 underline">{english ? 'Show the translation' : 'Show English'}</button></p>
+      )}
       {d.referral === 'URGENT' && <div role="alert" className="mb-3 rounded-2xl bg-red-700 p-4 text-white"><p className="text-lg font-extrabold">⚕️ See a doctor</p><p className="mt-1 text-sm">This needs medical attention, not a beauty treatment. Do not treat it.</p></div>}
       {d.referral === 'ROUTINE' && <div role="alert" className="mb-3 rounded-2xl bg-ochre-500 p-4 text-white"><p className="text-lg font-extrabold">⚕️ Refer before you treat</p><p className="mt-1 text-sm">Send the client to a doctor, dermatologist or podiatrist first.</p></div>}
       {(d.scores?.length ?? 0) > 0 && d.referral !== 'URGENT' && (
         <Card className="mb-3 p-4">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#6d7a73]">What the photo suggests (0 none, 10 severe)</p>
-          {d.scores!.map((sc, i) => (
+          {view.scores!.map((sc, i) => (
             <div key={i} className="mb-2">
               <div className="flex items-baseline justify-between text-sm"><span className="font-semibold">{sc.name}</span><span className="font-bold">{sc.score}/10</span></div>
               <div className="mt-1 h-2 overflow-hidden rounded-full bg-black/5"><div className={`h-full rounded-full ${sc.score >= 7 ? 'bg-red-600' : sc.score >= 4 ? 'bg-ochre-500' : 'bg-moss-600'}`} style={{ width: `${Math.min(100, sc.score * 10)}%` }} /></div>
@@ -289,7 +320,7 @@ function Result({ d, me, flash, onNew, onRetry, onSent }: { d: Diagnosis; me: Me
       {d.safety.level !== 'NORMAL' && (
         <div role="alert" className={`mb-3 rounded-2xl border p-4 text-sm ${stop ? 'border-red-300 bg-red-50 text-red-900' : 'border-ochre-100 bg-ochre-50 text-ochre-700'}`}>
           <b className="block text-base">{stop ? '⛔ Stop. This needs a qualified person.' : '⚠️ Take care'}</b>
-          {d.safety.warnings.map((w, i) => <p key={i} className="mt-1">{w}</p>)}
+          {view.safety.warnings.map((w, i) => <p key={i} className="mt-1">{w}{original(w, d.safety.warnings[i])}</p>)}
           {stop && <p className="mt-2 font-semibold">No repair steps are given for this job. Make the area safe and call a qualified, supervised professional.</p>}
         </div>
       )}
@@ -297,7 +328,7 @@ function Result({ d, me, flash, onNew, onRetry, onSent }: { d: Diagnosis; me: Me
       {d.immediateAction && (
         <Card className="mb-3 border-ochre-500/40 bg-ochre-50 p-4">
           <div className="text-xs font-semibold uppercase tracking-wide text-ochre-700">Do this first</div>
-          <p className="mt-1 text-sm font-semibold text-ochre-700">{d.immediateAction}</p>
+          <p className="mt-1 text-sm font-semibold text-ochre-700">{view.immediateAction}{original(view.immediateAction ?? '', d.immediateAction)}</p>
         </Card>
       )}
 
@@ -308,15 +339,15 @@ function Result({ d, me, flash, onNew, onRetry, onSent }: { d: Diagnosis; me: Me
           {d.urgency === 'SOON' && <Pill tone="warn">Fix soon</Pill>}
           {d.estimatedMinutes && <Pill tone="neutral">~{d.estimatedMinutes} min</Pill>}
         </div>
-        <p className="text-[15px] font-semibold">{d.summary}</p>
+        <p className="text-[15px] font-semibold">{view.summary}</p>
         {d.outcome === 'DIAGNOSED' && !d.materials && (
           <dl className="mt-2 space-y-1 text-sm text-[#42504a]">
-            <div><dt className="inline font-semibold">What: </dt><dd className="inline">{d.fixture}{d.material ? ` (${d.material})` : ''}</dd></div>
-            <div><dt className="inline font-semibold">Fault: </dt><dd className="inline">{d.defect}</dd></div>
+            <div><dt className="inline font-semibold">What: </dt><dd className="inline">{view.fixture}{view.material ? ` (${view.material})` : ''}</dd></div>
+            <div><dt className="inline font-semibold">Fault: </dt><dd className="inline">{view.defect}</dd></div>
           </dl>
         )}
         {d.confidence !== 'HIGH' && d.alternativeCauses.length > 0 && (
-          <p className="mt-2 text-sm text-[#42504a]"><b>It could also be:</b> {d.alternativeCauses.join('; ')}. Check on site before you buy parts.</p>
+          <p className="mt-2 text-sm text-[#42504a]"><b>It could also be:</b> {view.alternativeCauses.join('; ')}. Check on site before you buy parts.</p>
         )}
         {d.summaryPidgin && (
           <button onClick={() => setPidgin((v) => !v)} className="mt-2 text-xs font-semibold text-ochre-600 underline">{pidgin ? 'Hide Pidgin' : 'Explain in Pidgin'}</button>
@@ -327,7 +358,7 @@ function Result({ d, me, flash, onNew, onRetry, onSent }: { d: Diagnosis; me: Me
       {d.outcome === 'NEEDS_MORE_PHOTOS' && (
         <Card className="mb-3 p-4">
           <div className="text-xs font-semibold uppercase tracking-wide text-[#6d7a73]">Please add</div>
-          <ul className="mt-1 list-disc space-y-1 pl-5 text-sm">{d.photoRequests.map((r, i) => <li key={i}>{r}</li>)}</ul>
+          <ul className="mt-1 list-disc space-y-1 pl-5 text-sm">{view.photoRequests.map((r, i) => <li key={i}>{r}</li>)}</ul>
           <div className="mt-3"><Button onClick={onRetry}>Take the photos and try again</Button></div>
         </Card>
       )}
@@ -336,7 +367,7 @@ function Result({ d, me, flash, onNew, onRetry, onSent }: { d: Diagnosis; me: Me
         <>
           <h2 className="mb-1 mt-4 text-xs font-semibold uppercase tracking-wide text-[#6d7a73]">Parts to buy</h2>
           <Card className="mb-3 divide-y divide-black/5">
-            {d.parts.map((p, i) => (
+            {view.parts.map((p, i) => (
               <div key={i} className="flex items-center gap-3 p-3">
                 <input type="checkbox" className="h-5 w-5 accent-[#b4530e]" checked={sel[i].on} onChange={(e) => setSel((s) => s.map((x, j) => (j === i ? { ...x, on: e.target.checked } : x)))} disabled={!!p.critical} aria-label={`Include ${p.name}`} />
                 <div className="min-w-0 flex-1">
@@ -355,7 +386,7 @@ function Result({ d, me, flash, onNew, onRetry, onSent }: { d: Diagnosis; me: Me
             <Card className="mb-3 border-ochre-500/40 bg-ochre-50 p-3">
               <p className="text-sm font-semibold text-ochre-700">Check these before you buy a costly part</p>
               <p className="mb-1 text-xs text-ochre-700">A fault code points at a circuit, not always at a part. Tick each one when you have done it.</p>
-              {d.verifyFirst!.map((c, i) => <label key={i} className="flex items-start gap-2 py-1 text-sm"><input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-[#b4530e]" checked={checked[i]} onChange={(e) => setChecked((x) => x.map((v, j) => (j === i ? e.target.checked : v)))} />{c}</label>)}
+              {view.verifyFirst!.map((c, i) => <label key={i} className="flex items-start gap-2 py-1 text-sm"><input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-[#b4530e]" checked={checked[i]} onChange={(e) => setChecked((x) => x.map((v, j) => (j === i ? e.target.checked : v)))} /><span>{c}{original(c, d.verifyFirst![i])}</span></label>)}
             </Card>
           )}
           {!showQuotes && <Button onClick={() => void sendParts()} disabled={sending || !gateOk()}>{sending ? 'Sending…' : 'Get prices from suppliers'}</Button>}
@@ -368,27 +399,27 @@ function Result({ d, me, flash, onNew, onRetry, onSent }: { d: Diagnosis; me: Me
       {d.tools.length > 0 && (
         <>
           <h2 className="mb-1 mt-6 text-xs font-semibold uppercase tracking-wide text-[#6d7a73]">Tools</h2>
-          <Card className="mb-3 p-4"><ul className="list-disc space-y-1 pl-5 text-sm">{d.tools.map((t, i) => <li key={i}>{t}</li>)}</ul></Card>
+          <Card className="mb-3 p-4"><ul className="list-disc space-y-1 pl-5 text-sm">{view.tools.map((t, i) => <li key={i}>{t}</li>)}</ul></Card>
         </>
       )}
 
       {(d.checks?.length ?? 0) > 0 && (
         <>
           <h2 className="mb-1 mt-6 text-xs font-semibold uppercase tracking-wide text-[#6d7a73]">{d.trade === 'CARPENTRY' || d.trade === 'BUILDING' ? 'Measure first' : 'Tests to take'}</h2>
-          <Card className="mb-3 p-4"><ul className="list-disc space-y-1 pl-5 text-sm">{d.checks!.map((t, i) => <li key={i} className={t.startsWith('LIVE TEST') ? 'font-semibold text-ochre-700' : ''}>{t}</li>)}</ul></Card>
+          <Card className="mb-3 p-4"><ul className="list-disc space-y-1 pl-5 text-sm">{view.checks!.map((t, i) => <li key={i} className={t.startsWith('LIVE TEST') ? 'font-semibold text-ochre-700' : ''}>{t}{original(t, d.checks![i])}</li>)}</ul></Card>
         </>
       )}
 
       {d.steps.length > 0 && !acked && (
         <Card className="mb-3 mt-6 border-red-300 bg-red-50 p-4">
           <p className="text-sm font-semibold text-red-900">Before you see the steps, confirm:</p>
-          <label className="mt-2 flex items-start gap-2 text-sm text-red-900"><input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-[#b4530e]" checked={false} onChange={() => setAcked(true)} />{d.acknowledge![0]}</label>
+          <label className="mt-2 flex items-start gap-2 text-sm text-red-900"><input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-[#b4530e]" checked={false} onChange={() => setAcked(true)} /><span>{view.acknowledge![0]}{original(view.acknowledge![0], d.acknowledge![0])}</span></label>
         </Card>
       )}
       {d.steps.length > 0 && acked && (
         <>
           <h2 className="mb-1 mt-6 text-xs font-semibold uppercase tracking-wide text-[#6d7a73]">Steps</h2>
-          <Card className="mb-3 p-4"><ol className="list-decimal space-y-2 pl-5 text-sm">{d.steps.map((s, i) => <li key={i}>{s}</li>)}</ol></Card>
+          <Card className="mb-3 p-4"><ol className="list-decimal space-y-2 pl-5 text-sm">{view.steps.map((s, i) => <li key={i}>{s}{original(s, d.steps[i])}</li>)}</ol></Card>
         </>
       )}
 

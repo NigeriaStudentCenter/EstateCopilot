@@ -1024,5 +1024,10 @@
  "Panels are live whenever there is light, and batteries hold huge energy. Shut down in order (loads, inverter, battery breaker, PV isolator) and prove dead with a DC-rated meter. No help is given for fires, swollen or hot batteries, opening battery packs or inverters, the meter or supply side, grid-tie, or high voltage. You stay responsible for safe work that follows the manufacturer and the regulations.": "Fanaloli suna da wuta duk lokacin da akwai haske, batura kuma suna ɗauke da makamashi mai yawa. Kashe bi da bi (kaya, inverter, breaker na baturi, PV isolator) ka tabbatar babu wuta da mitar DC. Ba a ba da taimako ga gobara, batura da suka kumbura ko zafi, buɗe fakitin baturi ko inverter, mita ko ɓangaren samar da wuta, grid-tie, ko babban ƙarfin lantarki. Kai ne ke da alhakin aiki mai aminci bisa mai ƙerawa da dokoki.",
  "e.g. nuts, hair dye (PPD), latex": "misali gyaɗa, rinin gashi (PPD), latex",
  "e.g. Emeka, Yaba Sparks": "misali Emeka, Yaba Sparks",
- "e.g. 1HGCM82633A004352": "misali 1HGCM82633A004352"
+ "e.g. 1HGCM82633A004352": "misali 1HGCM82633A004352",
+ "Translating the answer into your language…": "Ana fassara amsar zuwa harshenka…",
+ "The translation did not come through. The answer is shown in English.": "Fassarar ba ta zo ba. An nuna amsar da Turanci.",
+ "This translation was made by AI. Where it differs from the English, follow the English.": "AI ne ya yi wannan fassarar. Idan ta bambanta da Turanci, bi Turancin.",
+ "Show the translation": "Nuna fassarar",
+ "Show English": "Nuna Turanci"
 }

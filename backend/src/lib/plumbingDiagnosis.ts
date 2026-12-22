@@ -111,6 +111,10 @@ export function applySafetyRules(d: Diagnosis, ctx: { trade?: DiagnosisTrade; no
 
 export class DiagnosisUnavailable extends Error {}
 
+// The safety rules above read English words, so the answer must be English whatever language the note is typed in.
+// Readers who want another language get a translation of the checked result (lib/diagnosisTranslate.ts).
+export const ENGLISH_RULE = '\n\nLANGUAGE: write every field in English, even when the note is in Hausa, Yoruba, Igbo, Pidgin or any other language (summaryPidgin is the one exception).';
+
 export async function runPlumbingDiagnosis(input: DiagnosisInput, fetchImpl: typeof fetch = fetch, catalogue: CatalogueEntry[] = []): Promise<{ diagnosis: Diagnosis; model: string }> {
   const trade: DiagnosisTrade = input.trade ?? 'PLUMBING';
   const cfg = tradeConfig(trade);
@@ -129,7 +133,7 @@ export async function runPlumbingDiagnosis(input: DiagnosisInput, fetchImpl: typ
     body: JSON.stringify({
       model,
       max_tokens: 2200,
-      system: cfg.system + cataloguePrompt(catalogue),
+      system: cfg.system + ENGLISH_RULE + cataloguePrompt(catalogue),
       tools: [catalogueTool(catalogue, trade)],
       tool_choice: { type: 'tool', name: BASE_TOOL.name },
       messages: [{ role: 'user', content: [...input.images.map((i) => ({ type: 'image', source: { type: 'base64', media_type: i.mediaType, data: i.base64 } })), { type: 'text', text }] }],
