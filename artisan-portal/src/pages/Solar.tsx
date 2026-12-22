@@ -1,3 +1,4 @@
+import { tr } from '../i18n/core';
 import React from 'react';
 import type { Me } from '../lib/api';
 import { Card, Screen, input } from '../lib/ui';
@@ -37,7 +38,7 @@ export default function Solar({ me, flash, embedded = false }: { me: Me; flash: 
     setProjects((ps) => [...ps, p]); setActiveId(p.id); setSub('load');
   }
   function remove() {
-    if (!window.confirm(`Delete "${project.name}"? This cannot be undone.`)) return;
+    if (!window.confirm(tr(`Delete "${project.name}"? This cannot be undone.`))) return;
     const rest = projects.filter((p) => p.id !== project.id);
     const next = rest.length ? rest : [newProject(region0, 'My first design')];
     setProjects(next); setActiveId(next[0].id);

@@ -1,3 +1,4 @@
+import { tr } from '../../i18n/core';
 import React from 'react';
 import { Card, input } from '../../lib/ui';
 import type { Proj } from './useProjects';
@@ -51,7 +52,7 @@ export function ProjectBar<T>({ projects, project, setActiveId, patch, add, remo
         <input className={input + ' !py-2 !text-sm'} aria-label="Customer name" placeholder="Customer" maxLength={60} value={project.customer} onChange={(e) => patch({ customer: e.target.value })} />
         <input className={input + ' !py-2 !text-sm'} aria-label={`${noun} name`} placeholder="Site / job name" maxLength={60} value={project.name} onChange={(e) => patch({ name: e.target.value })} />
       </div>
-      <p className="mt-1.5 text-[11px] text-[#8a948d]">Saved on this phone. <button className="underline" onClick={() => { if (window.confirm(`Delete "${project.name}"? This cannot be undone.`)) remove(); }}>Delete this {noun}</button></p>
+      <p className="mt-1.5 text-[11px] text-[#8a948d]">Saved on this phone. <button className="underline" onClick={() => { if (window.confirm(tr(`Delete "${project.name}"? This cannot be undone.`))) remove(); }}>Delete this {noun}</button></p>
     </Card>
   );
 }

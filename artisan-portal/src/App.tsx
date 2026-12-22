@@ -2,6 +2,7 @@ import React from 'react';
 import { api, ApiError, type Me, type StateDef, type TradeDef } from './lib/api';
 import { getToken, clearToken } from './lib/auth';
 import { Toast } from './lib/ui';
+import { DraftNote, LangPick } from './i18n/LangPick';
 import Login from './pages/Login';
 import Diagnose from './pages/Diagnose';
 import Home from './pages/Home';
@@ -89,6 +90,7 @@ export default function App() {
           <b className="text-sm">Artisans</b>
         </div>
         <div className="flex items-center gap-3">
+          <LangPick />
           {installEvt && !installed && (
             <button onClick={() => { void installEvt.prompt(); }} className="rounded-full bg-ochre-500 px-3 py-1 text-xs font-semibold text-white">Install app</button>
           )}
@@ -97,6 +99,7 @@ export default function App() {
           </button>
         </div>
       </header>
+      <DraftNote />
 
       {isIos() && !installed && tab === 'diagnose' && (
         <div className="mx-4 mb-3 rounded-xl border border-black/10 bg-black/5 p-3 text-xs text-[#42504a]">Install this app: tap the <b>Share</b> button, then <b>Add to Home Screen</b>.</div>
