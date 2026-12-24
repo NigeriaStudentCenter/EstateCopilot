@@ -1029,5 +1029,8 @@
  "The translation did not come through. The answer is shown in English.": "Nsụgharị ahụ abịaghị. E gosiri azịza ahụ n'asụsụ Bekee.",
  "This translation was made by AI. Where it differs from the English, follow the English.": "Ọ bụ AI mere nsụgharị a. Ebe ọ dị iche na Bekee, soro Bekee.",
  "Show the translation": "Gosi nsụgharị ahụ",
- "Show English": "Gosi Bekee"
+ "Show English": "Gosi Bekee",
+ "Listen": "Gee ntị",
+ "Stop the sound": "Kwụsị ụda ahụ",
+ "The sound did not play. Check your signal.": "Ụda ahụ adaghị. Lelee netwọk gị."
 }

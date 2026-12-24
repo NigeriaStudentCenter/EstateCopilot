@@ -1029,5 +1029,8 @@
  "The translation did not come through. The answer is shown in English.": "Fassarar ba ta zo ba. An nuna amsar da Turanci.",
  "This translation was made by AI. Where it differs from the English, follow the English.": "AI ne ya yi wannan fassarar. Idan ta bambanta da Turanci, bi Turancin.",
  "Show the translation": "Nuna fassarar",
- "Show English": "Nuna Turanci"
+ "Show English": "Nuna Turanci",
+ "Listen": "Saurara",
+ "Stop the sound": "Dakatar da sauti",
+ "The sound did not play. Check your signal.": "Sautin bai yi ba. Duba hanyar sadarwarka."
 }

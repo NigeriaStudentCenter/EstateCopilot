@@ -1,4 +1,5 @@
 import { DraftNote, LangPick } from '../i18n/LangPick';
+import Listen from '../i18n/Listen';
 import React from 'react';
 import { api, ApiError, type StateDef } from '../lib/api';
 import { setToken } from '../lib/auth';
@@ -65,6 +66,7 @@ export default function Login({ onDone }: { onDone: () => void }) {
     <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6">
       <div className="mb-4 flex justify-center"><LangPick /></div>
       <DraftNote />
+      <Listen screen="signin" offer />
       <div className="mb-8 text-center">
         <div className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-ochre-500 text-2xl font-extrabold text-white">
           EC
