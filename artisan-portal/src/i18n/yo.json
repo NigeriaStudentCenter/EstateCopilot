@@ -1029,5 +1029,8 @@
  "The translation did not come through. The answer is shown in English.": "Ìtumọ̀ kò dé. A fi ìdáhùn hàn ní èdè Gẹ̀ẹ́sì.",
  "This translation was made by AI. Where it differs from the English, follow the English.": "AI ni ó ṣe ìtumọ̀ yìí. Níbi tí ó bá yàtọ̀ sí èdè Gẹ̀ẹ́sì, tẹ̀lé ti Gẹ̀ẹ́sì.",
  "Show the translation": "Fi ìtumọ̀ hàn",
- "Show English": "Fi èdè Gẹ̀ẹ́sì hàn"
+ "Show English": "Fi èdè Gẹ̀ẹ́sì hàn",
+ "Listen": "Gbọ́",
+ "Stop the sound": "Dá ohùn náà dúró",
+ "The sound did not play. Check your signal.": "Ohùn náà kò ṣiṣẹ́. Ṣàyẹ̀wò nẹ́tíwọ́ọ̀kì rẹ."
 }

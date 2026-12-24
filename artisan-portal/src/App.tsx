@@ -3,6 +3,7 @@ import { api, ApiError, type Me, type StateDef, type TradeDef } from './lib/api'
 import { getToken, clearToken } from './lib/auth';
 import { Toast } from './lib/ui';
 import { DraftNote, LangPick } from './i18n/LangPick';
+import Listen from './i18n/Listen';
 import Login from './pages/Login';
 import Diagnose from './pages/Diagnose';
 import Home from './pages/Home';
@@ -100,6 +101,7 @@ export default function App() {
         </div>
       </header>
       <DraftNote />
+      <Listen screen={tab} />
 
       {isIos() && !installed && tab === 'diagnose' && (
         <div className="mx-4 mb-3 rounded-xl border border-black/10 bg-black/5 p-3 text-xs text-[#42504a]">Install this app: tap the <b>Share</b> button, then <b>Add to Home Screen</b>.</div>
