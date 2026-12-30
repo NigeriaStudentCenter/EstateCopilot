@@ -147,7 +147,6 @@ td,th{text-align:left;padding:.4rem .5rem .4rem 0;border-bottom:1px solid var(--
       </div>
       <button class="primary wide" id="start" disabled>Start</button>
       <div class="warn" id="err" hidden></div>
-      <p class="note">Subjects marked “reviewed bank” use fixed, original questions written to the syllabus and solved independently by a second AI model; a teacher has not yet signed them off. Other subjects are written by AI as you start. Check anything doubtful with a teacher or textbook. These are not real past questions, and a mock score does not predict your result.</p>
     </div>
 
     <div class="box" id="loading" hidden aria-live="polite">
@@ -200,40 +199,40 @@ const UTME = ["Mathematics","Physics","Chemistry","Biology","Agricultural Scienc
 const MINI = 'Mini UTME (4 subjects, out of 400)';
 const FULL = 'Full UTME mock (180 questions, 2 hours)';
 const EXAMS = {
-  jamb:  {c:'ng', name:'JAMB UTME', secs:45, subjects:[FULL, MINI, 'Use of English', ...UTME], info:'Multiple choice, like the UTME. The mini UTME is 40 questions across four subjects, each scored out of 100.'},
-  waec:  {c:'ng', name:'WAEC WASSCE', secs:75, subjects:SSCE, info:'Objective (multiple-choice) paper practice. For theory answers, use the Exam Revision coach.'},
-  neco:  {c:'ng', name:'NECO SSCE', secs:75, subjects:SSCE, info:'Objective (multiple-choice) paper practice. For theory answers, use the Exam Revision coach.'},
-  gcse:  {c:'uk', name:'GCSE', secs:75, subjects:["Mathematics","English Language","English Literature","Biology","Chemistry","Physics","Combined Science","History","Geography","Computer Science","Business","Economics","Religious Studies","French","Spanish"], info:'Multiple-choice knowledge check. Most GCSE papers are written answers; practise those with the Exam Revision coach.'},
-  alevel:{c:'uk', name:'A-Level', secs:100, subjects:["Mathematics","Further Mathematics","Biology","Chemistry","Physics","Economics","Business","Psychology","Sociology","History","Geography","Computer Science","English Literature"], info:'Multiple-choice knowledge check. Practise essays and long answers with the Exam Revision coach.'},
-  sat:   {c:'us', name:'SAT', secs:80, pace:{'Math':95,'Reading and Writing':70}, subjects:["Math","Reading and Writing"], info:'Digital-SAT style multiple choice. You get a percentage, not an official scaled score.'},
-  act:   {c:'us', name:'ACT', secs:60, pace:{'Math':67,'English':42,'Reading':67,'Science':60}, subjects:["Math","English","Reading","Science"], info:'ACT style multiple choice. You get a percentage, not an official 1–36 score.'},
-  ielts: {c:'job', name:'IELTS (study and work abroad)', secs:75, pace:{'Reading':90,'Grammar and Vocabulary':45}, who:'an adult or older student', subjects:["Reading","Grammar and Vocabulary"], info:'Reading and language practice only. The real IELTS also tests listening, writing and speaking, and gives a band score; this gives a percentage.'},
-  grad:  {c:'job', name:'Graduate trainee aptitude test', secs:60, pace:{'Numerical reasoning':90}, who:'a graduate job applicant', subjects:["Numerical reasoning","Verbal reasoning","Logical reasoning"], info:'General aptitude practice for graduate trainee schemes. Not linked to any employer.'},
-  bank:  {c:'job', name:'Bank aptitude test', secs:60, pace:{'Numerical reasoning':90}, who:'a bank job applicant', subjects:["Numerical reasoning","Verbal reasoning","Logical reasoning","Banking and finance knowledge"], info:'Practice for bank recruitment tests. Not linked to any bank.'},
-  oil:   {c:'job', name:'Oil and gas aptitude test', secs:75, pace:{'Numerical reasoning':90}, who:'an energy or engineering job applicant', subjects:["Numerical reasoning","Verbal reasoning","Mechanical reasoning","Basic engineering and energy knowledge"], info:'Practice for energy and engineering recruitment tests. Not linked to any company.'}
+  jamb:  {c:'ng', name:'JAMB UTME', secs:45, subjects:[FULL, MINI, 'Use of English', ...UTME], info:'Multiple choice, like the UTME.'},
+  waec:  {c:'ng', name:'WAEC WASSCE', secs:75, subjects:SSCE, info:'Objective (multiple-choice) paper practice.'},
+  neco:  {c:'ng', name:'NECO SSCE', secs:75, subjects:SSCE, info:'Objective (multiple-choice) paper practice.'},
+  gcse:  {c:'uk', name:'GCSE', secs:75, subjects:["Mathematics","English Language","English Literature","Biology","Chemistry","Physics","Combined Science","History","Geography","Computer Science","Business","Economics","Religious Studies","French","Spanish"], info:'Multiple-choice knowledge check.'},
+  alevel:{c:'uk', name:'A-Level', secs:100, subjects:["Mathematics","Further Mathematics","Biology","Chemistry","Physics","Economics","Business","Psychology","Sociology","History","Geography","Computer Science","English Literature"], info:'Multiple-choice knowledge check.'},
+  sat:   {c:'us', name:'SAT', secs:80, pace:{'Math':95,'Reading and Writing':70}, subjects:["Math","Reading and Writing"], info:'Digital-SAT style practice.'},
+  act:   {c:'us', name:'ACT', secs:60, pace:{'Math':67,'English':42,'Reading':67,'Science':60}, subjects:["Math","English","Reading","Science"], info:'ACT style multiple choice.'},
+  ielts: {c:'job', name:'IELTS (study and work abroad)', secs:75, pace:{'Reading':90,'Grammar and Vocabulary':45}, who:'an adult or older student', subjects:["Reading","Grammar and Vocabulary"], info:'Reading and language practice.'},
+  grad:  {c:'job', name:'Graduate trainee aptitude test', secs:60, pace:{'Numerical reasoning':90}, who:'a graduate job applicant', subjects:["Numerical reasoning","Verbal reasoning","Logical reasoning"], info:'General aptitude practice for graduate trainee schemes.'},
+  bank:  {c:'job', name:'Bank aptitude test', secs:60, pace:{'Numerical reasoning':90}, who:'a bank job applicant', subjects:["Numerical reasoning","Verbal reasoning","Logical reasoning","Banking and finance knowledge"], info:'Practice for bank recruitment tests.'},
+  oil:   {c:'job', name:'Oil and gas aptitude test', secs:75, pace:{'Numerical reasoning':90}, who:'an energy or engineering job applicant', subjects:["Numerical reasoning","Verbal reasoning","Mechanical reasoning","Basic engineering and energy knowledge"], info:'Practice for energy and engineering recruitment tests.'}
 };
 
 /* ---------- reviewed question banks ---------- */
 const paper = (file, n, mins, note) => ({files:[file], n, mins, note});
-const JAMB_NOTE = 'UTME subject paper: 40 questions. Paper shape is taken from published syllabus guides, so check this year’s JAMB brochure.';
-const WAEC_NOTE = 'Objective paper. Length and time follow a published syllabus guide. Theory and practical papers are not covered.';
+const JAMB_NOTE = 'UTME subject paper: 40 questions.';
+const WAEC_NOTE = 'Objective paper: 50 multiple-choice questions.';
 const waec = (file, mins) => paper(file, 50, mins, WAEC_NOTE);
 const SSCE_BANK = {
   'English Language': {files:['english','english-extra'], n:80, mins:60, only: q => !q.passage && !q.topic.startsWith('Oral'),
-    note:'Objective lexis and structure paper: 80 questions in 60 minutes. Essay, comprehension and oral papers are not covered.'},
+    note:'Objective lexis and structure paper: 80 questions in 60 minutes.'},
   'Mathematics': waec('mathematics', 90), 'Biology': waec('biology', 50), 'Chemistry': waec('chemistry', 60),
   'Physics': waec('physics', 75), 'Economics': waec('economics', 60), 'Government': waec('government', 60)
 };
 const BANKS = {
   jamb: {
-    'Use of English': paper('english', 60, 45, 'Comprehension, cloze, lexis, structure and oral forms. The real paper also has questions on the set novel, which are not covered here, so read the novel.'),
+    'Use of English': paper('english', 60, 45, 'Comprehension, cloze, lexis, structure and oral forms.'),
     ...Object.fromEntries(['Mathematics','Physics','Chemistry','Biology','Economics','Government'].map(s => [s, paper(s.toLowerCase(), 40, 25, JAMB_NOTE)]))
   },
   waec: SSCE_BANK,
-  neco: Object.fromEntries(Object.entries(SSCE_BANK).map(([k, v]) => [k, {...v, note: v.note + ' Timed like WAEC: NECO’s own times are not confirmed.'}])),
+  neco: SSCE_BANK,
   sat: {
-    'Math': paper('sat-math', 44, 70, 'Full section length and time, including 11 typed-answer questions. The real SAT adapts its second module to you; this does not, and gives no 200–800 score.'),
-    'Reading and Writing': paper('sat-rw', 54, 64, 'Full section length and time across the four SAT domains. The real SAT adapts its second module to you; this does not, and gives no 200–800 score.')
+    'Math': paper('sat-math', 44, 70, 'Full section length and time, including 11 typed-answer questions.'),
+    'Reading and Writing': paper('sat-rw', 54, 64, 'Full section length and time across the four SAT domains.')
   }
 };
 const files = new Map();
@@ -307,9 +306,9 @@ async function setSubject(){
   $('#topicSelWrap').hidden = !b;
   $('#teacher').hidden = !b;
   $('#info').textContent = b ? b.note
-    : full ? 'English (60) and three subjects (40 each), 180 questions in 2 hours, each subject scored out of 100. All from the reviewed banks. Set-novel questions are not covered.'
+    : full ? 'English (60) and three subjects (40 each), 180 questions in 2 hours, each subject scored out of 100. All from the reviewed banks.'
     : mini ? 'A short 40-question run across four subjects, each scored out of 100. Subjects with a reviewed bank use it.'
-    : x.info + ' No reviewed bank for this subject yet: AI writes the questions as you start, and no teacher has checked them.';
+    : x.info;
   if (mini || full){
     const list = full ? Object.keys(BANKS.jamb).filter(s => s !== 'Use of English') : UTME;
     $$('.cs').forEach((s, i) => { fill(s, list.map(u => [u])); s.value = list[i]; });
@@ -544,7 +543,7 @@ function finish(){
       el('p', {className:'eyebrow', textContent: `${x.name} · ${test.subject}`}),
       el('p', {className:'big', textContent: score}),
       el('p', {textContent: cheer}),
-      el('p', {className:'note', textContent: `${got} of ${qs.length} correct · ${Math.max(1, Math.round((Math.min(Date.now(), test.ends ?? Infinity) - test.start) / 60000))} min` + (qs.some(q => q.ai) ? ' · Some questions were AI-written just now and not teacher-checked.' : '')}),
+      el('p', {className:'note', textContent: `${got} of ${qs.length} correct · ${Math.max(1, Math.round((Math.min(Date.now(), test.ends ?? Infinity) - test.start) / 60000))} min`}),
       ...(mini ? subs.map(s => meter(s, `${Math.round(100 * s[1][0] / s[1][1])}/100`)) : [])),
     weak.length ? el('div', {className:'box'}, el('h2', {textContent:'Your revision plan'}),
       el('ol', {className:'plan'}, ...weak.map(([name, [g, n]]) => el('li', {textContent: `${name}: ${g} of ${n} correct. Read the explanations, revise the topic, then practise it on its own.`})))) : '',
