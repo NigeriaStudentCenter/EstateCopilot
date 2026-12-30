@@ -80,6 +80,12 @@ td,th{text-align:left;padding:.4rem .5rem .4rem 0;border-bottom:1px solid var(--
 .scroll{overflow-x:auto}
 .spin{width:1.6rem;height:1.6rem;border:3px solid var(--line-strong);border-top-color:var(--jur);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:.6rem}
 @keyframes spin{to{transform:rotate(360deg)}}
+.passage{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface-2);border-radius:10px;padding:.8rem .95rem;margin-bottom:.9rem;font-size:.95rem}
+.spr{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}.spr input{flex:1 1 10rem;width:auto;margin:0}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--ink-soft)}
+.plan{margin:.6rem 0 0;padding-left:1.1rem}
+.wide2{margin-top:.6rem;width:100%}
+@media print{.mast,.tabs,.noprint,.note{display:none!important}body{background:#fff;color:#000}.box{border:none;padding:0}.miss{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -130,8 +136,10 @@ td,th{text-align:left;padding:.4rem .5rem .4rem 0;border-bottom:1px solid var(--
           <label>Third subject <select class="cs"></select></label>
           <label>Fourth subject <select class="cs"></select></label>
         </div>
+        <label id="topicSelWrap" hidden>Topic <select id="topicSel"></select></label>
         <label id="topicWrap">Topic to focus on (optional) <input type="text" id="topic" maxlength="80" placeholder="Leave empty for a mix of topics"></label>
         <p class="note" id="info"></p>
+        <button class="ghost wide2" id="teacher" hidden>Teacher check: see every question and answer</button>
       </div>
       <div class="box" id="resume" hidden>
         <p>You have an unfinished test.</p>
@@ -139,19 +147,20 @@ td,th{text-align:left;padding:.4rem .5rem .4rem 0;border-bottom:1px solid var(--
       </div>
       <button class="primary wide" id="start" disabled>Start</button>
       <div class="warn" id="err" hidden></div>
-      <p class="note">Questions are written by AI, then solved a second time by AI; any question where the two disagree is removed. Mistakes can still slip through, so check anything doubtful with a teacher or textbook. These are not real past questions, and a mock score does not predict your result.</p>
+      <p class="note">Subjects marked “reviewed bank” use fixed, original questions written to the syllabus and solved independently by a second AI model; a teacher has not yet signed them off. Other subjects are written by AI as you start. Check anything doubtful with a teacher or textbook. These are not real past questions, and a mock score does not predict your result.</p>
     </div>
 
     <div class="box" id="loading" hidden aria-live="polite">
       <div class="spin"></div>
       <p><b>Building your test…</b></p>
-      <p class="note">Writing the questions and checking the answers. This usually takes under a minute, and sometimes two.</p>
+      <p class="note">Reviewed banks open at once. Other subjects are written and checked as you wait, which can take a minute or two.</p>
     </div>
 
     <div id="run" hidden>
       <div class="bar"><span id="where"></span><span class="clock" id="clock" role="timer"></span><button class="ghost" id="finish">Submit</button></div>
       <div class="warn" id="confirm" hidden><p id="confirmText"></p><div class="nav"><button class="ghost" id="keep">Keep working</button><button class="primary" id="submitNow">Submit now</button></div></div>
       <div class="box">
+        <div class="passage" id="passage" hidden></div>
         <p class="qtext" id="q"></p>
         <div class="opts" id="opts"></div>
         <div id="feedback" aria-live="polite" hidden></div>
@@ -189,19 +198,90 @@ const PROXY = ['localhost','127.0.0.1'].includes(location.hostname) ? 'http://lo
 const SSCE = ["English Language","Mathematics","Further Mathematics","Biology","Chemistry","Physics","Agricultural Science","Economics","Commerce","Financial Accounting","Government","Geography","Literature-in-English","Christian Religious Studies","Islamic Studies","Civic Education","Computer Studies"];
 const UTME = ["Mathematics","Physics","Chemistry","Biology","Agricultural Science","Economics","Government","Commerce","Financial Accounting","Geography","Literature-in-English","Christian Religious Knowledge","Islamic Religious Knowledge","History","Computer Studies"];
 const MINI = 'Mini UTME (4 subjects, out of 400)';
+const FULL = 'Full UTME mock (180 questions, 2 hours)';
 const EXAMS = {
-  jamb:  {c:'ng', name:'JAMB UTME', secs:45, subjects:[MINI,'Use of English', ...UTME], info:'Multiple choice, like the UTME. The mini UTME is 40 questions across four subjects, each scored out of 100.'},
+  jamb:  {c:'ng', name:'JAMB UTME', secs:45, subjects:[FULL, MINI, 'Use of English', ...UTME], info:'Multiple choice, like the UTME. The mini UTME is 40 questions across four subjects, each scored out of 100.'},
   waec:  {c:'ng', name:'WAEC WASSCE', secs:75, subjects:SSCE, info:'Objective (multiple-choice) paper practice. For theory answers, use the Exam Revision coach.'},
   neco:  {c:'ng', name:'NECO SSCE', secs:75, subjects:SSCE, info:'Objective (multiple-choice) paper practice. For theory answers, use the Exam Revision coach.'},
   gcse:  {c:'uk', name:'GCSE', secs:75, subjects:["Mathematics","English Language","English Literature","Biology","Chemistry","Physics","Combined Science","History","Geography","Computer Science","Business","Economics","Religious Studies","French","Spanish"], info:'Multiple-choice knowledge check. Most GCSE papers are written answers; practise those with the Exam Revision coach.'},
   alevel:{c:'uk', name:'A-Level', secs:100, subjects:["Mathematics","Further Mathematics","Biology","Chemistry","Physics","Economics","Business","Psychology","Sociology","History","Geography","Computer Science","English Literature"], info:'Multiple-choice knowledge check. Practise essays and long answers with the Exam Revision coach.'},
   sat:   {c:'us', name:'SAT', secs:80, pace:{'Math':95,'Reading and Writing':70}, subjects:["Math","Reading and Writing"], info:'Digital-SAT style multiple choice. You get a percentage, not an official scaled score.'},
-  act:   {c:'us', name:'ACT', secs:60, pace:{'Math':65,'English':45,'Reading':65,'Science':60}, subjects:["Math","English","Reading","Science"], info:'ACT style multiple choice. You get a percentage, not an official 1–36 score.'},
+  act:   {c:'us', name:'ACT', secs:60, pace:{'Math':67,'English':42,'Reading':67,'Science':60}, subjects:["Math","English","Reading","Science"], info:'ACT style multiple choice. You get a percentage, not an official 1–36 score.'},
   ielts: {c:'job', name:'IELTS (study and work abroad)', secs:75, pace:{'Reading':90,'Grammar and Vocabulary':45}, who:'an adult or older student', subjects:["Reading","Grammar and Vocabulary"], info:'Reading and language practice only. The real IELTS also tests listening, writing and speaking, and gives a band score; this gives a percentage.'},
   grad:  {c:'job', name:'Graduate trainee aptitude test', secs:60, pace:{'Numerical reasoning':90}, who:'a graduate job applicant', subjects:["Numerical reasoning","Verbal reasoning","Logical reasoning"], info:'General aptitude practice for graduate trainee schemes. Not linked to any employer.'},
   bank:  {c:'job', name:'Bank aptitude test', secs:60, pace:{'Numerical reasoning':90}, who:'a bank job applicant', subjects:["Numerical reasoning","Verbal reasoning","Logical reasoning","Banking and finance knowledge"], info:'Practice for bank recruitment tests. Not linked to any bank.'},
   oil:   {c:'job', name:'Oil and gas aptitude test', secs:75, pace:{'Numerical reasoning':90}, who:'an energy or engineering job applicant', subjects:["Numerical reasoning","Verbal reasoning","Mechanical reasoning","Basic engineering and energy knowledge"], info:'Practice for energy and engineering recruitment tests. Not linked to any company.'}
 };
+
+/* ---------- reviewed question banks ---------- */
+const paper = (file, n, mins, note) => ({files:[file], n, mins, note});
+const JAMB_NOTE = 'UTME subject paper: 40 questions. Paper shape is taken from published syllabus guides, so check this year’s JAMB brochure.';
+const WAEC_NOTE = 'Objective paper. Length and time follow a published syllabus guide. Theory and practical papers are not covered.';
+const waec = (file, mins) => paper(file, 50, mins, WAEC_NOTE);
+const SSCE_BANK = {
+  'English Language': {files:['english','english-extra'], n:80, mins:60, only: q => !q.passage && !q.topic.startsWith('Oral'),
+    note:'Objective lexis and structure paper: 80 questions in 60 minutes. Essay, comprehension and oral papers are not covered.'},
+  'Mathematics': waec('mathematics', 90), 'Biology': waec('biology', 50), 'Chemistry': waec('chemistry', 60),
+  'Physics': waec('physics', 75), 'Economics': waec('economics', 60), 'Government': waec('government', 60)
+};
+const BANKS = {
+  jamb: {
+    'Use of English': paper('english', 60, 45, 'Comprehension, cloze, lexis, structure and oral forms. The real paper also has questions on the set novel, which are not covered here, so read the novel.'),
+    ...Object.fromEntries(['Mathematics','Physics','Chemistry','Biology','Economics','Government'].map(s => [s, paper(s.toLowerCase(), 40, 25, JAMB_NOTE)]))
+  },
+  waec: SSCE_BANK,
+  neco: Object.fromEntries(Object.entries(SSCE_BANK).map(([k, v]) => [k, {...v, note: v.note + ' Timed like WAEC: NECO’s own times are not confirmed.'}])),
+  sat: {
+    'Math': paper('sat-math', 44, 70, 'Full section length and time, including 11 typed-answer questions. The real SAT adapts its second module to you; this does not, and gives no 200–800 score.'),
+    'Reading and Writing': paper('sat-rw', 54, 64, 'Full section length and time across the four SAT domains. The real SAT adapts its second module to you; this does not, and gives no 200–800 score.')
+  }
+};
+const files = new Map();
+function loadFile(name){
+  if (!files.has(name)) files.set(name, fetch(`mock-bank/${name}.json?v=1`).then(r => { if (!r.ok) throw new Error('bank'); return r.json(); })
+    .then(data => data.flatMap(d => Array.isArray(d) ? [d] : d.items.map(it => [...it, d.passage])))
+    .catch(e => { files.delete(name); throw e; }));
+  return files.get(name);
+}
+/* a bank row is [topic, difficulty, question, options with the right one first | typed answer, explanation, passage] */
+async function loadBank(b){
+  const rows = (await Promise.all(b.files.map(loadFile))).flat();
+  const all = rows.map(([topic, d, q, o, why, passage], pos) => ({id: q + '|' + (Array.isArray(o) ? o[0] : o), topic, d, q, o, why, passage, pos}));
+  return b.only ? all.filter(b.only) : all;
+}
+/* keep the paper's topic balance, and use questions this student has not seen first */
+function choose(pool, n){
+  if (n >= pool.length) return [...pool];
+  const seen = store.get('seen', {});
+  const groups = [...Map.groupBy ? Map.groupBy(pool, q => q.topic).values()
+    : pool.reduce((m, q) => m.set(q.topic, [...(m.get(q.topic) || []), q]), new Map()).values()];
+  const parts = groups.map(g => { const exact = n * g.length / pool.length; return {g, take: Math.floor(exact), rest: exact % 1 + Math.random() / 1000}; });
+  let left = n - parts.reduce((t, p) => t + p.take, 0);
+  [...parts].sort((a, b) => b.rest - a.rest).forEach(p => { if (left > 0){ p.take++; left--; } });
+  return parts.flatMap(p => p.g.map(q => [seen[q.id] || 0, Math.random(), q]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, p.take).map(x => x[2]))
+    .sort((a, b) => a.pos - b.pos);
+}
+function present(item, subject, secs){
+  const base = {subject, topic:item.topic, d:item.d, q:item.q, why:item.why, passage:item.passage, id:item.id, secs};
+  return Array.isArray(item.o) ? {...base, ...shuffle({options:item.o, answer:0})} : {...base, options:null, answer:item.o};
+}
+async function bankSection(b, subject, n, topic){
+  let pool = await loadBank(b);
+  if (topic) pool = pool.filter(q => q.topic === topic);
+  const picked = choose(pool, n);
+  /* the SAT maths module runs from easier to harder */
+  if (b.files[0] === 'sat-math') picked.sort((a, b) => a.d - b.d);
+  const seen = store.get('seen', {});
+  picked.forEach(q => seen[q.id] = Date.now());
+  store.set('seen', seen);
+  return picked.map(q => present(q, subject, b.mins * 60 / b.n));
+}
+const num = s => {
+  const t = String(s).trim().replace(/[\s$,%]/g, '').replace(/−/g, '-');
+  const f = t.match(/^(-?\d*\.?\d+)\/(\d*\.?\d+)$/);
+  return f ? f[1] / f[2] : /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : NaN;
+};
+const isRight = (q, p) => p != null && (q.options ? p === q.answer : String(q.answer).split('|').some(a => Math.abs(num(a) - num(p)) < 1e-3));
 
 /* ---------- setup ---------- */
 let country = '';
@@ -215,17 +295,34 @@ function setCountry(c){
   setExam();
 }
 function setExam(){
-  const x = EXAMS[$('#exam').value];
-  fill($('#subject'), x.subjects.map(s => [s]));
-  $('#info').textContent = x.info;
+  const key = $('#exam').value, x = EXAMS[key];
+  fill($('#subject'), x.subjects.map(s => [s, BANKS[key]?.[s] ? `${s} (reviewed bank)` : s]));
   setSubject();
 }
-function setSubject(){
-  const mini = $('#subject').value === MINI;
-  $('#combo').hidden = !mini; $('#topicWrap').hidden = mini;
-  if (mini){
-    $$('.cs').forEach((s, i) => { fill(s, UTME.map(u => [u])); s.value = UTME[i]; });
-    fill($('#len'), [['40','40 questions']]);
+async function setSubject(){
+  const key = $('#exam').value, x = EXAMS[key], subject = $('#subject').value;
+  const mini = subject === MINI, full = subject === FULL, b = BANKS[key]?.[subject];
+  $('#combo').hidden = !(mini || full);
+  $('#topicWrap').hidden = mini || full || !!b;
+  $('#topicSelWrap').hidden = !b;
+  $('#teacher').hidden = !b;
+  $('#info').textContent = b ? b.note
+    : full ? 'English (60) and three subjects (40 each), 180 questions in 2 hours, each subject scored out of 100. All from the reviewed banks. Set-novel questions are not covered.'
+    : mini ? 'A short 40-question run across four subjects, each scored out of 100. Subjects with a reviewed bank use it.'
+    : x.info + ' No reviewed bank for this subject yet: AI writes the questions as you start, and no teacher has checked them.';
+  if (mini || full){
+    const list = full ? Object.keys(BANKS.jamb).filter(s => s !== 'Use of English') : UTME;
+    $$('.cs').forEach((s, i) => { fill(s, list.map(u => [u])); s.value = list[i]; });
+    fill($('#len'), [full ? ['180','180 questions, 120 minutes'] : ['40','40 questions']]);
+  } else if (b){
+    fill($('#len'), [[String(b.n), `Full paper: ${b.n} questions, ${b.mins} minutes`], ['20','20 questions'], ['10','10 questions']]);
+    fill($('#topicSel'), [['', 'All topics (exam balance)']]);
+    try {
+      const pool = await loadBank(b);
+      if ($('#subject').value !== subject || $('#exam').value !== key) return;
+      const counts = pool.reduce((m, q) => m.set(q.topic, (m.get(q.topic) || 0) + 1), new Map());
+      fill($('#topicSel'), [['', 'All topics (exam balance)'], ...[...counts].map(([t, n]) => [t, `${t} (${n})`])]);
+    } catch {}
   } else fill($('#len'), [['10','10 questions'], ['20','20 questions']]);
 }
 $$('[data-c]').forEach(b => b.onclick = () => setCountry(b.dataset.c));
@@ -318,18 +415,22 @@ function show(view){ ['setup','loading','run','report'].forEach(v => $('#' + v).
 
 $('#start').onclick = async () => {
   const key = $('#exam').value, x = EXAMS[key], subject = $('#subject').value;
-  const n = Number($('#len').value), topic = $('#topicWrap').hidden ? '' : $('#topic').value.trim();
-  const mini = subject === MINI, practice = $('#mode').value === 'practice';
-  const subjects = mini ? ['Use of English', ...$$('.cs').map(s => s.value)] : [subject];
+  const mini = subject === MINI, full = subject === FULL, four = mini || full, practice = $('#mode').value === 'practice';
+  const n = Number($('#len').value);
+  const topic = !$('#topicSelWrap').hidden ? $('#topicSel').value : !$('#topicWrap').hidden ? $('#topic').value.trim() : '';
+  const subjects = four ? ['Use of English', ...$$('.cs').map(s => s.value)] : [subject];
   $('#err').hidden = true;
   if (new Set(subjects).size !== subjects.length){ $('#err').textContent = 'Choose three different subjects.'; $('#err').hidden = false; return; }
   show('loading');
   try {
-    const sections = await Promise.all(subjects.map(s => buildSection(x, s, n / subjects.length, topic)));
+    const sections = await Promise.all(subjects.map(async s => {
+      const b = BANKS[key]?.[s];
+      if (b) return bankSection(b, s, full ? b.n : mini ? 10 : n, four ? '' : topic);
+      const made = await buildSection(x, s, four ? 10 : n, four ? '' : topic);
+      return made.map(q => ({...q, secs: x.pace?.[s] ?? x.secs, ai: true}));
+    }));
     const qs = sections.flat();
-    test = {exam:key, subject: mini ? 'Mini UTME' : subject, mini, qs, picks: qs.map(() => null), flags: qs.map(() => false), i:0,
-      practice, start: Date.now(), ends: practice ? null : Date.now() + qs.reduce((t, q) => t + (x.pace?.[q.subject] ?? x.secs), 0) * 1000};
-    run();
+    begin({exam:key, subject: full ? 'Full UTME mock' : mini ? 'Mini UTME' : subject, mini: four, qs, practice}, full ? 7200 : qs.reduce((t, q) => t + q.secs, 0));
   } catch (e){
     show('setup');
     $('#err').textContent = e.status === 429 ? 'This network has made a lot of tests in the last hour. Please try again a little later.'
@@ -337,6 +438,10 @@ $('#start').onclick = async () => {
     $('#err').hidden = false;
   }
 };
+function begin(t, seconds){
+  test = {...t, picks: t.qs.map(() => null), flags: t.qs.map(() => false), i:0, start: Date.now(), ends: t.practice ? null : Date.now() + Math.round(seconds) * 1000};
+  run();
+}
 function save(){ store.set('current', test); }
 function run(){
   document.documentElement.style.setProperty('--jur', `var(--${EXAMS[test.exam].c})`);
@@ -352,20 +457,30 @@ function tick(){
 }
 function draw(){
   const {qs, i, picks, flags} = test, q = qs[i];
+  const shown = test.practice && picks[i] != null;
   $('#where').textContent = `${q.subject} · ${i + 1} of ${qs.length}`;
+  $('#passage').hidden = !q.passage; $('#passage').textContent = q.passage || '';
   $('#q').textContent = q.q;
-  $('#opts').replaceChildren(...q.options.map((o, k) => {
-    const shown = test.practice && picks[i] != null;
+  if (q.options) $('#opts').replaceChildren(...q.options.map((o, k) => {
     const b = el('button', {className:'opt' + (shown && k === q.answer ? ' right' : shown && k === picks[i] ? ' wrong' : ''), disabled: shown,
       onclick: () => { picks[i] = k; save(); draw(); }}, el('i', {textContent: LETTERS[k]}),
       el('span', {textContent: o + (shown && k === q.answer ? '  ✓ correct' : shown && k === picks[i] ? '  ✗ your answer' : '')}));
     b.setAttribute('aria-pressed', picks[i] === k);
     return b;
   }));
+  else {
+    const input = el('input', {type:'text', inputMode:'text', autocomplete:'off', value: picks[i] ?? '', disabled: shown, placeholder:'Type your answer, e.g. 12 or 3/4'});
+    input.setAttribute('aria-label', 'Your answer');
+    const keep = () => { picks[i] = input.value.trim() || null; save(); };
+    if (test.practice) input.onkeydown = e => { if (e.key === 'Enter'){ keep(); draw(); } };
+    else input.oninput = () => { keep(); $('#dots').children[i].classList.toggle('done', picks[i] != null); };
+    $('#opts').replaceChildren(el('div', {className:'spr'}, input,
+      test.practice && !shown && el('button', {className:'primary', textContent:'Check', onclick: () => { keep(); draw(); }})));
+  }
   const fb = $('#feedback');
-  fb.hidden = !(test.practice && picks[i] != null);
-  if (!fb.hidden) fb.replaceChildren(
-    el('p', {className:'why', textContent: (picks[i] === q.answer ? 'Well done. ' : 'Not quite. ') + q.why}),
+  fb.hidden = !shown;
+  if (shown) fb.replaceChildren(
+    el('p', {className:'why', textContent: (isRight(q, picks[i]) ? 'Well done. ' : 'Not quite. ' + (q.options ? '' : `The answer is ${String(q.answer).split('|')[0]}. `)) + q.why}),
     EXAMS[test.exam].c !== 'job' && el('a', {href: coachLink(q), target:'_blank', rel:'noopener', textContent:'Still unsure? Ask the coach about this topic →'}) || '');
   $('#prev').disabled = i === 0; $('#next').disabled = i === qs.length - 1;
   $('#mark').textContent = flags[i] ? 'Unflag' : 'Flag to revisit';
@@ -391,7 +506,7 @@ $('#submitNow').onclick = finish;
 /* ---------- report ---------- */
 function tally(qs, picks, field){
   const m = new Map();
-  qs.forEach((q, i) => { const t = m.get(q[field]) || [0,0]; t[0] += picks[i] === q.answer; t[1]++; m.set(q[field], t); });
+  qs.forEach((q, i) => { const t = m.get(q[field]) || [0,0]; t[0] += isRight(q, picks[i]); t[1]++; m.set(q[field], t); });
   return [...m];
 }
 const meter = ([name, [got, of]], right) => el('div', {className:'topic'},
@@ -403,37 +518,78 @@ function coachLink(q){
 function finish(){
   clearInterval(ticker);
   const {qs, picks, mini} = test, x = EXAMS[test.exam];
-  const got = qs.filter((q, i) => picks[i] === q.answer).length;
+  const got = qs.filter((q, i) => isRight(q, picks[i])).length;
   const subs = tally(qs, picks, 'subject');
   const total = subs.reduce((s, [, [g, n]]) => s + Math.round(100 * g / n), 0);
   const score = mini ? `${total} / 400` : `${Math.round(100 * got / qs.length)}%`;
   store.set('history', [{when: Date.now(), exam: x.name, subject: test.subject + (test.practice ? ' (practice)' : ''), score, right: `${got}/${qs.length}`}, ...store.get('history', [])].slice(0, 50));
   store.set('current', null); $('#resume').hidden = true;
 
-  const missed = qs.map((q, i) => [q, picks[i], i]).filter(([q, p]) => p !== q.answer);
+  const missed = qs.map((q, i) => [q, picks[i], i]).filter(([q, p]) => !isRight(q, p));
   const share = got / qs.length;
-  const cheer = share >= .8 ? 'Strong work. Try a longer test or a harder subject next.'
-    : share >= .5 ? 'Good progress. Look at the topics at the top of the list below, then try again.'
+  const cheer = share >= .8 ? 'Strong work. Try a full paper against the clock, or a harder subject next.'
+    : share >= .5 ? 'Good progress. Work through the revision plan below, then sit the paper again.'
     : 'Every miss shows you what to learn next. Read the explanations, then practise one topic at a time.';
+  const topics = tally(qs, picks, 'topic').sort((a, b) => a[1][0]/a[1][1] - b[1][0]/b[1][1] || b[1][1] - a[1][1]);
+  const weak = topics.filter(([, [g, n]]) => g < n).slice(0, 3);
+  const list = el('div');
+  const showList = rows => {
+    let last = '';
+    list.replaceChildren(...rows.map(([q, p, i]) => { const card = reviewCard(q, p, i, q.passage !== last); last = q.passage; return card; }));
+  };
+  showList(missed);
+  const heading = el('h2', {textContent: missed.length ? `Questions you missed (${missed.length})` : 'You got every question right.'});
   $('#report').replaceChildren(
     el('div', {className:'box'},
       el('p', {className:'eyebrow', textContent: `${x.name} · ${test.subject}`}),
       el('p', {className:'big', textContent: score}),
       el('p', {textContent: cheer}),
-      el('p', {className:'note', textContent: `${got} of ${qs.length} correct · ${Math.max(1, Math.round((Math.min(Date.now(), test.ends ?? Infinity) - test.start) / 60000))} min`}),
+      el('p', {className:'note', textContent: `${got} of ${qs.length} correct · ${Math.max(1, Math.round((Math.min(Date.now(), test.ends ?? Infinity) - test.start) / 60000))} min` + (qs.some(q => q.ai) ? ' · Some questions were AI-written just now and not teacher-checked.' : '')}),
       ...(mini ? subs.map(s => meter(s, `${Math.round(100 * s[1][0] / s[1][1])}/100`)) : [])),
-    el('div', {className:'box'}, el('h2', {textContent:'By topic'}), ...tally(qs, picks, 'topic').sort((a, b) => a[1][0]/a[1][1] - b[1][0]/b[1][1]).map(t => meter(t))),
-    el('div', {className:'box'},
-      el('h2', {textContent: missed.length ? `Questions you missed (${missed.length})` : 'You got every question right.'}),
-      ...missed.map(([q, p, i]) => el('div', {className:'miss'},
-        el('p', {className:'qtext', textContent: `${i + 1}. ${q.q}`}),
-        el('div', {className:'opts'}, ...q.options.map((o, k) => el('div', {className:'opt' + (k === q.answer ? ' right' : k === p ? ' wrong' : '')},
-          el('i', {textContent: LETTERS[k]}), el('span', {textContent: o + (k === q.answer ? '  ✓ correct' : k === p ? '  ✗ your answer' : '')})))),
-        el('p', {className:'why', textContent: String(q.why || '') + (p == null ? ' (You left this blank.)' : '')}),
-        EXAMS[test.exam].c !== 'job' && el('a', {href: coachLink(q), textContent:'Practise this topic with the coach →'})))),
+    weak.length ? el('div', {className:'box'}, el('h2', {textContent:'Your revision plan'}),
+      el('ol', {className:'plan'}, ...weak.map(([name, [g, n]]) => el('li', {textContent: `${name}: ${g} of ${n} correct. Read the explanations, revise the topic, then practise it on its own.`})))) : '',
+    el('div', {className:'box'}, el('h2', {textContent:'By topic'}), ...topics.map(t => meter(t))),
+    el('div', {className:'box'}, heading,
+      missed.length ? el('button', {className:'primary wide2', textContent:`Retry the ${missed.length} you missed`, onclick: () => {
+        const again = missed.map(([q]) => q.options ? {...q, ...shuffle(q)} : q);
+        begin({exam: test.exam, subject: test.subject.replace(/ \(retry\)$/, '') + ' (retry)', mini: false, qs: again, practice: true}, 0);
+      }}) : '',
+      el('button', {className:'ghost wide2', textContent:'Review every question', onclick: e => {
+        heading.textContent = `All ${qs.length} questions`; showList(qs.map((q, i) => [q, picks[i], i])); e.target.remove();
+      }}), list),
     el('button', {className:'primary wide', textContent:'Take another mock', onclick: () => show('setup')}));
   show('report');
 }
+function reviewCard(q, p, i, withPassage, teacher){
+  const right = isRight(q, p);
+  return el('div', {className:'miss'},
+    teacher && el('p', {className:'tag', textContent: `${q.topic} · ${['easy','medium','hard'][q.d - 1]}`}),
+    withPassage && q.passage && el('div', {className:'passage', textContent: q.passage}),
+    el('p', {className:'qtext', textContent: `${i + 1}. ${q.q}`}),
+    q.options ? el('div', {className:'opts'}, ...q.options.map((o, k) => el('div', {className:'opt' + (k === q.answer ? ' right' : k === p ? ' wrong' : '')},
+        el('i', {textContent: LETTERS[k]}), el('span', {textContent: o + (k === q.answer ? '  ✓ correct' : k === p ? '  ✗ your answer' : '')}))))
+      : el('p', {className:'why', textContent: `Answer: ${String(q.answer).split('|')[0]}` + (teacher || right || p == null ? '' : ` · You typed: ${p}`)}),
+    el('p', {className:'why', textContent: String(q.why || '') + (!teacher && p == null ? ' (You left this blank.)' : '')}),
+    !teacher && EXAMS[test.exam].c !== 'job' && el('a', {href: coachLink(q), textContent:'Practise this topic with the coach →'}));
+}
+/* the whole bank for one paper, with the key, for a teacher to check or print */
+$('#teacher').onclick = async () => {
+  const key = $('#exam').value, subject = $('#subject').value;
+  try {
+    const pool = await loadBank(BANKS[key][subject]);
+    let last = '';
+    $('#report').replaceChildren(el('div', {className:'box'},
+      el('p', {className:'eyebrow', textContent: `Teacher’s copy · ${EXAMS[key].name}`}),
+      el('h2', {textContent: `${subject}: ${pool.length} questions with answers`}),
+      el('div', {className:'nav noprint'}, el('button', {className:'ghost', textContent:'← Back', onclick: () => show('setup')}),
+        el('button', {className:'ghost', textContent:'Print or save as PDF', onclick: () => window.print()})),
+      ...pool.map((q, i) => {
+        const item = Array.isArray(q.o) ? {...q, options:q.o, answer:0} : {...q, options:null, answer:q.o};
+        const card = reviewCard(item, null, i, q.passage !== last, true); last = q.passage; return card;
+      })));
+    show('report');
+  } catch { $('#err').textContent = 'Could not open the question bank. Please try again.'; $('#err').hidden = false; }
+};
 
 /* ---------- daily challenge: same question for everyone each day ---------- */
 const DAILY = [
