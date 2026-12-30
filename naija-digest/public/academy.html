@@ -276,8 +276,9 @@ section{padding:clamp(3.5rem,8vw,6rem) 0}
 .tryframe iframe{display:block;width:100%;height:900px;border:0;background:var(--paper)}
 .try-alt{margin-top:.9rem;font-size:.9rem;color:var(--ink-3)}
 .try-alt a{color:var(--accent-ink)}
-.toolgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.2rem}
-@media (max-width:820px){.toolgrid{grid-template-columns:1fr}}
+.toolgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.2rem}
+@media (max-width:1040px){.toolgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.toolgrid{grid-template-columns:1fr}}
 .toolcard{display:flex;flex-direction:column;border:1px solid var(--line);border-top:4px solid var(--sc,var(--accent));
   border-radius:14px;padding:1.3rem 1.4rem;background:var(--card)}
 .toolcard .k{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sc,var(--accent));margin-bottom:.5rem}
@@ -667,19 +668,12 @@ footer a{color:var(--on-deep)}
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="eyebrow">Free &middot; open &middot; no sign-up</p>
-      <h2>Three command centres, built for the exams and the money.</h2>
-      <p class="lede">The tutor is the heart of it. Alongside it, two tools that keep the Academy
-        grounded in what Nigerian and British students actually face &mdash; passing the exam,
+      <h2>Four command centres, built for the exams and the money.</h2>
+      <p class="lede">The tutor is the heart of it. Alongside it, three tools that keep the Academy
+        grounded in what Nigerian, British and American students actually face &mdash; passing the exam,
         and paying for university.</p>
     </div>
     <div class="toolgrid">
-      <div class="toolcard reveal" style="--sc:var(--accent)">
-        <p class="k">The Socratic tutor</p>
-        <b>AI Tutor Command Center</b>
-        <p>Nigerian (NERDC) or British curriculum, any level and topic. Guides one question at a
-          time and never hands over the answer. Reads its replies aloud and takes spoken answers.</p>
-        <a class="go" href="https://news.nigeriastudentambassador.com/ai-tutor.html" target="_blank" rel="noopener">Open the AI Tutor &rarr;</a>
-      </div>
       <div class="toolcard reveal" style="--sc:var(--uk)">
         <p class="k">Exam practice</p>
         <b>Exam Revision Command Center</b>
@@ -687,6 +681,21 @@ footer a{color:var(--on-deep)}
           marked against a mark scheme, with the worked solution and what the examiner wants
           &mdash; or paste a past question you already have.</p>
         <a class="go" href="https://news.nigeriastudentambassador.com/exam-prep.html" target="_blank" rel="noopener">Open Exam Revision &rarr;</a>
+      </div>
+      <div class="toolcard reveal" style="--sc:var(--uk)">
+        <p class="k">Timed tests</p>
+        <b>Mock Exam Command Center</b>
+        <p>Nigerian (JAMB, WAEC, NECO), British (GCSE, A-Level) and American (SAT, ACT) practice
+          tests against the clock, with your score by topic, every missed answer explained and a
+          daily brain challenge.</p>
+        <a class="go" href="https://news.nigeriastudentambassador.com/mock-exams.html" target="_blank" rel="noopener">Open Mock Exams &rarr;</a>
+      </div>
+      <div class="toolcard reveal" style="--sc:var(--accent)">
+        <p class="k">The Socratic tutor</p>
+        <b>AI Tutor Command Center</b>
+        <p>Nigerian (NERDC) or British curriculum, any level and topic. Guides one question at a
+          time and never hands over the answer. Reads its replies aloud and takes spoken answers.</p>
+        <a class="go" href="https://news.nigeriastudentambassador.com/ai-tutor.html" target="_blank" rel="noopener">Open the AI Tutor &rarr;</a>
       </div>
       <div class="toolcard reveal" style="--sc:var(--ng)">
         <p class="k">Paying for it</p>

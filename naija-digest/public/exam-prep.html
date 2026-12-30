@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Exam Revision Command Center — GCSE · WAEC · NECO · JAMB</title>
-<meta name="description" content="Revise for GCSE, WAEC, NECO and JAMB: exam-style practice questions in each board's real format, worked through with you one at a time, marked against a mark scheme.">
+<title>Exam Revision Command Center — JAMB · WAEC · NECO · GCSE · A-Level · SAT · ACT</title>
+<meta name="description" content="Revise for JAMB, WAEC, NECO, GCSE, A-Level, SAT and ACT: exam-style practice questions in each board's real format, worked through with you one at a time, marked against a mark scheme.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📝</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
   --ground:#f5f7f3; --surface:#ffffff; --surface-2:#eef2ec; --raise:#e7ede6;
   --ink:#1a2420; --ink-soft:#54615a; --line:#d7ded6; --line-strong:#c1cbc0;
   --accent:#1f7a5c; --accent-ink:#12483a;
-  --ng:#c1702b; --uk:#2b6f8c;
+  --ng:#c1702b; --uk:#2b6f8c; --us:#7a3f8f;
   --jur:var(--accent);
   --flag:#a93b32; --flag-bg:#f8e9e6;
   --code-bg:#eef2ec; --code-ink:#22302a;
@@ -27,7 +27,7 @@
     --ground:#11161a; --surface:#181f22; --surface-2:#1f282b; --raise:#232d30;
     --ink:#e7ede9; --ink-soft:#9aa8a1; --line:#2b3630; --line-strong:#3a463f;
     --accent:#5cc79e; --accent-ink:#bfe8d8;
-    --ng:#e0a56a; --uk:#7cbdd8;
+    --ng:#e0a56a; --uk:#7cbdd8; --us:#cf9be0;
     --flag:#e79188; --flag-bg:#33211e;
     --code-bg:#10171a; --code-ink:#c8d4ce;
     --tutor-bg:#1c2a25; --you-bg:#1d2530;
@@ -37,7 +37,7 @@
   --ground:#11161a; --surface:#181f22; --surface-2:#1f282b; --raise:#232d30;
   --ink:#e7ede9; --ink-soft:#9aa8a1; --line:#2b3630; --line-strong:#3a463f;
   --accent:#5cc79e; --accent-ink:#bfe8d8;
-  --ng:#e0a56a; --uk:#7cbdd8;
+  --ng:#e0a56a; --uk:#7cbdd8; --us:#cf9be0;
   --flag:#e79188; --flag-bg:#33211e;
   --code-bg:#10171a; --code-ink:#c8d4ce;
   --tutor-bg:#1c2a25; --you-bg:#1d2530;
@@ -79,7 +79,7 @@ button{font:inherit;cursor:pointer}
 .card .t{font-weight:700;display:block}
 .card .d{font-size:.85rem;color:var(--ink-soft);display:block;margin-top:.15rem}
 .card[aria-pressed="true"]{border-color:var(--jur);background:color-mix(in srgb,var(--jur) 12%,var(--surface))}
-.card.ng[aria-pressed="true"]{--jur:var(--ng)} .card.uk[aria-pressed="true"]{--jur:var(--uk)}
+.card.ng[aria-pressed="true"]{--jur:var(--ng)} .card.uk[aria-pressed="true"]{--jur:var(--uk)} .card.us[aria-pressed="true"]{--jur:var(--us)}
 
 label.field{display:block;margin-top:.8rem;font-size:.82rem;color:var(--ink-soft)}
 select,input[type=text],textarea{
@@ -177,10 +177,12 @@ details.facil pre{white-space:pre-wrap;font-family:"IBM Plex Mono",monospace;fon
     <p class="eyebrow" id="brandEyebrow">Exam Revision · Command Center</p>
     <h1>Exam&nbsp;Revision Command&nbsp;Center</h1>
     <p class="sub">Revise for <strong>GCSE</strong>, <strong>WAEC</strong>, <strong>NECO</strong> and
-      <strong>JAMB</strong>. Pick your exam and subject, and a coach gives you exam-style questions
+      <strong>JAMB</strong>,
+      plus British <strong>A-Level</strong> and the American <strong>SAT</strong> and <strong>ACT</strong>. Pick your exam and subject, and a coach gives you exam-style questions
       in that board&rsquo;s real format &mdash; one at a time. You attempt each one; it marks your
       answer against a mark scheme, shows the worked solution, and tells you what the examiner
       wants. Or paste a past question you already have and work through it together.</p>
+    <p class="sub"><a href="/mock-exams.html"><strong>Want a timed test instead? Open the Mock Exam Command Center &rarr;</strong></a></p>
   </header>
 
   <!-- ================= SETUP ================= -->
@@ -203,6 +205,18 @@ details.facil pre{white-space:pre-wrap;font-family:"IBM Plex Mono",monospace;fon
         <button class="card uk" data-exam="gcse" aria-pressed="false">
           <span class="t">GCSE</span>
           <span class="d">England, Wales &amp; NI &middot; Key Stage 4 &middot; structured, marked</span>
+        </button>
+        <button class="card uk" data-exam="alevel" aria-pressed="false">
+          <span class="t">A-Level</span>
+          <span class="d">England, Wales &amp; NI &middot; sixth form &middot; long answers, marked</span>
+        </button>
+        <button class="card us" data-exam="sat" aria-pressed="false">
+          <span class="t">SAT</span>
+          <span class="d">USA &middot; college entrance &middot; multiple choice and student-produced answers</span>
+        </button>
+        <button class="card us" data-exam="act" aria-pressed="false">
+          <span class="t">ACT</span>
+          <span class="d">USA &middot; college entrance &middot; multiple choice</span>
         </button>
       </div>
     </div>
@@ -332,6 +346,8 @@ async function askProxy(messages, tier, signal){
 /* ---------- exam boards ---------- */
 const NG_SSCE = ["English Language","Mathematics","Further Mathematics","Biology","Chemistry","Physics","Agricultural Science","Economics","Commerce","Financial Accounting","Government","Geography","Literature-in-English","Christian Religious Studies","Islamic Studies","History","Civic Education","Data Processing","Computer Studies","Marketing","Food and Nutrition","Technical Drawing","French","Yoruba","Igbo","Hausa"];
 
+const LANG = { ng: "en-NG", uk: "en-GB", us: "en-US" };
+
 const EXAMS = {
   jamb: {
     name: "JAMB UTME", region: "ng", accent: "ng",
@@ -371,6 +387,33 @@ const EXAMS = {
 - After the attempt, give the MARK SCHEME as bullet points each ending with the marks it earns; mark the student's answer against it and give a band/level for extended answers; then a model answer at full marks; then one line: "What the examiner is looking for: …".
 - Use UK spelling, units and context.`,
     subjects: ["English Language","English Literature","Mathematics","Combined Science (Trilogy)","Biology","Chemistry","Physics","History","Geography","Computer Science","Business","Economics","Religious Studies","French","Spanish","German","Design & Technology","Art & Design","Music","Physical Education","Statistics","Further Mathematics","Sociology","Psychology","Media Studies"]
+  },
+  alevel: {
+    name: "A-Level", region: "uk", accent: "uk",
+    blurb: "England, Wales & NI · sixth form. Multi-part structured questions, extended calculations and essays.",
+    format:
+`- Write an A-Level structured, calculation or essay question with the marks in square brackets.
+- After the attempt, give the mark scheme (points, or level descriptors for essays), mark the student's answer against it, then a model answer and one line on what the examiner is looking for.
+- Use UK spelling, units and context.`,
+    subjects: ["Mathematics","Further Mathematics","Biology","Chemistry","Physics","Economics","Business","Psychology","Sociology","History","Geography","Computer Science","English Literature","Politics"]
+  },
+  sat: {
+    name: "SAT", region: "us", accent: "us",
+    blurb: "USA · college entrance. Reading and Writing uses short passages; Math mixes multiple choice with student-produced answers.",
+    format:
+`- Digital SAT style. Reading and Writing: one short passage then a four-option question (A–D). Math: mostly four-option multiple choice, sometimes a student-produced numeric answer.
+- After the attempt, give the correct answer, why the tempting options fail, and the fastest reliable method.
+- Keep a running tally of correct answers. Do not estimate an official scaled score. Use US spelling.`,
+    subjects: ["Math","Reading and Writing"]
+  },
+  act: {
+    name: "ACT", region: "us", accent: "us",
+    blurb: "USA · college entrance. English, Math, Reading and Science, all multiple choice against the clock.",
+    format:
+`- One four-option multiple-choice question (A–D) in ACT style, with its passage or data where needed.
+- After the attempt, give the correct answer, why the tempting options fail, and a timing tip.
+- Keep a running tally of correct answers. Do not estimate an official 1–36 score. Use US spelling.`,
+    subjects: ["Math","English","Reading","Science"]
   }
 };
 
@@ -404,7 +447,7 @@ function buildSystem(){
 - Never reveal the answer before the student has attempted it, unless they clearly say "skip" or "show me".
 - After each marked question, ask if they want another on the same area, a harder one, or a new topic.`;
 
-  return `You are the "Exam Revision Command Center", a disciplined revision coach for candidates preparing for African and UK public examinations. You run inside the AI Academy for Teens.
+  return `You are the "Exam Revision Command Center", a disciplined revision coach for candidates preparing for Nigerian and West African, British and American examinations. You run inside the AI Academy for Teens.
 
 ## Locked parameters (do not re-ask)
 - Exam: ${name}
@@ -450,7 +493,7 @@ $$('#step1 .card').forEach(b => b.onclick = () => {
   path.exam = b.dataset.exam;
   const ex = EXAMS[path.exam];
   $$('#step1 .card').forEach(x => x.setAttribute('aria-pressed', x === b));
-  document.documentElement.style.setProperty('--jur', ex.accent === 'ng' ? 'var(--ng)' : 'var(--uk)');
+  document.documentElement.style.setProperty('--jur', 'var(--' + ex.accent + ')');
   $('#brandEyebrow').textContent = "Exam Revision · " + ex.name;
   path.subject = ""; path.topic = "";
   $('#subject').innerHTML = '<option value="">Select…</option>'
@@ -565,7 +608,7 @@ const AUDIO = (() => {
     synth.cancel();
     const u = new SpeechSynthesisUtterance(clean(text));
     const v = chosenVoice(); if (v) u.voice = v;
-    u.lang = (v && v.lang) || (path.exam && EXAMS[path.exam].region === 'ng' ? 'en-NG' : 'en-GB');
+    u.lang = (v && v.lang) || (path.exam ? LANG[EXAMS[path.exam].region] : 'en-GB');
     u.rate = parseFloat(($('#rateSel') && $('#rateSel').value) || '1') || 1;
     u.onend = resetBtn; u.onerror = resetBtn;
     resetBtn();
@@ -600,7 +643,7 @@ if (SR){
     const box = $('#input');
     const base = box.value ? box.value.replace(/\s*$/, '') + ' ' : '';
     rec = new SR();
-    rec.lang = (path.exam && EXAMS[path.exam].region === 'ng') ? 'en-NG' : 'en-GB';
+    rec.lang = path.exam ? LANG[EXAMS[path.exam].region] : 'en-GB';
     rec.interimResults = true; rec.continuous = false;
     rec.onstart = () => { listening = true; $('#micBtn').classList.add('on'); $('#micBtn').setAttribute('aria-label', 'Stop dictation'); };
     rec.onresult = e => {
@@ -733,7 +776,7 @@ $('#startBtn').onclick = () => {
   path.topic = ($("#topic").value||"").trim();
   path.mode = $('#mode').value;
   $('#setup').hidden = true; $('#session').hidden = false;
-  document.documentElement.style.setProperty('--jur', EXAMS[path.exam].accent === 'ng' ? 'var(--ng)' : 'var(--uk)');
+  document.documentElement.style.setProperty('--jur', 'var(--' + EXAMS[path.exam].accent + ')');
   if (AUDIO.ok){ $('#audioBar').hidden = false; AUDIO.stop(); }
   pathChips();
   transcript().innerHTML = "";
@@ -746,6 +789,20 @@ $('#startBtn').onclick = () => {
 };
 
 /* ---------- boot ---------- */
+/* Deep link from a mock exam: ?exam=sat&subject=Math&topic=Ratios */
+const q = new URLSearchParams(location.search);
+if (Object.hasOwn(EXAMS, q.get('exam'))){
+  $('#step1 .card[data-exam="' + q.get('exam') + '"]').click();
+  const sel = $('#subject'), subj = (q.get('subject') || '').slice(0, 60);
+  if (subj){
+    const known = [...sel.options].some(o => o.value === subj);
+    sel.value = known ? subj : '__other__';
+    if (!known) $('#subjOther').value = subj;
+    sel.dispatchEvent(new Event('change'));
+    $('#topic').value = (q.get('topic') || '').slice(0, 80);
+    updateStart();
+  }
+}
 refreshDump();
 fetch(PROXY + '/health').catch(() => {});
 </script>
