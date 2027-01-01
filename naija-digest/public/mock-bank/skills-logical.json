@@ -1,0 +1,22 @@
+[
+["Series",1,"What comes next? 3, 6, 9, 12, ___",["15","14","16","18"],"Each term is 3 more than the one before it."],
+["Series",1,"What comes next? 2, 4, 8, 16, ___",["32","24","30","20"],"Each term is double the one before it."],
+["Series",1,"What comes next? A, C, E, G, ___",["I","H","J","K"],"The series skips one letter each time."],
+["Syllogisms",1,"All prefects are students. Tunde is a prefect. What must be true?",["Tunde is a student","All students are prefects","Tunde is the head prefect","Tunde likes being a prefect"],"Tunde belongs to the prefects, and every prefect is a student."],
+["Syllogisms",1,"No reptile has fur. A lizard is a reptile. What follows?",["A lizard has no fur","Anything without fur is a reptile","Some lizards have fur","Only lizards lack fur"],"If no reptile has fur and a lizard is a reptile, a lizard cannot have fur."],
+["If-then",1,"If it rains, the match is cancelled. It is raining. What follows?",["The match is cancelled","The match will go ahead","The rain will soon stop","No match is played all season"],"The condition (rain) has happened, so the result (cancellation) follows."],
+["Coding",1,"If CAT is written as DBU, how is DOG written?",["EPH","CNF","EPG","FQI"],"Each letter moves one place forward: D to E, O to P, G to H."],
+["Direction",1,"Amina is walking north and turns to her right. Which way is she now facing?",["East","West","South","North"],"Facing north, your right hand points east."],
+["Series",2,"What comes next? 1, 4, 9, 16, 25, ___",["36","34","35","49"],"These are square numbers: 1², 2², 3², 4², 5², then 6² = 36."],
+["Series",2,"What comes next? 5, 6, 8, 11, 15, ___",["20","19","21","18"],"The gaps are 1, 2, 3, 4, so the next gap is 5."],
+["Series",2,"What comes next? 3, 5, 9, 17, 33, ___",["65","49","57","66"],"Each term is double the one before, minus 1: 33 × 2 − 1 = 65."],
+["Series",2,"What comes next? AZ, BY, CX, ___",["DW","DV","EW","DX"],"The first letter goes forward one (D) while the second goes back one (W)."],
+["If-then",2,"If a pupil is late three times, the school writes home. The school has not written to Kemi’s home. If the rule was followed, what must be true?",["Kemi has not been late three times","Kemi has never once been late","Kemi has been late exactly twice","Kemi is the most punctual pupil"],"Had Kemi been late three times, a letter would have gone. No letter means that has not happened."],
+["If-then",2,"If the tank is empty, the pump runs. The pump is running. What can we conclude?",["Nothing certain about whether the tank is empty","The tank must be completely empty","The tank must be completely full","The pump must have developed a fault"],"The rule does not say an empty tank is the only reason the pump runs. This trap is called affirming the consequent."],
+["Syllogisms",2,"All the school’s drummers can read music. Some choir members are drummers. Which must be true?",["Some choir members can read music","All choir members can read music","Everyone who reads music is a drummer","All drummers are in the choir"],"The choir members who drum can read music, so at least some choir members can."],
+["Syllogisms",2,"Some farmers are teachers. All teachers can read. Which must be true?",["Some farmers can read","All farmers can read","No reader is a farmer only","Every reader is a teacher"],"The farmers who are also teachers can read."],
+["Coding",2,"If LAGOS is written as 12-1-7-15-19, how is ABUJA written?",["1-2-21-10-1","1-2-20-10-1","1-2-21-11-1","0-1-20-9-0"],"Each letter becomes its place in the alphabet: A = 1, B = 2, U = 21, J = 10."],
+["Coding",2,"If TEAM is written as MAET, how is GOAL written?",["LAOG","LOAG","GALO","OGLA"],"The word is written backwards."],
+["Direction",2,"Emeka walks 3 km north, then 4 km east. How far is he, in a straight line, from where he started?",["5 km","7 km","1 km","12 km"],"The two walks form a right angle, so the distance is √(3² + 4²) = 5 km."],
+["Direction",2,"Facing south, Bisi turns left, then left again, then right. Which way is she facing now?",["East","West","North","South"],"South, left gives east; left again gives north; right gives east."]
+]

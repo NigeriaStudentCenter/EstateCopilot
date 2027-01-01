@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>JAMB Reasoning &amp; Life Skills</title>
+<meta name="description" content="Lessons, activities, exercises and self-marked practice in reasoning, critical thinking, problem solving and life skills for JAMB candidates.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Public+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--ground:#f5f7f3;--surface:#fff;--surface-2:#eef2ec;--ink:#1a2420;--ink-soft:#54615a;--line:#d7ded6;--line-strong:#c1cbc0;
+  --accent:#a65a1c;--good:#1f7a5c;--flag:#a93b32;--flag-bg:#f8e9e6;--good-bg:#e4f2ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#11161a;--surface:#181f22;--surface-2:#1f282b;--ink:#e7ede9;--ink-soft:#9aa8a1;--line:#2b3630;--line-strong:#3a463f;
+  --accent:#e0a56a;--good:#5cc79e;--flag:#e79188;--flag-bg:#33211e;--good-bg:#1c2a25}}
+:root[data-theme="dark"]{--ground:#11161a;--surface:#181f22;--surface-2:#1f282b;--ink:#e7ede9;--ink-soft:#9aa8a1;--line:#2b3630;--line-strong:#3a463f;
+  --accent:#e0a56a;--good:#5cc79e;--flag:#e79188;--flag-bg:#33211e;--good-bg:#1c2a25}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(1rem,3.5vw,2.4rem) clamp(.9rem,3.5vw,1.8rem) 3rem}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:560;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.8rem,5vw,2.5rem);font-weight:640}
+h2{font-size:1.3rem}
+h3{font-size:1.08rem;margin-top:1.1rem}
+h3:first-child{margin-top:0}
+p{margin:0}
+a{color:var(--accent)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.mast{border-bottom:2px solid var(--ink);padding-bottom:1rem}
+.sub,.note{color:var(--ink-soft)}
+.sub{margin-top:.5rem;max-width:58ch}
+.note{font-size:.85rem;margin-top:.5rem}
+.links{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin-top:.7rem;font-size:.88rem;font-weight:600}
+.box{margin-top:1.2rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:1.1rem 1.2rem}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-top:1.2rem}
+@media (max-width:520px){.cards{grid-template-columns:1fr}}
+.card{text-align:left;border:1.5px solid var(--line-strong);background:var(--surface);border-radius:10px;padding:.75rem .9rem}
+.card b{display:block}.card span{display:block;font-size:.82rem;color:var(--ink-soft)}
+.card .best{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--good);margin-top:.25rem}
+.card[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+.tabs{display:flex;gap:.4rem;margin-top:1.2rem;flex-wrap:wrap}
+.tabs button,.ghost{background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:.4rem .8rem;font-weight:600;font-size:.88rem}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.primary{background:var(--accent);color:var(--ground);border:none;border-radius:10px;padding:.6rem 1.1rem;font-weight:700}
+a.primary{display:inline-block;text-decoration:none;margin-top:.8rem}
+.nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.qtext{white-space:pre-wrap;overflow-wrap:anywhere}
+.passage{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface-2);border-radius:10px;padding:.8rem .95rem;margin-top:1rem;font-size:.95rem}
+.q{margin-top:1.1rem;border-top:1px solid var(--line);padding-top:1rem}
+.opts{display:grid;gap:.45rem;margin-top:.6rem}
+.opt{display:flex;gap:.7rem;text-align:left;border:1.5px solid var(--line-strong);background:var(--surface);border-radius:10px;padding:.55rem .75rem;overflow-wrap:anywhere}
+.opt i{font-style:normal;font-family:"IBM Plex Mono",monospace;color:var(--ink-soft)}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--flag);background:var(--flag-bg)}
+.why{margin-top:.55rem;font-size:.92rem}
+.ok{color:var(--good);font-weight:700}.no{color:var(--flag);font-weight:700}
+ul,ol{margin:.5rem 0 0;padding-left:1.2rem}
+li+li{margin-top:.25rem}
+.item{margin-top:.6rem;border:1px solid var(--line);border-radius:10px;padding:.6rem .75rem}
+.item.right{border-color:var(--good);background:var(--good-bg)}
+.item.wrong{border-color:var(--flag);background:var(--flag-bg)}
+.item select{display:block;width:100%;margin-top:.4rem;background:var(--surface);border:1.5px solid var(--line-strong);border-radius:8px;padding:.4rem .5rem}
+.move{display:flex;gap:.6rem;align-items:center}
+.move span{flex:1}
+.move button{width:2.2rem;height:2.2rem;flex:none;background:var(--surface);border:1px solid var(--line-strong);border-radius:7px}
+.move button:disabled{opacity:.35}
+.check{display:flex;gap:.6rem;align-items:flex-start;margin-top:.5rem}
+.check input{margin-top:.35rem;accent-color:var(--accent)}
+.big{font-family:"Fraunces",Georgia,serif;font-size:clamp(2.2rem,8vw,3rem);font-weight:640;line-height:1;color:var(--accent)}
+.topic{display:grid;grid-template-columns:1fr auto;gap:.2rem .8rem;margin-top:.7rem;font-size:.9rem}
+.meter{grid-column:1/-1;height:.45rem;background:var(--surface-2);border-radius:9px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent)}
+@media print{.mast,.cards,.tabs,.noprint,#about,#full{display:none!important}body{background:#fff;color:#000}.box{border:none;padding:0}.q{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <p class="eyebrow">AI Academy for Teens · JAMB</p>
+    <h1>Reasoning &amp; Life Skills</h1>
+    <p class="sub">Learn, practise and test the new areas JAMB is considering for the UTME. Every answer is marked for you, with the reason.</p>
+    <nav class="links" aria-label="Related pages">
+      <a href="/mock-exams.html?country=ng">← Mock Exam Command Center</a>
+      <a href="/mock-exams.html?country=ng&amp;exam=jamb&amp;subject=skills">60-question paper →</a>
+    </nav>
+  </header>
+
+  <section class="box" id="about">
+    <h2>What JAMB has said</h2>
+    <p class="why">In September 2026 JAMB set up a committee to plan how life skills and critical thinking, including analytical, logical and verbal reasoning, could be added to the UTME, either as a separate test or inside the existing subjects. The format and start date have not been announced.</p>
+    <p class="note">Sources: <a href="https://von.gov.ng/jamb-moves-to-add-critical-thinking-skills-to-utme/" target="_blank" rel="noopener">Voice of Nigeria, 17 September 2026</a> · <a href="https://www.thisdaylive.com/2026/10/22/jamb-to-test-critical-thinking-problem-solving-skills-in-utme-says-registrar/" target="_blank" rel="noopener">ThisDay, 22 October 2026</a></p>
+  </section>
+
+  <div class="cards" id="areas"></div>
+  <div class="box" id="full">
+    <h2>Ready for a full test?</h2>
+    <p class="why">60 fresh questions, 10 from each area, timed or untimed, marked with a score for each area.</p>
+    <a class="primary" href="/mock-exams.html?country=ng&amp;exam=jamb&amp;subject=skills">Take the 60-question paper</a>
+  </div>
+
+  <main id="study" hidden>
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-tab="learn">Learn</button>
+      <button role="tab" data-tab="activities">Activities</button>
+      <button role="tab" data-tab="exercises">Exercises</button>
+      <button role="tab" data-tab="practice">Practice test</button>
+    </div>
+    <div class="box" id="panel"></div>
+  </main>
+  <p class="note" id="err" hidden>The lessons could not be loaded. Please refresh the page.</p>
+</div>
+
+<script>
+'use strict';
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+function el(tag, props, ...kids){
+  const n = Object.assign(document.createElement(tag), props || {});
+  n.append(...kids.filter(k => k != null && k !== false && k !== ''));
+  return n;
+}
+const LETTERS = 'ABCD';
+const store = {
+  get(k, d){ try { return JSON.parse(localStorage.getItem('skills.' + k)) ?? d; } catch { return d; } },
+  set(k, v){ try { localStorage.setItem('skills.' + k, JSON.stringify(v)); } catch {} }
+};
+const json = name => fetch(`mock-bank/${name}.json?v=1`).then(r => { if (!r.ok) throw new Error(name); return r.json(); });
+const mix = list => list.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+
+let AREAS = [], area = null, tab = 'learn';
+const banks = new Map();
+/* a bank row is [topic, difficulty, question, options with the right one first, explanation]; passage groups share a text */
+async function bank(id){
+  if (!banks.has(id)) banks.set(id, (await json('skills-' + id)).flatMap(d => Array.isArray(d) ? [d] : d.items.map(it => [...it, d.passage]))
+    .map(([topic, d, q, options, why, passage]) => ({topic, d, q, options, why, passage})));
+  return banks.get(id);
+}
+const shuffled = item => { const options = mix(item.options); return {...item, options, answer: options.indexOf(item.options[0])}; };
+
+function drawAreas(){
+  const best = store.get('best', {});
+  $('#areas').replaceChildren(...AREAS.map(a => {
+    const b = el('button', {className:'card', onclick: () => open(a.id)},
+      el('b', {textContent: a.name}), el('span', {textContent: a.blurb}),
+      best[a.id] != null && el('span', {className:'best', textContent:`Best practice test: ${best[a.id]} of 12`}));
+    b.setAttribute('aria-pressed', area?.id === a.id);
+    return b;
+  }));
+}
+function open(id, nextTab = 'learn', scroll = true){
+  area = AREAS.find(a => a.id === id);
+  if (!area) return;
+  history.replaceState(null, '', '#' + id);
+  drawAreas(); $('#study').hidden = false;
+  show(nextTab);
+  if (scroll) $('#study').scrollIntoView({block:'start'});
+}
+async function show(name){
+  tab = name;
+  $$('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === name));
+  const a = area, panel = $('#panel');
+  panel.replaceChildren(el('p', {className:'note', textContent:'Loading…'}));
+  try {
+    const content = await ({learn, activities, exercises, practice})[name](a);
+    if (area === a && tab === name) panel.replaceChildren(...content);
+  } catch { panel.replaceChildren(el('p', {textContent:'That part could not be loaded. Please try again.'})); }
+}
+$$('#tabs button').forEach(b => b.onclick = () => show(b.dataset.tab));
+
+const heading = (text) => el('h2', {textContent: text});
+const onward = (text, name) => el('div', {className:'nav noprint'}, el('button', {className:'primary', textContent: text, onclick: () => { show(name); $('#study').scrollIntoView(); }}));
+
+/* ---------- learn ---------- */
+function learn(a){
+  return [
+    heading(a.name),
+    ...a.learn.flatMap(([h, p]) => [el('h3', {textContent: h}), el('p', {textContent: p})]),
+    el('h3', {textContent:'Worked examples'}),
+    ...a.examples.map(([q, ans]) => el('div', {className:'item'}, el('p', {className:'qtext', textContent: q}),
+      el('details', {}, el('summary', {textContent:'Try it first, then show the answer'}), el('p', {className:'why', textContent: ans})))),
+    el('h3', {textContent:'Common traps'}),
+    el('ul', {}, ...a.traps.map(t => el('li', {textContent: t}))),
+    onward('Next: activities', 'activities'),
+    el('div', {className:'nav noprint'}, el('button', {className:'ghost', textContent:'Teacher’s copy: every question with answers', onclick: () => teacher(a)}))
+  ];
+}
+
+/* ---------- activities ---------- */
+function sortActivity(act){
+  const box = el('div'), result = el('p', {className:'why'});
+  result.setAttribute('aria-live', 'polite');
+  const draw = () => {
+    result.textContent = '';
+    const rows = mix(act.items).map(([text, cat, why]) => {
+      const sel = el('select', {}, el('option', {value:'', textContent:'Choose…'}), ...act.cats.map((c, k) => el('option', {value:k, textContent:c})));
+      sel.setAttribute('aria-label', text);
+      const note = el('p', {className:'why'});
+      return {cat, why, sel, note, row: el('div', {className:'item'}, el('p', {textContent: text}), sel, note)};
+    });
+    const mark = el('button', {className:'primary', textContent:'Mark my activity', onclick: () => {
+      const blank = rows.filter(r => r.sel.value === '').length;
+      if (blank){ result.textContent = `Choose an answer for all the items first (${blank} left).`; return; }
+      let got = 0;
+      rows.forEach(r => {
+        const ok = Number(r.sel.value) === r.cat; got += ok; r.sel.disabled = true;
+        r.row.classList.add(ok ? 'right' : 'wrong');
+        r.note.textContent = (ok ? '✓ Correct. ' : `✗ The answer is “${act.cats[r.cat]}”. `) + r.why;
+      });
+      result.textContent = `You scored ${got} of ${rows.length}. ` + (got === rows.length ? 'All correct.' : 'Read the notes on the ones you missed, then try again.');
+      mark.disabled = true;
+    }});
+    box.replaceChildren(...rows.map(r => r.row), el('div', {className:'nav'}, mark, el('button', {className:'ghost', textContent:'Start again', onclick: draw})), result);
+  };
+  draw();
+  return box;
+}
+function orderActivity(act){
+  const box = el('div');
+  let order, marked;
+  const start = () => { do order = mix(act.items.map((_, i) => i)); while (order.every((v, i) => v === i)); marked = false; draw(); };
+  const draw = () => {
+    const move = (i, by) => { [order[i], order[i + by]] = [order[i + by], order[i]]; draw(); };
+    const got = order.filter((v, i) => v === i).length;
+    box.replaceChildren(
+      ...order.map((v, i) => {
+        const arrow = (label, by, off) => { const b = el('button', {textContent: by < 0 ? '↑' : '↓', disabled: marked || off, onclick: () => move(i, by)}); b.setAttribute('aria-label', label); return b; };
+        return el('div', {className:'item move' + (marked ? (v === i ? ' right' : ' wrong') : '')},
+          el('span', {textContent: `${i + 1}. ${act.items[v]}` + (marked ? (v === i ? '  ✓' : `  ✗ belongs at ${v + 1}`) : '')}),
+          arrow(`Move up: ${act.items[v]}`, -1, i === 0), arrow(`Move down: ${act.items[v]}`, 1, i === order.length - 1));
+      }),
+      el('div', {className:'nav'},
+        el('button', {className:'primary', textContent:'Mark my order', disabled: marked, onclick: () => { marked = true; draw(); }}),
+        el('button', {className:'ghost', textContent:'Start again', onclick: start})),
+      marked ? el('p', {className:'why', textContent: `${got} of ${order.length} in the right place. ${act.why}`}) : '');
+  };
+  start();
+  return box;
+}
+function checklist(a){
+  const t = a.task, result = el('p', {className:'why'});
+  result.setAttribute('aria-live', 'polite');
+  const saved = store.get('task.' + a.id, []);
+  const boxes = t.steps.map((s, i) => el('input', {type:'checkbox', checked: !!saved[i], onchange: () => { store.set('task.' + a.id, boxes.map(b => b.checked)); result.textContent = ''; }}));
+  return [el('h3', {textContent: 'Away from the screen: ' + t.title}),
+    ...t.steps.map((s, i) => el('label', {className:'check'}, boxes[i], el('span', {textContent: s}))),
+    el('div', {className:'nav'}, el('button', {className:'primary', textContent:'Check myself', onclick: () => {
+      const left = t.steps.filter((_, i) => !boxes[i].checked);
+      result.textContent = !left.length ? 'Complete. Well done: you have used this skill on something real.'
+        : `${t.steps.length - left.length} of ${t.steps.length} done. Next step to finish: “${left[0]}”`;
+    }})), result];
+}
+function activities(a){
+  return [heading('Activities'),
+    ...a.activities.flatMap(act => [el('h3', {textContent: act.title}), el('p', {textContent: act.how || ''}), (act.type === 'sort' ? sortActivity : orderActivity)(act)]),
+    ...checklist(a),
+    onward('Next: exercises', 'exercises')];
+}
+
+/* ---------- questions ---------- */
+function question(item, number, withPassage){
+  const opts = el('div', {className:'opts'}), why = el('p', {className:'why'});
+  why.setAttribute('aria-live', 'polite');
+  const node = el('div', {className:'q'},
+    withPassage && item.passage && el('div', {className:'passage', textContent: item.passage}),
+    el('p', {className:'qtext', textContent: `${number}. ${item.q}`}), opts, why);
+  const state = {item, node, pick: null, done: false};
+  const draw = () => opts.replaceChildren(...item.options.map((o, k) => {
+    const right = state.done && k === item.answer, wrong = state.done && k === state.pick && !right;
+    const b = el('button', {className:'opt' + (right ? ' right' : wrong ? ' wrong' : ''), disabled: state.done,
+      onclick: () => { state.pick = k; draw(); state.onpick?.(); }},
+      el('i', {textContent: LETTERS[k]}), el('span', {textContent: o + (right ? '  ✓ correct' : wrong ? '  ✗ your answer' : '')}));
+    b.setAttribute('aria-pressed', state.pick === k);
+    return b;
+  }));
+  state.reveal = () => {
+    state.done = true; draw();
+    const ok = state.pick === item.answer;
+    why.replaceChildren(el('span', {className: ok ? 'ok' : 'no', textContent: ok ? 'Well done. ' : state.pick == null ? 'Not answered. ' : 'Not quite. '}), item.why);
+  };
+  draw();
+  return state;
+}
+function questions(items){
+  let last = '';
+  return items.map((item, i) => { const s = question(item, i + 1, item.passage !== last); last = item.passage; return s; });
+}
+async function exercises(a){
+  const qs = questions((await bank(a.id)).filter(q => q.d === 1).map(shuffled));
+  const tallyLine = el('p', {className:'note'});
+  tallyLine.setAttribute('aria-live', 'polite');
+  const update = () => {
+    const done = qs.filter(s => s.done), got = done.filter(s => s.pick === s.item.answer).length;
+    tallyLine.textContent = done.length < qs.length ? `${got} correct out of ${done.length} answered, ${qs.length - done.length} to go.`
+      : `Finished: ${got} of ${qs.length}. ` + (got >= qs.length - 1 ? 'You are ready for the practice test.' : 'Read the lesson again, then try these once more.');
+  };
+  qs.forEach(s => s.onpick = () => { s.reveal(); update(); });
+  update();
+  return [heading('Exercises'), el('p', {textContent:'Warm-up questions. You see the mark and the reason as soon as you answer.'}), ...qs.map(s => s.node), tallyLine,
+    el('div', {className:'nav'}, el('button', {className:'ghost', textContent:'Start again', onclick: () => { show('exercises'); $('#study').scrollIntoView(); }})),
+    onward('Next: practice test', 'practice')];
+}
+async function practice(a){
+  const qs = questions((await bank(a.id)).filter(q => q.d > 1).map(shuffled));
+  const result = el('div'), status = el('p', {className:'why'});
+  status.setAttribute('aria-live', 'polite');
+  let warned = false;
+  const mark = el('button', {className:'primary', textContent:'Mark my test', onclick: () => {
+    const blank = qs.filter(s => s.pick == null).length;
+    if (blank && !warned){ warned = true; status.textContent = `${blank} not answered yet. Press “Mark my test” again to mark it as it is.`; return; }
+    qs.forEach(s => s.reveal()); mark.disabled = true; status.textContent = '';
+    const got = qs.filter(s => s.pick === s.item.answer).length;
+    const best = store.get('best', {}); best[a.id] = Math.max(got, best[a.id] ?? 0); store.set('best', best); drawAreas();
+    const topics = [...qs.reduce((m, s) => { const t = m.get(s.item.topic) || [0, 0]; t[0] += s.pick === s.item.answer; t[1]++; return m.set(s.item.topic, t); }, new Map())];
+    const weak = topics.filter(([, [g, n]]) => g < n).sort((x, y) => x[1][0] / x[1][1] - y[1][0] / y[1][1]).slice(0, 2).map(([t]) => t.toLowerCase());
+    const share = got / qs.length;
+    result.replaceChildren(
+      el('p', {className:'big', textContent: `${got} / ${qs.length}`}),
+      el('p', {textContent: (share >= .8 ? 'Strong work.' : share >= .5 ? 'Good progress.' : 'Every miss shows you what to learn next.')
+        + (weak.length ? ` Work next on: ${weak.join(' and ')}.` : ' Try the 60-question paper.')}),
+      ...topics.map(([t, [g, n]]) => el('div', {className:'topic'}, el('span', {textContent: t}), el('b', {textContent: `${g}/${n}`}), el('div', {className:'meter'}, el('i', {style:`width:${100 * g / n}%`})))),
+      el('p', {className:'note', textContent:'Scroll up to read the reason for each answer.'}),
+      el('div', {className:'nav'}, el('button', {className:'primary', textContent:'Try again', onclick: () => { show('practice'); $('#study').scrollIntoView(); }}),
+        el('button', {className:'ghost', textContent:'Back to the lesson', onclick: () => { show('learn'); $('#study').scrollIntoView(); }})));
+    result.scrollIntoView({block:'nearest'});
+  }});
+  return [heading('Practice test'), el('p', {textContent:'Answer all the questions, then mark your test to see your score and the reasons.'}),
+    ...qs.map(s => s.node), el('div', {className:'nav'}, mark), status, result];
+}
+
+/* ---------- teacher's copy ---------- */
+async function teacher(a){
+  const items = [...await bank(a.id), ...(await bank('exam')).filter(q => q.topic === a.name)];
+  if (area !== a) return;
+  const qs = questions(items.map(q => ({...q, answer: 0})));
+  qs.forEach(s => { s.pick = 0; s.reveal(); $('.ok', s.node).textContent = ''; });
+  $('#panel').replaceChildren(heading(`Teacher’s copy: ${a.name}`),
+    el('p', {textContent: `${items.length} questions with answers and reasons.`}),
+    el('div', {className:'nav noprint'}, el('button', {className:'ghost', textContent:'← Back to the lesson', onclick: () => show('learn')}),
+      el('button', {className:'ghost', textContent:'Print or save as PDF', onclick: () => window.print()})),
+    ...qs.map(s => s.node));
+}
+
+json('skills-lessons').then(list => {
+  AREAS = list; drawAreas();
+  const id = location.hash.slice(1);
+  if (id) open(id);
+  window.addEventListener('hashchange', () => { const next = location.hash.slice(1); if (next !== area?.id) open(next); });
+}).catch(() => { $('#err').hidden = false; });
+</script>
+</body>
+</html>

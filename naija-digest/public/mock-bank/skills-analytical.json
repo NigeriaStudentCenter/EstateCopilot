@@ -1,0 +1,30 @@
+[
+["Ordering",1,"Ada is taller than Bola, and Bola is taller than Chike. Who is the shortest?",["Chike","Bola","Ada","It cannot be told"],"From tallest to shortest: Ada, Bola, Chike."],
+["Ordering",1,"In a race, Musa finished before Joy but after Ken. Who finished first of the three?",["Ken","Musa","Joy","It cannot be told"],"Ken came before Musa, and Musa came before Joy."],
+["Family relationships",1,"Uche is the son of my father’s only daughter. I am a man. What is Uche to me?",["Nephew","Son","Cousin","Brother"],"My father’s only daughter is my sister, and my sister’s son is my nephew."],
+["Family relationships",1,"Halima is the sister of Sani’s mother. What is Halima to Sani?",["Aunt","Cousin","Niece","Grandmother"],"Your mother’s sister is your aunt."],
+{"passage":"Books borrowed from a school library in one week\nMonday: 24\nTuesday: 18\nWednesday: 30\nThursday: 18","items":[
+["Reading data",1,"On which day were the most books borrowed?",["Wednesday","Monday","Tuesday","Thursday"],"Wednesday’s 30 is the largest number."],
+["Reading data",1,"How many books were borrowed altogether?",["90","88","72","92"],"24 + 18 + 30 + 18 = 90."]
+]},
+["Grouping",1,"A quiz pair needs one girl and one boy. The girls are Ife and Zainab; the boys are Obi, Dan and Yusuf. How many different pairs are possible?",["6","5","3","2"],"Each of the 2 girls can pair with each of the 3 boys: 2 × 3 = 6."],
+["Ordering",1,"The day after tomorrow is Friday. What day was yesterday?",["Tuesday","Monday","Wednesday","Thursday"],"If the day after tomorrow is Friday, today is Wednesday, so yesterday was Tuesday."],
+{"passage":"Five students, P, Q, R, S and T, sit in a row of seats numbered 1 to 5 from the left.\n• R sits in seat 3.\n• P sits at one end.\n• Q sits immediately to the right of P.\n• S sits immediately to the right of R.","items":[
+["Arrangement",2,"Who sits in seat 5?",["T","P","Q","S"],"R is 3 and S is 4. P must be at seat 1, because Q needs a seat to P’s right. Q is 2, so T is 5."],
+["Arrangement",2,"Who sits between P and R?",["Q","S","T","Nobody"],"The row is P, Q, R, S, T."],
+["Arrangement",2,"Which two students sit farthest apart?",["P and T","Q and T","P and S","R and T"],"P is in seat 1 and T in seat 5."]
+]},
+{"passage":"Four clubs meet, one on each day from Monday to Thursday: Art, Chess, Debate and Science.\n• Science meets on Monday.\n• Chess does not meet on Thursday.\n• Debate meets the day after Chess.\n• Art does not meet on Tuesday.","items":[
+["Scheduling",2,"On which day does Debate meet?",["Wednesday","Tuesday","Thursday","Monday"],"Chess cannot be Wednesday, or Art would be left with Tuesday. So Chess is Tuesday and Debate Wednesday."],
+["Scheduling",2,"Which club meets on Thursday?",["Art","Chess","Debate","Science"],"Science is Monday, Chess Tuesday and Debate Wednesday, leaving Art for Thursday."]
+]},
+{"passage":"One week’s sales at a school tuck shop\nChin-chin: 50 packs at ₦150 each\nZobo: 60 bottles at ₦100 each\nPuff-puff: 90 pieces at ₦50 each","items":[
+["Reading data",2,"Which item brought in the most money?",["Chin-chin","Zobo","Puff-puff","All brought in the same"],"Chin-chin ₦7,500, zobo ₦6,000, puff-puff ₦4,500. The item with the most pieces sold did not earn the most."],
+["Reading data",2,"How much more money did zobo bring in than puff-puff?",["₦1,500","₦2,000","₦1,000","₦3,000"],"Zobo: 60 × ₦100 = ₦6,000. Puff-puff: 90 × ₦50 = ₦4,500."],
+["Reading data",2,"How much money was taken altogether?",["₦18,000","₦17,500","₦19,500","₦15,000"],"₦7,500 + ₦6,000 + ₦4,500 = ₦18,000."],
+["Reading data",2,"The puff-puff money is what fraction of the zobo money?",["3/4","2/3","3/2","1/2"],"₦4,500 out of ₦6,000 simplifies to 3/4."]
+]},
+["Grouping",2,"Two prefects are chosen from Ada, Bayo, Chi and Dele. Ada and Bayo cannot both be chosen. How many different pairs are possible?",["5","6","4","3"],"Four people make 6 pairs; removing the Ada–Bayo pair leaves 5."],
+["Family relationships",2,"Pointing to a photograph, Kunle says: “Her mother is the only daughter of my mother.” What is the girl in the photograph to Kunle?",["Niece","Sister","Daughter","Cousin"],"The only daughter of Kunle’s mother is his sister, so the girl is his sister’s daughter."],
+["Ordering",2,"Zara scored more than Femi. Gift scored less than Femi. Hauwa scored more than Zara. Who came second?",["Zara","Femi","Hauwa","Gift"],"From highest to lowest: Hauwa, Zara, Femi, Gift."]
+]

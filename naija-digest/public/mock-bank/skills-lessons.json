@@ -1,0 +1,113 @@
+[
+{"id":"verbal","name":"Verbal reasoning","blurb":"Word relationships, meaning and what a text really says.",
+"learn":[
+["What it tests","How well you understand words and ideas: relationships between words, meaning in context, completing sentences and drawing sound conclusions from a short text."],
+["Analogies","Say the link between the first pair as a full sentence: “A thermometer measures temperature.” Then test each choice in the same sentence, keeping the same order."],
+["Meaning in context","Cover the word and guess it from the rest of the sentence. Then pick the choice closest to your guess."],
+["Signal words","“Although”, “but” and “far from” announce a contrast. “So”, “because” and “therefore” announce a cause or result."],
+["Inference","Choose what the text supports, not what you already believe. If you cannot point to the words that back it, leave it."]],
+"examples":[
+["Knife is to cut as pen is to ____.","Say the link: a knife is used to cut. A pen is used to write."],
+["“Rather than being generous, the donor was stingy.” What does “stingy” mean?","“Rather than being generous” signals the opposite, so stingy means unwilling to give."]],
+"traps":["A choice that is connected to the topic but not in the same way, such as “chalk” for a teacher’s workplace.","A statement that sounds true in life but is not in the passage."],
+"activities":[
+{"type":"sort","title":"Name the relationship","how":"Choose how the two words in each pair are related.","cats":["Same meaning","Opposite meaning","Part and whole","Tool and its job"],
+"items":[["happy : glad",0,"Both describe pleasure."],["scarce : plentiful",1,"One means little, the other much."],["page : book",2,"A page is part of a book."],["scale : weighing",3,"A scale is used for weighing."],["begin : commence",0,"To commence is to begin."],["victory : defeat",1,"Winning is the opposite of losing."],["wheel : bicycle",2,"A wheel is part of a bicycle."],["saw : cutting wood",3,"A saw is used to cut wood."]]},
+{"type":"order","title":"Build the paragraph","how":"Put the sentences in the order that tells the story clearly.",
+"items":["A school in our area decided to start a small vegetable garden.","First, the pupils cleared a patch of land behind the classrooms.","Next, they sowed ugu and tomato seeds there in straight rows.","After weeks of watering and weeding, the crops were ready.","Finally, the harvest was shared with the school kitchen."],
+"why":"An opening idea comes first; “First”, “Next”, “After” and “Finally” then fix the order."}],
+"task":{"title":"Word diary (one week)","steps":["I noted five new words from a newspaper or book.","I guessed each meaning from its sentence before looking it up.","I checked each word in a dictionary.","I used each word in a sentence of my own.","I made one analogy using two of the words."]}},
+
+{"id":"logical","name":"Logical reasoning","blurb":"What must follow, and the rule behind a pattern.",
+"learn":[
+["What it tests","Whether you can work out what must be true from given statements, and find the rule in a series or code."],
+["Must, not might","The right answer is true in every possible case. If you can imagine one case where the statements hold but the choice is false, reject it."],
+["If-then statements","From “If A then B”: when A happens, B follows. When B does not happen, A did not happen. But B happening does not prove A."],
+["Circles for “all” and “some”","Draw a circle for each group. “All” puts one circle inside another; “some” makes them overlap; “no” keeps them apart."],
+["Series and codes","Check differences first, then multiplication, then squares, then two patterns taking turns. For letters, write the alphabet positions."]],
+"examples":[
+["If the bell rings, class ends. Class has not ended. What follows?","The bell has not rung. Had it rung, class would have ended."],
+["7, 10, 16, 28, ___","The gaps are 3, 6, 12, which double each time. The next gap is 24, giving 52."]],
+"traps":["Believing a conclusion because it is true in real life, even though the statements do not prove it.","Turning “If A then B” around into “If B then A”."],
+"activities":[
+{"type":"sort","title":"Does it follow?","how":"Decide whether each conclusion must be true if the statements before it are true.","cats":["Follows","Does not follow"],
+"items":[["All goats are animals. Billy is a goat. So Billy is an animal.",0,"Billy is inside the group of goats, which is inside the group of animals."],["All goats are animals. Rex is an animal. So Rex is a goat.",1,"Rex could be any other animal."],["If it is Sunday, the shop is closed. It is Sunday. So the shop is closed.",0,"The condition is met."],["If it is Sunday, the shop is closed. The shop is closed. So it is Sunday.",1,"It may be closed for another reason."],["If it is Sunday, the shop is closed. The shop is open. So it is not Sunday.",0,"On a Sunday it would be closed."],["No pupil was absent. Ade is a pupil. So Ade was not absent.",0,"“No pupil” includes Ade."],["Some cars are red. My uncle has a car. So my uncle’s car is red.",1,"“Some” does not tell us about any one car."],["If you water the plant, it grows. Sade did not water it. So it did not grow.",1,"Rain or another person might have watered it."]]},
+{"type":"order","title":"Follow the chain","how":"Put the events in the order in which each one leads to the next.",
+"items":["Heavy rain falls through the night.","The drains fill up and overflow.","Water covers the main road.","The school buses cannot get through.","Many pupils arrive late."],
+"why":"Each event is the cause of the one that follows it."}],
+"task":{"title":"Be the examiner","steps":["I wrote a number series with a clear rule.","I wrote a pair of statements with a conclusion that follows.","I wrote one with a conclusion that does not follow.","I asked a classmate to solve them.","I explained my rule to them."]}},
+
+{"id":"analytical","name":"Analytical reasoning","blurb":"Arrange clues, read figures and untangle relationships.",
+"learn":[
+["What it tests","Organising several pieces of information at once: seating and timetable puzzles, groups, family relationships, tables and figures."],
+["Draw it","Never solve a puzzle in your head. Draw the seats, the days or the family tree and fill them in."],
+["Firm clues first","Start with clues that fix a position, such as “R is in seat 3”. Then use the clues that link to it."],
+["Reading figures","Check what is being counted and the unit. “How much more” means subtract; a percentage increase is the rise divided by the starting figure."],
+["True, false or cannot tell","If the information does not settle it either way, the answer is “cannot tell”."]],
+"examples":[
+["Ola is older than Uju. Uju is older than Ike. Who is youngest?","Write them in a line: Ola, Uju, Ike. Ike is youngest."],
+["Sales rose from 80 to 100. What is the percentage increase?","The rise is 20. 20 ÷ 80 = 25%."]],
+"traps":["Dividing a rise by the new figure instead of the old one.","Assuming something the clues never said, such as that a row is a circle."],
+"activities":[
+{"type":"sort","title":"Who sits where?","how":"Four friends sit in seats 1 to 4. Dayo is in seat 2. Ebere sits immediately to the right of Dayo (one number higher). Funmi is not in seat 1. Give each friend a seat.","cats":["Seat 1","Seat 2","Seat 3","Seat 4"],
+"items":[["Dayo",1,"The first clue fixes this."],["Ebere",2,"Immediately to the right of seat 2 is seat 3."],["Funmi",3,"Seats 1 and 4 are left, and Funmi is not in seat 1."],["Garba",0,"Seat 1 is the only one left."]]},
+{"type":"sort","title":"Read the register","how":"A class has 40 pupils. Present: Monday 38, Tuesday 40, Wednesday 35, Thursday 40, Friday 30. Judge each statement.","cats":["True","False","Cannot tell"],
+"items":[["Everyone was present on Tuesday.",0,"40 of 40."],["Friday had the lowest attendance.",0,"30 is the smallest figure."],["Average attendance was above 37.",1,"183 ÷ 5 = 36.6."],["Five pupils were absent on Wednesday.",0,"40 − 35 = 5."],["Attendance fell every day after Tuesday.",1,"It rose again on Thursday."],["The pupils absent on Friday were ill.",2,"The figures give no reasons."]]}],
+"task":{"title":"Timetable detective","steps":["I wrote my weekly timetable as a table.","I worked out my total study hours.","I found my busiest and lightest days.","I wrote three true or false statements about it.","I swapped with a classmate and checked the answers."]}},
+
+{"id":"critical","name":"Critical thinking","blurb":"Judge arguments, evidence and what you read online.",
+"learn":[
+["What it tests","Whether you can weigh a claim: tell fact from opinion, find the assumption, judge the evidence and spot faulty reasoning."],
+["Take the argument apart","Find the conclusion (what they want you to believe) and the reasons. Words like “so” and “because” help."],
+["Find the gap","An assumption is the unstated link that must be true for the reasons to support the conclusion."],
+["Other explanations","When two things happen together, ask whether one caused the other, whether something else caused both, or whether it is chance."],
+["Check before you share","Who says it? What is the evidence? Do other trusted sources agree? Is it pushing you to act in a hurry?"]],
+"examples":[
+["“My cousin used this cream and her spots cleared, so it works.” What is weak here?","One person is not enough evidence, and the spots might have cleared anyway."],
+["“The road is wet, so it has rained.” Is this certain?","No. A burst pipe or a washing truck could also wet the road."]],
+"traps":["Agreeing with an argument because you like its conclusion.","Treating a large percentage as important without asking “a percentage of how many?”"],
+"activities":[
+{"type":"sort","title":"Fact or opinion?","how":"A fact can be checked and shown true or false. An opinion is a judgement.","cats":["Fact","Opinion"],
+"items":[["The River Niger flows through Nigeria.",0,"A map can confirm it."],["Football is the most beautiful sport.",1,"Beauty is a matter of taste."],["A triangle has three sides.",0,"True by definition."],["Students should wear uniforms.",1,"“Should” signals a judgement."],["Abuja is the capital of Nigeria.",0,"It can be checked."],["Reading is more fun than watching films.",1,"People differ about what is fun."],["Water is made of hydrogen and oxygen.",0,"It can be tested."],["Our school has the friendliest pupils.",1,"There is no agreed measure of friendliest."]]},
+{"type":"sort","title":"Name the faulty reasoning","how":"Choose what goes wrong in each argument.","cats":["Attacks the person","Only two choices","Everyone does it","False cause"],
+"items":[["“He is too young to have a good idea about water supply.”",0,"It judges the speaker, not the idea."],["“All my friends copy homework, so it is fine.”",2,"Numbers do not make it right."],["“Buy this phone or stay behind forever.”",1,"There are many other choices."],["“A black cat crossed my path and then I failed.”",3,"Order in time does not show cause."],["“Don’t trust her figures; she supports the other team.”",0,"The figures themselves are never examined."],["“Either we ban all phones or nobody will learn.”",1,"There are rules in between."],["“Thousands have joined this money scheme, so it is safe.”",2,"Popularity is not safety."],["“I changed my pen and my marks rose, so the pen did it.”",3,"Something else, such as study, may explain it."]]}],
+"task":{"title":"Check a real claim","steps":["I chose a claim I saw online this week.","I noted who made it and when.","I wrote down what evidence it offers.","I compared it with a second trusted source.","I decided: supported, not supported or cannot tell."]}},
+
+{"id":"problem","name":"Problem solving and decisions","blurb":"Plan, calculate and choose sensibly between options.",
+"learn":[
+["What it tests","Using information to reach a goal: money, time and rate problems, planning, comparing options and choosing a sensible action."],
+["Understand","State what you are asked to find and list what you know. Ignore details that do not matter."],
+["Plan","Pick a method: a short calculation, a table, a diagram, or working backwards from the answer."],
+["Decide by criteria","Write what a good choice must have. Reject options that fail a “must”, then compare the rest."],
+["Check","Does the answer make sense? Have you answered the question asked, in the right unit?"]],
+"examples":[
+["6 exercise books cost ₦1,800. What do 10 cost?","One costs ₦300, so 10 cost ₦3,000."],
+["You must choose between two after-school classes. One is cheaper but clashes with your chores.","If attending is a must, the clash rules it out, however cheap it is."]],
+"traps":["Rounding down when people or containers are involved: 8.6 buses means 9.","Acting before finding out the cause of the problem."],
+"activities":[
+{"type":"order","title":"Steps to a solution","how":"Put the steps in a sensible order.",
+"items":["Say clearly what the problem is.","Gather the facts about it.","List several possible solutions.","Compare them and choose one.","Carry out the chosen plan.","Check whether the problem is solved."],
+"why":"Understanding comes before ideas, ideas before action, and action before review."},
+{"type":"sort","title":"What do you need to know?","how":"You want to know how long it will take to walk to the library. Which information helps?","cats":["Needed","Not needed"],
+"items":[["The distance to the library",0,"Time depends on distance."],["How fast you usually walk",0,"Time depends on speed."],["The colour of the library",1,"It changes nothing about the journey."],["Whether a bridge on the way is closed",0,"A detour would add distance."],["How many books the library holds",1,"It does not affect the walk."],["The price of a library card",1,"It matters for joining, not for walking time."]]}],
+"task":{"title":"Solve a real one","steps":["I picked a small real problem at home or school.","I wrote it in one sentence.","I listed at least three possible solutions.","I tried one for a week.","I recorded whether it worked."]}},
+
+{"id":"life","name":"Life skills","blurb":"Handle yourself, work with others and stay safe.",
+"learn":[
+["What it covers","The World Health Organization’s core life skills include self-awareness, empathy, critical and creative thinking, decision making, problem solving, communication, relationships, and coping with emotions and stress."],
+["Judging a situation","Ask of each response: Is it honest? Is it safe? Does it respect others? Does it deal with the real problem?"],
+["Talking it through","Calm down first, listen, say what you need without insults, then agree on a next step."],
+["Staying safe","Never share passwords, bank codes or your address with strangers. Be wary of anything that promises quick money or rushes you."],
+["Asking for help","Telling a trusted adult about danger, abuse or a friend who may be hurt is the right thing to do, even if you were asked to keep it secret."]],
+"examples":[
+["A teammate interrupts you again and again. What could you say?","Speak calmly and name the behaviour: “Please let me finish, then I want to hear your view.”"],
+["A message offers a job if you pay a “form fee” first. What should you do?","Pay nothing. Check the employer through an official source and ask an adult."]],
+"traps":["Choosing the response that feels good at the moment but leaves the problem in place.","Choosing silence when someone may be unsafe."],
+"activities":[
+{"type":"sort","title":"Helpful or harmful?","how":"Judge each way of responding.","cats":["Helpful","Harmful"],
+"items":[["Taking a few slow breaths before replying when angry",0,"It gives you time to think."],["Sharing your password with a close friend",1,"Anyone with it can act as you."],["Admitting a mistake and offering to fix it",0,"It builds trust."],["Spreading a rumour to see whether it is true",1,"It harms people either way."],["Breaking a big task into small ones",0,"It makes starting easier."],["Hiding that a friend is being threatened",1,"Your friend may need protection."],["Saying no to something unsafe, and leaving",0,"Your safety comes first."],["Lending money you cannot afford, to look generous",1,"It creates trouble for you."]]},
+{"type":"order","title":"Settle a disagreement","how":"Put the steps in the order that gives the best chance of agreement.",
+"items":["Pause until you are both calm.","Listen to the other person’s view.","Explain your own view without insults.","Find a solution that you can both accept.","Agree what each of you will now do."],
+"why":"Calm makes listening possible, and understanding comes before a solution."}],
+"task":{"title":"One-week habit","steps":["I chose one skill: listening, managing time, saving or staying calm.","I set a small, clear goal.","I practised it on at least four days.","I asked someone what they noticed.","I wrote down one thing to do differently."]}}
+]
