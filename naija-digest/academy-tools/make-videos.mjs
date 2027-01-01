@@ -1,4 +1,6 @@
-// Makes the lesson videos from public/exam-academy/lessons.js and tasks.js.
+// Makes the lesson videos from lessons.js and tasks.js in the academy's private server folder
+// (EXAM_SERVER, default ~/code/exam-academy-api). Videos go there, because students pay for them; posters go on the website.
+// After a change, run its make/build.js and publish the server.
 //   node academy-tools/make-videos.mjs                     everything not yet made
 //   node academy-tools/make-videos.mjs week-2 task-17      only these (made again if they exist)
 //   SHOTS=dir node academy-tools/make-videos.mjs  still pictures of every step, no video
@@ -11,11 +13,13 @@ import path from 'path';
 
 const here = import.meta.dirname;
 const site = path.join(here, '../public/exam-academy');
+const server = process.env.EXAM_SERVER || path.join(os.homedir(), 'code/exam-academy-api');
+const media = path.join(server, 'media');
 const window = {};
-for (const f of ['lessons.js', 'tasks.js']) new Function('window', fs.readFileSync(path.join(site, f), 'utf8'))(window);
+for (const f of ['lessons.js', 'tasks.js']) new Function('window', fs.readFileSync(path.join(server, 'lessons', f), 'utf8'))(window);
 const nameOf = l => l.id || 'week-' + l.n;
 const only = process.argv.slice(2);
-const lessons = [...window.LESSONS, ...window.TASKS].filter(l => only.length ? only.includes(nameOf(l)) : !fs.existsSync(path.join(site, 'videos', nameOf(l) + '.mp4')));
+const lessons = [...window.LESSONS, ...window.TASKS].filter(l => only.length ? only.includes(nameOf(l)) : !fs.existsSync(path.join(media, nameOf(l) + '.mp4')));
 const SHOTS = process.env.SHOTS;
 
 const envFile = process.env.SPEECH_ENV || path.join(os.homedir(), 'code/Claude Project/deck2video/.env');
@@ -107,6 +111,7 @@ await run(drawFn);
 const shot = async file => fs.writeFileSync(file, Buffer.from((await cdp('Page.captureScreenshot', { format: 'jpeg', quality: 95 })).data, 'base64'));
 
 fs.mkdirSync(path.join(site, 'videos'), { recursive: true });
+fs.mkdirSync(media, { recursive: true });
 const FPS = 25, LEAD = 1.6, GAP = .45, TAIL = 1.4;
 for (const l of lessons){
   const name = nameOf(l), label = l.id ? `Week ${l.n} · Task ${l.k} of 10` : l.n ? `Week ${l.n} of 10` : 'Start here';
@@ -153,7 +158,7 @@ for (const l of lessons){
   const list = path.join(work, `${name}_frames.txt`), sound = path.join(work, `${name}_audio.txt`);
   fs.writeFileSync(list, frames.map(([f, d]) => `file '${f}'\nduration ${d.toFixed(4)}`).join('\n') + `\nfile '${frames.at(-1)[0]}'\n`);
   fs.writeFileSync(sound, audio.map(f => `file '${f}'`).join('\n'));
-  const out = path.join(site, 'videos', name + '.mp4');
+  const out = path.join(media, name + '.mp4');
   ffmpeg(['-f', 'concat', '-safe', '0', '-i', list, '-f', 'concat', '-safe', '0', '-i', sound,
     '-vf', `fps=${FPS},format=yuv420p`, '-c:v', 'libx264', '-crf', l.id ? '27' : '24', '-preset', 'slow', '-c:a', 'aac', '-b:a', l.id ? '48k' : '64k', '-shortest', '-movflags', '+faststart', out]);
   if (!l.id) ffmpeg(['-i', titleShot, '-q:v', '4', path.join(site, 'videos', name + '.jpg')]);

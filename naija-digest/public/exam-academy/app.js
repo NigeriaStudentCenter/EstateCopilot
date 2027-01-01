@@ -10,6 +10,19 @@ const band = (html, kind = '') => `<section class="band ${kind}">${html}</sectio
 const head = (title, text) => `<h1>${title}</h1><p>${text}</p>`;
 const tile = (href, title, text, extra = '') => `<a class="tile ${extra}" href="${href}"><h3>${title}</h3><p>${text}</p></a>`;
 const LESSONS = window.LESSONS, TASKS = window.TASKS;
+/* the page starts with titles only; a week's words, drawings and video pass are fetched when it is opened */
+const got = new Map();
+async function loadWeek(n){
+  if (got.has(n) && got.get(n).until > Date.now()) return got.get(n).pass;
+  const {lesson, tasks, pass} = await API.call('week', {n});
+  Object.assign(LESSONS[n], lesson, {svg: () => lesson.drawing});
+  tasks.forEach(t => Object.assign(TASKS.find(x => x.num === t.num), t, {svg: () => t.drawing}));
+  got.set(n, {pass, until: Date.now() + 5 * 3600000});
+  return pass;
+}
+const enrolFirst = title => band(head(title, 'This part of the academy is for enrolled students. One enrolment covers every weekly lesson, every topic and the practice.')
+  + '<div class="row"><a class="btn" href="#enrol">Enrol</a><a class="btn alt" href="#account">I have enrolled: sign in</a><a class="btn alt" href="#week-0">Watch the free opening lesson</a></div>');
+const lessonError = (el, e, title) => { el.innerHTML = e.status === 402 ? enrolFirst(title) : band(head(title, esc(e.message))); };
 const leadNum = week => (week - 1) * 10 + 1;
 const weekTasks = week => TASKS.filter(t => t.n === week);
 const answers = () => store.get('xa.tasks', {});
@@ -93,14 +106,16 @@ const pages = {
       + `<div class="grid">${LESSONS.map(weekTile).join('')}</div>`);
   },
   videos(el){
-    el.innerHTML = band(head('Video lessons', 'Short animated lessons with narration and captions: one for each week, and one for each of the tasks. Press play, or download one to watch later.')
-      + `<div class="grid">${LESSONS.map(l => `<div class="tile"><video controls preload="none" poster="videos/week-${l.n}.jpg" playsinline src="videos/week-${l.n}.mp4"></video><h3 class="gap">${esc(l.title)}</h3><p>${when(l)}</p><small><a href="#week-${l.n}">Open the lesson</a> · <a href="videos/week-${l.n}.mp4" download="exam-academy-week-${l.n}.mp4">Download</a></small></div>`).join('')}</div>`)
+    el.innerHTML = band(head('Video lessons', 'Short animated lessons with narration and captions: one for each week, and one for each of the tasks. Open a lesson to play or download its video.')
+      + `<div class="grid">${LESSONS.map(l => `<a class="tile" href="#week-${l.n}"><img src="videos/week-${l.n}.jpg" alt="" loading="lazy" width="1280" height="720"><h3>${esc(l.title)}</h3><p>${when(l)}</p></a>`).join('')}</div>`)
       + band('<h2>Task videos</h2><p>Try a task first, then watch how it is worked out.</p>' + LESSONS.slice(1).map(l => `<details><summary>Week ${l.n}: ${esc(l.tag)}</summary><ul>${weekTasks(l.n).map(x => `<li><a href="#task-${x.num}">Task ${x.k}: ${esc(x.title)}</a></li>`).join('')}</ul></details>`).join(''), 'soft');
-    $$('video', el).forEach(v => v.onplay = () => $$('video', el).forEach(o => o !== v && o.pause()));
   },
-  week(el, n, openAt){
+  async week(el, n, openAt){
     const l = LESSONS[n];
     if (!l) return pages.weeks(el);
+    el.innerHTML = band(head(esc(l.title), 'Loading the lesson…'));
+    let pass;
+    try { pass = await loadWeek(n); } catch (e) { return lessonError(el, e, esc(l.title)); }
     const names = ['Try it', 'Watch', 'Your turn', ...(n ? ['Nine more tasks'] : []), 'Go further'];
     el.innerHTML = band(`<p><a href="#weeks">Ten weeks</a> · ${when(l)} · ${esc(l.tag)}</p><h1>${esc(l.title)}</h1><div class="steps" role="tablist">${names.map((t, i) => `<button type="button" role="tab" data-s="${i}">${i + 1}. ${t}</button>`).join('')}</div><div id="step"></div>`);
     const show = i => {
@@ -112,8 +127,8 @@ const pages = {
         question($('div', box), l.task, 0, ok => { note(n, {tried: true}); if (n) answer(leadNum(n), ok); });
         onward();
       } else if (step === 'Watch'){
-        box.innerHTML = `<video controls preload="metadata" playsinline poster="videos/week-${n}.jpg" src="videos/week-${n}.mp4"></video>
-          <p class="gap"><a href="videos/week-${n}.mp4" download="exam-academy-week-${n}.mp4">Download this video</a></p>${stepper(l)}<div class="gap"></div>`;
+        box.innerHTML = `<video controls preload="metadata" playsinline poster="videos/week-${n}.jpg" src="${API.media(`week-${n}.mp4`, pass)}"></video>
+          <p class="gap"><a href="${API.media(`week-${n}.mp4`, pass, true)}">Download this video</a></p>${stepper(l)}<div class="gap"></div>`;
         walk(box, l);
         onward();
       } else if (step === 'Your turn'){
@@ -141,13 +156,16 @@ const pages = {
     $$('.steps button', el).forEach(b => b.onclick = () => show(+b.dataset.s));
     show(openAt && n ? names.indexOf('Nine more tasks') : 0);
   },
-  task(el, num){
+  async task(el, num){
     const x = TASKS.find(t => t.num === num);
     if (!x) return location.replace(num % 10 === 1 && LESSONS[(num + 9) / 10] ? '#week-' + (num + 9) / 10 : '#weeks');
+    el.innerHTML = band(head(esc(x.title), 'Loading the task…'));
+    let pass;
+    try { pass = await loadWeek(x.n); } catch (e) { return lessonError(el, e, esc(x.title)); }
     const l = LESSONS[x.n], list = weekTasks(x.n), at = list.indexOf(x);
     el.innerHTML = band(`<p><a href="#week-${x.n}-tasks">Week ${x.n}: ${esc(l.tag)}</a> · Task ${x.k} of 10</p><h1>${esc(x.title)}</h1><div id="ask"></div>
       <p id="peek"><button type="button" class="alt">Show me how without answering</button></p>
-      <div id="how" hidden><h2>How to work it out</h2><video controls preload="none" playsinline></video><p class="gap"><a href="videos/task-${num}.mp4" download="exam-academy-task-${num}.mp4">Download this video</a></p>${stepper(x)}</div>
+      <div id="how" hidden><h2>How to work it out</h2><video controls preload="none" playsinline></video><p class="gap"><a href="${API.media(`task-${num}.mp4`, pass, true)}">Download this video</a></p>${stepper(x)}</div>
       <div class="row gap">${at ? `<a class="btn alt" href="#task-${list[at - 1].num}">Previous task</a>` : `<a class="btn alt" href="#week-${x.n}">Back to the lesson</a>`}${at < list.length - 1 ? `<a class="btn" href="#task-${list[at + 1].num}">Next task</a>` : `<a class="btn" href="#week-${x.n}-tasks">Finish the week</a>`}</div>`);
     const reveal = () => {
       $('#peek', el).hidden = true;
@@ -155,7 +173,7 @@ const pages = {
       if (!how.hidden) return;
       how.hidden = false;
       const video = $('video', how);
-      video.preload = 'metadata'; video.src = `videos/task-${num}.mp4#t=0.1`;
+      video.preload = 'metadata'; video.src = API.media(`task-${num}.mp4`, pass) + '#t=0.1';
       walk(how, x);
     };
     question($('#ask', el), x.task, 0, ok => { answer(num, ok); reveal(); });
@@ -189,17 +207,20 @@ const pages = {
       + band('<h2>Weekly lessons and tasks</h2>' + table(['Lesson', 'Tasks answered', 'Tasks right', 'New questions'], LESSONS.filter(l => done[l.n] || (l.n && answeredIn(l.n).length)).map(l => [(l.n ? `Week ${l.n}: ` : '') + l.title, l.n ? `${answeredIn(l.n).length} of 10` : done[l.n]?.tried ? 'Opening task tried' : 'Not yet', l.n ? answeredIn(l.n).filter(k => answers()[k]).length : '–', done[l.n]?.turn != null ? `${done[l.n].turn} of 3` : 'Not yet']), 'Nothing yet. <a href="#weeks">Open a lesson</a>.'), 'soft')
       + band('<h2>Subject mocks</h2>' + table(['Date', 'Test', 'Score', 'Correct'], other.slice(0, 20).map(r => [new Date(r.when).toLocaleDateString('en-GB'), `${r.exam} · ${r.subject}`, r.score, r.right]), 'No subject mocks yet. <a href="/mock-exams.html">Take one</a>.'));
   },
-  cbt(el){ window.CBT.setup(el); },
+  async cbt(el){
+    el.innerHTML = band(head('Sit a timed CBT mock', 'One moment…'));
+    if (await API.open()) window.CBT.setup(el); else el.innerHTML = enrolFirst('Sit a timed CBT mock');
+  },
   'cbt-sit'(el){ return window.CBT.sit(el); }
 };
 Object.assign(pages, window.XAPages);
 
 /* ---------- router ---------- */
-const AREA = {weeks:'learn', videos:'learn', week:'learn', task:'learn', subjects:'learn', topic:'learn', flashcards:'learn', practise:'practise', labs:'practise', lab:'practise', cbt:'cbt', 'cbt-sit':'cbt', results:'cbt', progress:'cbt', board:'cbt', tutor:'tutor', teach:'teach', class:'teach', live:'teach', join:'teach', account:'account', plan:'account', privacy:'account'};
+const AREA = {weeks:'learn', videos:'learn', week:'learn', task:'learn', subjects:'learn', topic:'learn', flashcards:'learn', practise:'practise', labs:'practise', lab:'practise', cbt:'cbt', 'cbt-sit':'cbt', results:'cbt', progress:'cbt', board:'cbt', tutor:'tutor', teach:'teach', class:'teach', live:'teach', join:'teach', account:'account', plan:'account', enrol:'account', privacy:'account', 'pay-return':'account'};
 const WITH_ARGS = ['subjects', 'topic', 'flashcards', 'lab', 'class', 'live', 'join'];
 let first = true, turn = 0;
 function go(){
-  let hash = location.hash.slice(1) || 'home';
+  let hash = location.hash.slice(1) || (new URLSearchParams(location.search).get('reference') ? 'pay-return' : 'home');
   if (hash === 'main-content') return;
   if (hash === 'this-week') return location.replace('#week-' + currentWeek());
   const m = hash.match(/^(week|task)-(\d+)(-tasks)?$/), [base, ...args] = hash.split('/');

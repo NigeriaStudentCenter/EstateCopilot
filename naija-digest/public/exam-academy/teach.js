@@ -187,7 +187,12 @@ pages.join = (el, code) => {
     $('form', el).onsubmit = async ev => {
       ev.preventDefault();
       const c = ev.target.code.value.replace(/\D/g, '');
-      try { await API.call('liveGet', {code: c}); } catch (e) { say($('.why', el), e); return; }
+      try { await API.call('liveGet', {code: c}); }
+      catch (e) {
+        say($('.why', el), e);
+        if (e.status === 402){ sessionStorage.setItem('xa.next', 'join/' + c); $('.why', el).insertAdjacentHTML('beforeend', ' <a href="#account">Sign in</a> or <a href="#enrol">enrol</a>.'); }
+        return;
+      }
       sessionStorage.setItem('xa.name', ev.target.name.value.trim()); sessionStorage.setItem('xa.in.' + c, '1');
       if (location.hash === '#join/' + c) window.XARefresh(); else location.hash = 'join/' + c;
     };
@@ -199,7 +204,7 @@ pages.join = (el, code) => {
   const stop = every(2500, async () => {
     let s;
     try { s = await API.call('liveGet', {code}); }
-    catch (e) { if (e.code === 'ENDED'){ $('#stage', el).innerHTML = '<p>The lesson has ended. Well done.</p><p><a class="btn" href="#subjects">Keep studying</a></p>'; stop(); } return; }
+    catch (e) { if (e.status === 402){ $('#stage', el).innerHTML = `<p>${esc(e.message)}</p><p><a class="btn" href="#account">Sign in</a> <a class="btn alt" href="#enrol">Enrol</a></p>`; stop(); return; } if (e.code === 'ENDED'){ $('#stage', el).innerHTML = '<p>The lesson has ended. Well done.</p><p><a class="btn" href="#subjects">Keep studying</a></p>'; stop(); } return; }
     $('#title', el).textContent = s.title;
     const key = s.run + ':' + s.step, pick = picks[key] ?? null;
     const html = s.youtube ? Slide.youtube(s.youtube) : '';

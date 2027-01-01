@@ -120,3 +120,7 @@ iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#0
 .bar{display:grid;grid-template-columns:24px 1fr 40px;gap:8px;align-items:center;margin-bottom:6px}.bar i{display:block;height:18px;background:var(--accent);border-radius:5px;min-width:2px}.bar.good i{background:var(--ok)}
 .outline button{background:none;color:var(--ink);padding:2px 4px;min-height:32px;font-weight:400;text-align:left;justify-content:flex-start}.outline button[aria-current]{background:var(--soft2);font-weight:700}
 .board .opts button{background:var(--bg);border:2px solid var(--line)}.board .opts button.mine{border-color:var(--link);border-width:3px}.board .opts button.right{background:var(--okb);border-color:var(--ok)}
+/* enrolment steps */
+.enrol{list-style:none;padding:0;counter-reset:step}.enrol li>*{max-width:640px}.enrol li{counter-increment:step;position:relative;padding:0 0 26px 62px;margin:0}
+.enrol li::before{content:counter(step);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:#240f52;color:#fff;display:grid;place-items:center;font:800 19px "Schibsted Grotesk",sans-serif}
+.enrol h2{font-size:22px;margin:6px 0 10px}

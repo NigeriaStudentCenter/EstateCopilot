@@ -15,7 +15,7 @@ async function tick(){
     if (!screen){ screen = await API.call('tvNew'); sessionStorage.setItem('xa.tv', JSON.stringify(screen)); }
     session = (await API.call('tvGet', screen)).session;
     if (!session){ footer(''); show(`<div class="slide center"><p>On your phone or laptop, open the lesson and type this screen number</p><p class="tvcode">${screen.tv.replace(/(\d{3})/, '$1 ')}</p><p class="small">Teachers: sign in at ${site}#teach</p></div>`); $('#status').textContent = 'Ready'; return; }
-    const s = await API.call('liveGet', {code: session});
+    const s = await API.call('liveGet', {code: session, ...screen});
     $('#status').textContent = `${s.title} · ${s.step + 1} of ${s.total}`;
     footer(`Answer on your phone: <b>${site}#join/${s.code}</b> · lesson number <b>${s.code}</b>`);
     if (s.youtube) show(Slide.youtube(s.youtube));

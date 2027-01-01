@@ -3,7 +3,7 @@
 'use strict';
 const pages = window.XAPages ||= {};
 const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
-const locked = '<p class="why no">This topic is part of full access. <a href="#plan">See the plan</a></p>';
+const locked = '<p class="why no">This topic is for enrolled students. <a href="#enrol">Enrol</a></p>';
 const topicLink = name => { const [s, t] = name.split('|'); return `#topic/${slug(s)}/${slug(t)}`; };
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').replace(/^use-of-english$/, 'english').replace(/^agricultural-science$/, 'agriculture');
 const failed = (el, e) => { el.innerHTML = `<p class="why no">${esc(e.message)}</p>`; };
@@ -17,7 +17,7 @@ pages.subjects = async (el, chosen) => {
     const show = id => {
       const s = c.subjects.find(x => x.id === id) || c.subjects[0];
       out.innerHTML = `<div class="steps" role="tablist">${c.subjects.map(x => `<button type="button" role="tab" data-s="${x.id}" aria-selected="${x === s}">${esc(x.name)}</button>`).join('')}</div>
-        <div class="grid">${s.topics.map(t => `<a class="tile" href="#topic/${s.id}/${t.id}"><h3>${esc(t.name)}</h3><p>${t.q} questions · ${t.c} flashcards</p>${full || t.free ? '' : '<small><span class="tag">Full access</span></small>'}</a>`).join('')}</div>`;
+        <div class="grid">${s.topics.map(t => `<a class="tile" href="#topic/${s.id}/${t.id}"><h3>${esc(t.name)}</h3><p>${t.q} questions · ${t.c} flashcards</p>${full || t.free ? '' : '<small><span class="tag">Enrolled students</span></small>'}</a>`).join('')}</div>`;
       $$('[data-s]', out).forEach(b => b.onclick = () => { history.replaceState(null, '', '#subjects/' + b.dataset.s); show(b.dataset.s); });
     };
     show(chosen);
@@ -96,7 +96,7 @@ pages.topic = async (el, s, t) => {
     show(0);
   } catch (e) {
     if (e.status === 404) return location.replace('#' + await nearest(s, t));
-    out.innerHTML = e.status === 402 ? head('Full access topic', '') + locked : `<p class="why no">${esc(e.message)}</p>`;
+    out.innerHTML = e.status === 402 ? head('Enrolled students', '') + locked : `<p class="why no">${esc(e.message)}</p>`;
   }
 };
 

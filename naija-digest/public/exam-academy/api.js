@@ -24,6 +24,12 @@ const API = {
   },
   signOut(){ write('xa.token', null); write('xa.me', null); },
   async refresh(){ if (API.token) await API.call('me').catch(() => {}); return API.me; },
+  media: (file, pass, download) => BASE.replace(/x\/$/, 'media/') + file + '?pass=' + encodeURIComponent(pass || '') + (download ? '&dl=1' : ''),
+  /* true when nothing is being charged for, or this person has paid. Pages that work without the server stay open if it is down. */
+  async open(){
+    try { if (!(await API.catalog()).paywall) return true; } catch { return true; }
+    return !!(await API.refresh())?.full;
+  },
   catalog(){ return catalog ||= API.call('catalog').catch(e => { catalog = null; throw e; }); }
 };
 window.API = API;

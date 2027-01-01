@@ -117,9 +117,11 @@ pages.labs = el => {
   el.innerHTML = band(head('Virtual practicals', 'Set up the apparatus, take your own readings, then answer the questions a practical paper would ask.')
     + ['Physics', 'Chemistry', 'Biology', 'Agric'].map(s => `<h2 class="gap">${s}</h2><div class="grid">${LABS.filter(l => l.subject === s).map(l => tile('#lab/' + l.id, esc(l.title), esc(l.aim))).join('')}</div>`).join(''));
 };
-pages.lab = (el, id) => {
+pages.lab = async (el, id) => {
   const lab = LABS.find(l => l.id === id);
   if (!lab) return pages.labs(el);
+  el.innerHTML = band(head(esc(lab.title), 'One moment…'));
+  if (LABS.find(l => l.subject === lab.subject) !== lab && !await API.open()){ el.innerHTML = enrolFirst(esc(lab.title)); return; }
   el.innerHTML = band(`<p><a href="#labs">Virtual practicals</a> · ${lab.subject}</p><h1>${esc(lab.title)}</h1><p>${esc(lab.aim)}</p>
     <div class="two"><div class="rig"></div><div><h2>Readings</h2><div class="scroll"><table><thead><tr>${lab.cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody></tbody></table></div><p class="why no" id="warn" hidden aria-live="polite"></p><button type="button" class="alt" id="clear">Clear readings</button>${lab.plot ? '<div id="plot"></div>' : ''}</div></div>`)
     + band('<h2>Questions</h2><form id="qs"></form>', 'soft');
