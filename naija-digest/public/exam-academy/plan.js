@@ -1,67 +1,28 @@
-/* Full access: the plan, the account, paying, and what is stored about a student. */
+/* What's included, the account, and what is stored about a student. */
 (() => {
 'use strict';
 const pages = window.XAPages ||= {};
 const date = t => new Date(t).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
 
-function card(c){
-  const count = c ? (Math.floor(c.counts.questions / 100) * 100).toLocaleString('en-GB') + '+' : '';
-  const rows = [
-    ['Exam-style questions, every answer explained', 'Unlimited', '#subjects'],
-    [`${count} Exam Academy questions, with diagrams`, '✓', '#subjects'],
-    ['Timed CBT mocks (full and custom)', 'Unlimited', '#cbt'],
-    ['Weak topics after each mock', '✓', '#progress'],
-    ['Mock history and score trend', '✓', '#progress'],
-    ['Topic notes', 'Every topic', '#subjects'],
-    ['Flashcard decks', 'Every deck', '#flashcards'],
-    ['Virtual practicals: Physics, Chemistry, Biology, Agric', '✓', '#labs'],
-    ['Weekly leaderboard', 'Ranked', '#board'],
-    ['Daily streak', '✓', '#progress']];
-  return `<div class="plan" id="plan-card"><div class="plan-top"><h2>Exam Yearly</h2><span class="pill">365 days</span></div>
-    <p class="price">₦7,000</p><ul>${rows.map(([t, v, h]) => `<li><a href="${h}">${t}</a><b>${v}</b></li>`).join('')}</ul>
-    <button type="button" class="get">Get full access</button><p class="pay-note">Card, bank transfer or USSD. A parent can pay with a WhatsApp link.</p><div class="pay-out" aria-live="polite"></div></div>`;
-}
-async function wireCard(el){
-  const button = $('.get', el), out = $('.pay-out', el);
-  const say = html => out.innerHTML = `<p class="why">${html}</p>`;
-  button.onclick = async () => {
-    button.disabled = true;
-    try {
-      const c = await API.catalog(), me = await API.refresh();
-      if (!c.paywall) say(me ? 'Payment is not open yet, so everything here is already free on your account.' : 'Payment is not open yet, so everything here is free. <a href="#account">Create your account</a> to save your scores and join the leaderboard.');
-      else if (!me){ sessionStorage.setItem('xa.next', 'plan'); location.hash = 'account'; }
-      else if (me.paidUntil > Date.now()) say(`You have full access until ${date(me.paidUntil)}.`);
-      else {
-        const p = await API.call('payStart');
-        sessionStorage.setItem('xa.ref', p.reference); localStorage.setItem('xa.ref', p.reference);
-        const message = `Please help me pay for Exam Academy (₦7,000 for one year). It is for my account, ${me.name}. Pay here: ${p.url}`;
-        out.innerHTML = `<div class="row gap"><a class="btn" href="${esc(p.url)}">Pay now</a><a class="btn alt" href="https://wa.me/?text=${encodeURIComponent(message)}" target="_blank" rel="noopener">Send to a parent on WhatsApp</a></div><p class="pay-note">After your parent pays, open your <a href="#account">account</a> to see full access.</p>`;
-      }
-    } catch (e) { say(esc(e.message)); }
-    button.disabled = false;
-  };
+/* what a student gets, grouped by how it is used: learn, practise, track */
+function offer(c){
+  const count = c ? (Math.floor(c.counts.questions / 100) * 100).toLocaleString('en-GB') + '+ ' : '';
+  const groups = [
+    ['Learn', [['Topic notes', 'Every topic', '#subjects'], ['Flashcard decks', 'Every deck', '#flashcards'], ['Virtual practicals: Physics, Chemistry, Biology, Agric', '', '#labs']]],
+    ['Practise', [['Exam-style questions, every answer explained', 'Unlimited', '#subjects'], [`${count}Exam Academy questions, with diagrams`, '', '#subjects'], ['Timed CBT mocks (full and custom)', 'Unlimited', '#cbt']]],
+    ['Track', [['Weak topics after each mock', '', '#progress'], ['Mock history and score trend', '', '#progress'], ['Weekly leaderboard', 'Ranked', '#board'], ['Daily streak', '', '#progress']]]];
+  return `<div class="offer-head"><h2>Exam Yearly</h2><span class="pill">365 days</span></div>
+    <div class="offer-cols">${groups.map(([name, items]) => `<div class="offer-col"><h3>${name}</h3>${items.map(([t, v, h]) => `<a href="${h}">${t}${v ? `<small>${v}</small>` : ''}</a>`).join('')}</div>`).join('')}</div>`;
 }
 window.PlanCard = async box => {
   let c = null;
   try { c = await API.catalog(); } catch {}
-  box.innerHTML = card(c);
-  wireCard(box);
+  box.innerHTML = offer(c);
 };
 
 pages.plan = el => {
-  el.innerHTML = band(head('Full access', 'Everything in the academy for a year, on your own account.') + '<div id="planbox">Loading…</div>');
+  el.innerHTML = band(head('What’s included', 'Everything in the academy, in one place.') + '<div id="planbox">Loading…</div>');
   window.PlanCard($('#planbox', el));
-};
-pages['pay-return'] = async el => {
-  el.innerHTML = band(head('Checking your payment', 'One moment.') + '<div id="out" aria-live="polite"></div>');
-  const ref = new URLSearchParams(location.search).get('reference') || localStorage.getItem('xa.ref');
-  const out = $('#out', el);
-  if (!ref || !API.token){ out.innerHTML = '<p class="why">If the payment was made, it will show on your <a href="#account">account</a> in a few minutes.</p>'; return; }
-  try {
-    const r = await API.call('payCheck', {reference: ref});
-    out.innerHTML = r.paid ? `<p class="why"><b>Paid. You have full access until ${date(r.me.paidUntil)}.</b> <a href="#subjects">Start studying</a></p>` : '<p class="why no">The payment has not come through yet. If you paid by bank transfer, give it a few minutes and reload this page.</p>';
-    if (r.paid) localStorage.removeItem('xa.ref');
-  } catch (e) { out.innerHTML = `<p class="why no">${esc(e.message)}</p>`; }
 };
 
 /* ---------- account ---------- */
@@ -126,7 +87,7 @@ pages.account = async el => {
 pages.privacy = el => {
   el.innerHTML = band(head('What we keep about you', 'Exam Academy is run by B.S.O.E LTD.')
     + `<ul><li><b>Without an account:</b> your scores and streak stay in your own browser.</li>
-      <li><b>With an account:</b> your name, email, a scrambled form of your password, your results, your streak, the classes you join, and payment references. We never see your card or bank details; Paystack handles those.</li>
+      <li><b>With an account:</b> your name, email, a scrambled form of your password, your results, your streak, and the classes you join.</li>
       <li><b>Who sees it:</b> your class teacher sees your name and results. The leaderboard shows your first name and the first letter of your surname.</li>
       <li><b>Under 18:</b> ask a parent or guardian before you create an account.</li>
       <li><b>Deleting it:</b> use “Delete my account” on your account page. Your results, classes and leaderboard place are removed with it.</li></ul>`);

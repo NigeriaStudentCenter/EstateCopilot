@@ -195,11 +195,11 @@ const pages = {
 Object.assign(pages, window.XAPages);
 
 /* ---------- router ---------- */
-const AREA = {weeks:'learn', videos:'learn', week:'learn', task:'learn', subjects:'learn', topic:'learn', flashcards:'learn', practise:'practise', labs:'practise', lab:'practise', cbt:'cbt', 'cbt-sit':'cbt', results:'cbt', progress:'cbt', board:'cbt', tutor:'tutor', teach:'teach', class:'teach', live:'teach', join:'teach', account:'account', plan:'account', privacy:'account', 'pay-return':'account'};
+const AREA = {weeks:'learn', videos:'learn', week:'learn', task:'learn', subjects:'learn', topic:'learn', flashcards:'learn', practise:'practise', labs:'practise', lab:'practise', cbt:'cbt', 'cbt-sit':'cbt', results:'cbt', progress:'cbt', board:'cbt', tutor:'tutor', teach:'teach', class:'teach', live:'teach', join:'teach', account:'account', plan:'account', privacy:'account'};
 const WITH_ARGS = ['subjects', 'topic', 'flashcards', 'lab', 'class', 'live', 'join'];
 let first = true, turn = 0;
 function go(){
-  let hash = location.hash.slice(1) || (new URLSearchParams(location.search).get('reference') ? 'pay-return' : 'home');
+  let hash = location.hash.slice(1) || 'home';
   if (hash === 'main-content') return;
   if (hash === 'this-week') return location.replace('#week-' + currentWeek());
   const m = hash.match(/^(week|task)-(\d+)(-tasks)?$/), [base, ...args] = hash.split('/');

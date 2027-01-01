@@ -89,15 +89,14 @@ body.sitting #xa-top,body.sitting #foot{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{button,.btn,.steps,#foot{display:none!important}}
 
-/* plan */
-.plan{background:#240f52;color:#fff;border-radius:22px;padding:clamp(20px,4vw,44px);max-width:760px!important;--link:#fff}
-.plan-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.plan-top h2{margin:0}
-.pill{background:#f0bd45;color:#1e0d42;font-weight:700;border-radius:99px;padding:6px 16px}
-.price{font:800 clamp(44px,8vw,68px)/1.1 "Schibsted Grotesk",system-ui,sans-serif;margin:.4em 0 .3em}
-.plan ul{list-style:none;padding:0;max-width:none}.plan li{display:flex;justify-content:space-between;gap:16px;align-items:center;border-top:1px solid #ffffff33;padding:13px 0;margin:0}
-.plan li a{color:#fff;text-decoration:none}.plan li a:hover{text-decoration:underline}.plan li b{color:#f0bd45;white-space:nowrap}
-.plan .get{width:100%;background:#f0bd45;color:#1e0d42;border-radius:99px;min-height:56px;font-size:19px}
-.plan .pay-note{text-align:center;color:#d6c8f5;font-size:15px;margin:14px auto 0}.plan .why{color:#1e0d42;margin-top:14px;--link:#5b17b5}.plan .pay-out .row{justify-content:center;margin-top:14px}
+/* what's included */
+.offer-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}.offer-head h2{margin:0}
+.pill{background:var(--soft2);font-weight:700;border-radius:99px;padding:5px 14px;font-size:15px}
+.offer-cols{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));align-items:stretch}
+.offer-col{background:var(--soft);border-radius:18px;overflow:hidden;padding-bottom:12px}
+.offer-col h3{margin:0;padding:16px 20px;background:#240f52;color:#fff;font-size:22px}
+.offer-col a{display:block;margin:12px 12px 0;padding:14px 16px;border-radius:12px;background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600}
+.offer-col a:hover{outline:2px solid var(--accent)}.offer-col small{display:block;margin-top:3px;color:var(--link);font-weight:700;font-size:14px}
 /* study, teaching */
 .two-eq{display:grid;gap:18px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
 input[type=email],input[type=password],textarea{font:16px/1.4 "Source Sans 3",system-ui,sans-serif;width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--mute);border-radius:8px;background:var(--bg);color:var(--ink)}
@@ -121,4 +120,3 @@ iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#0
 .bar{display:grid;grid-template-columns:24px 1fr 40px;gap:8px;align-items:center;margin-bottom:6px}.bar i{display:block;height:18px;background:var(--accent);border-radius:5px;min-width:2px}.bar.good i{background:var(--ok)}
 .outline button{background:none;color:var(--ink);padding:2px 4px;min-height:32px;font-weight:400;text-align:left;justify-content:flex-start}.outline button[aria-current]{background:var(--soft2);font-weight:700}
 .board .opts button{background:var(--bg);border:2px solid var(--line)}.board .opts button.mine{border-color:var(--link);border-width:3px}.board .opts button.right{background:var(--okb);border-color:var(--ok)}
-.plan li>*:first-child{flex:1;min-width:0}.plan li>b{flex:none}
