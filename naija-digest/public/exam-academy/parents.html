@@ -57,6 +57,25 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .fine{font-size:15px;color:var(--mute)}
 .by img{flex:none;width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:top}.hero .by{align-items:center}
 @media(max-width:700px){.teacher{grid-template-columns:1fr}.teacher figure{max-width:260px}}
+.pill{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:7px 16px;border-radius:99px;background:#ffffff1a;color:#fff!important;font-weight:700;font-size:16px;text-decoration:none}
+.dot{width:10px;height:10px;border-radius:50%;background:#ff5a4f;animation:beat 1.6s ease-in-out infinite}@keyframes beat{50%{opacity:.3}}
+.live{background:var(--gold);color:var(--deeper)}.live .gets div{border-color:#170a3733}.live .gets p{color:var(--deeper)}.live .btn{background:var(--deeper);color:#fff!important}
+.live .slot{font:800 clamp(30px,5vw,56px)/1.15 "Schibsted Grotesk",sans-serif;margin:0 0 14px;max-width:none}
+.tour figure{margin:0}.tour img{display:block;width:100%;height:auto;border-radius:26px;border:7px solid var(--deeper);background:var(--paper)}
+.tour figcaption{margin-top:12px;font-weight:700;line-height:1.35}.tour figcaption span{display:block;font-weight:400;color:var(--mute)}
+.reel{display:flex;gap:20px;overflow-x:auto;padding-bottom:12px}.reel figure{flex:0 0 min(70vw,260px)}
+.tour .panel{display:none}
+.tour.playing{display:grid;gap:34px;grid-template-columns:minmax(0,320px) minmax(0,1fr);align-items:center}
+.tour.playing .reel{display:grid;overflow:visible;padding:0}.tour.playing .reel figure{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}.tour.playing .reel figure.on{opacity:1;visibility:visible;transition-delay:.25s}
+.tour.playing figcaption{display:none}.now{font:800 clamp(24px,3vw,32px)/1.25 "Schibsted Grotesk",sans-serif;margin:0 0 18px;min-height:4.6em}.now span{display:block;margin-top:8px;font:400 19px/1.5 "Source Sans 3",sans-serif;color:var(--mute)}
+.tour.playing .panel{display:block}
+.track{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:0 0 20px}.track i{display:block;height:100%;width:100%;background:var(--violet);transform-origin:left;animation:fill 4.5s linear forwards}@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.tour.still .track i{animation-play-state:paused}
+.stops{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.stops button,.play{min-height:44px;padding:8px 16px;border-radius:99px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:600 16px "Source Sans 3",sans-serif;cursor:pointer}
+.stops button[aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}.play{border-color:var(--violet);color:var(--violet)}
+@media(max-width:700px){.tour.playing{grid-template-columns:1fr}.tour.playing .reel{max-width:280px;width:100%;margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}.tour.playing .reel figure{transition:none}}
 .two{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start}
 .big{font:800 clamp(24px,3vw,32px)/1.3 "Schibsted Grotesk",sans-serif;text-wrap:balance}
 .gets{display:grid;gap:0 44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));margin-top:10px}
@@ -91,6 +110,7 @@ footer{background:var(--deeper);color:var(--lav);font-size:15px;padding:30px 0 4
       <p><b>Taught live by <a href="#teacher">Dr. John Aikeremiokha</a></b><br>UK Qualified Teacher, 20+ years · Global Nigeria Student Ambassador</p></div>
     <h1>Past questions alone don’t teach your child how to think. Live teaching does.</h1>
     <p>Give them a weekly live clinic with a qualified teacher, ten weeks of guided lessons, timed CBT mocks and more than 1,300 practice questions that show why the answer is right. Built around JAMB, and useful for WAEC and NECO revision.</p>
+    <a class="pill" href="#live"><span class="dot"></span>Live class every Saturday, 4pm Nigeria time</a>
     <div class="row"><a class="btn" href="./#enrol">Enrol your child · ₦5,000 a year</a><a class="btn line" href="./#week-0">Watch the free lesson</a></div>
     <p class="under">The opening lesson needs no payment. One fee, with no automatic renewal.</p>
   </div>
@@ -118,6 +138,43 @@ footer{background:var(--deeper);color:var(--lav);font-size:15px;padding:30px 0 4
       </blockquote>
       <p>He has taught at Cambridge College, New City College London and Central Bedfordshire College.</p>
       <p class="fine">Omo’s athletic titles come from separate competitive training; they are not academic results of this programme.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="live" id="live"><div class="wrap">
+  <h2>Every Saturday, your child learns live</h2>
+  <p class="slot">Saturdays · 4pm Nigeria time</p>
+  <p><b>The first live clinic is on 9 January</b>, with Dr. John Aikeremiokha. It is where a wrong answer gets talked through, not just marked.</p>
+  <div class="gets">
+    <div><h3>Watch inside the academy</h3><p>No extra app. The class appears on the Live clinic page for enrolled students.</p></div>
+    <div><h3>Ask without being shy</h3><p>Questions are typed, and only the teacher sees them. No camera and no public chat.</p></div>
+    <div><h3>Missed it? Watch again</h3><p>Past classes stay under Replays, so a busy Saturday costs nothing.</p></div>
+    <div><h3>Included in the fee</h3><p>The clinics come with the ₦5,000. There is nothing extra to pay.</p></div>
+  </div>
+  <p><a class="btn" href="./#enrol">Enrol before the first class</a></p>
+</div></section>
+
+<section class="tint" id="tour"><div class="wrap">
+  <h2>The whole academy, non-stop</h2>
+  <p>Watch everything your child gets, from the live class to the score on your phone. It plays round and round; tap a stop to jump to it. These are screens from the academy, and “Ada” and the scores are examples.</p>
+  <div class="tour">
+    <div class="reel">
+    <figure><img src="tour-clinic.jpg" width="692" height="1330" loading="lazy" alt="The live clinic page with a class slide and a box for questions"><figcaption data-stop="Live class">Saturday: the live clinic<span>Watch, then ask a question only the teacher sees. The slide shown is an example.</span></figcaption></figure>
+    <figure><img src="tour-lesson.jpg" width="692" height="1330" loading="lazy" alt="A weekly lesson video showing three items being removed from twelve"><figcaption data-stop="Lessons">A lesson every week<span>A short animation makes the idea visible.</span></figcaption></figure>
+    <figure><img src="tour-notes.jpg" width="692" height="1330" loading="lazy" alt="Topic notes on fractions, percentages and ratio"><figcaption data-stop="Notes">Topic notes<span>The key points, short enough to read on a bus.</span></figcaption></figure>
+    <figure><img src="tour-cards.jpg" width="692" height="1330" loading="lazy" alt="A flashcard asking to share 600 naira in the ratio 1 to 5"><figcaption data-stop="Flashcards">Flashcards<span>Quick recall, one card at a time.</span></figcaption></figure>
+    <figure><img src="tour-lab.jpg" width="692" height="1330" loading="lazy" alt="An Ohm’s law circuit with a slider and readings"><figcaption data-stop="Practicals">Virtual practicals<span>Change the circuit, take the readings, find the answer.</span></figcaption></figure>
+    <figure><img src="parents-mock.jpg" width="692" height="1330" loading="lazy" alt="A timed mock with a clock, four subjects and a question grid"><figcaption data-stop="Mock">The timed CBT mock<span>Four subjects, one clock, a question grid.</span></figcaption></figure>
+    <figure><img src="parents-result.jpg" width="692" height="1330" loading="lazy" alt="A mock result with a score for each subject"><figcaption data-stop="Score">The score, subject by subject<span>You both see where the marks went.</span></figcaption></figure>
+    <figure><img src="parents-review.jpg" width="692" height="1330" loading="lazy" alt="Wrong answers marked in red with the working"><figcaption data-stop="Answers">A wrong answer, explained<span>The right option and the working behind it.</span></figcaption></figure>
+    <figure><img src="tour-progress.jpg" width="692" height="1330" loading="lazy" alt="A progress page with a rising score trend and weak topics"><figcaption data-stop="Progress">Progress you can be sent<span>Score trend, weak topics and one tap to WhatsApp you.</span></figcaption></figure>
+    </div>
+    <div class="panel">
+      <p class="now"><b></b><span></span></p>
+      <div class="track" aria-hidden="true"><i></i></div>
+      <ol class="stops"></ol>
+      <button type="button" class="play">Pause the tour</button>
     </div>
   </div>
 </div></section>
@@ -159,16 +216,6 @@ footer{background:var(--deeper);color:var(--lav);font-size:15px;padding:30px 0 4
 </div></section>
 
 <section><div class="wrap">
-  <h2>See it before you pay</h2>
-  <p>These are real screens from Exam Academy, taken on a phone during a short practice sitting. “Ada” is an example name.</p>
-  <div class="shots">
-    <figure><img src="parents-mock.jpg" width="692" height="1330" loading="lazy" alt="A timed mock on a phone: the clock, four subjects, a question with four options and a question grid"><figcaption>The clock is running<span>Four subjects, one sitting, a question grid.</span></figcaption></figure>
-    <figure><img src="parents-result.jpg" width="692" height="1330" loading="lazy" alt="A mock result showing 120 out of 400 and a score for each subject"><figcaption>The score, subject by subject<span>You both see where the marks went.</span></figcaption></figure>
-    <figure><img src="parents-review.jpg" width="692" height="1330" loading="lazy" alt="Two wrong answers marked in red, the right answers in green, each with its working"><figcaption>A wrong answer, explained<span>The right option and the working behind it.</span></figcaption></figure>
-  </div>
-</div></section>
-
-<section class="tint"><div class="wrap">
   <h2>Why you can trust it</h2>
   <div class="gets">
     <div><h3>A teaching institution behind it</h3><p>The British School of Outdoor Education (B.S.O.E LTD) is <a href="https://find-and-update.company-information.service.gov.uk/company/08938266" target="_blank" rel="noopener">company 08938266, registered in England and Wales</a>. TRCN <a href="https://trcn.gov.ng/mcpd-accredited-providers" target="_blank" rel="noopener">lists it</a> as an accredited provider of professional development for teachers. That listing is for training teachers; it is not an approval of this course.</p></div>
@@ -180,7 +227,7 @@ footer{background:var(--deeper);color:var(--lav);font-size:15px;padding:30px 0 4
   </div>
 </div></section>
 
-<section><div class="wrap">
+<section class="tint"><div class="wrap">
   <h2>Cramming, or learning?</h2>
   <table>
     <thead><tr><th>Cramming answers</th><th>Studying in Exam Academy</th></tr></thead>
@@ -194,7 +241,7 @@ footer{background:var(--deeper);color:var(--lav);font-size:15px;padding:30px 0 4
   </table>
 </div></section>
 
-<section class="tint"><div class="wrap">
+<section><div class="wrap">
   <h2>Start in three steps</h2>
   <ol class="steps">
     <li><h3>Try the free lesson together</h3><p>A short video and a few questions. See how your child answers before you spend anything.</p><a href="./#week-0">Open the free lesson</a></li>
@@ -256,6 +303,31 @@ footer{background:var(--deeper);color:var(--lav);font-size:15px;padding:30px 0 4
     document.getElementById('verdict').innerHTML = words[b.dataset.a] + '<p><a href="./#week-0">See how your child does on the free lesson</a></p>';
   });
   /* the line under the fee stays true as the ten weeks go by */
+  /* the tour: each stop lasts as long as its bar takes to fill. It rests while off screen. */
+  const tour = document.querySelector('.tour'), slides = [...tour.querySelectorAll('figure')], list = tour.querySelector('.stops'), bar = tour.querySelector('.track i'), play = tour.querySelector('.play');
+  let at = 0, paused = matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false;
+  const rest = () => { tour.classList.toggle('still', paused || !seen); play.textContent = paused ? 'Play the tour' : 'Pause the tour'; };
+  const show = i => {
+    at = (i + slides.length) % slides.length;
+    slides.forEach((f, n) => f.classList.toggle('on', n === at));
+    const words = slides[at].querySelector('figcaption'), now = tour.querySelector('.now');
+    now.querySelector('b').textContent = words.firstChild.textContent;
+    now.querySelector('span').textContent = words.querySelector('span').textContent;
+    [...list.querySelectorAll('button')].forEach((b, n) => n === at ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
+    bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+  };
+  slides.forEach((f, n) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = f.querySelector('figcaption').dataset.stop; b.onclick = () => show(n);
+    list.appendChild(document.createElement('li')).appendChild(b);
+  });
+  tour.classList.add('playing');
+  bar.addEventListener('animationend', () => show(at + 1));
+  play.onclick = () => { paused = !paused; rest(); };
+  if ('IntersectionObserver' in window) new IntersectionObserver(e => { seen = e[0].isIntersecting; rest(); }, {threshold: .25}).observe(tour);
+  else seen = true;
+  show(0); rest();
+
   const week = Math.floor((Date.now() - new Date(2027, 0, 4)) / 6048e5) + 1;
   if (week >= 1) document.getElementById('when').textContent = week <= 10 ? `Week ${week} is running now. Earlier weeks stay open. Live clinics are on Saturdays.` : 'All ten weeks are open. Live clinics are on Saturdays.';
 })();
