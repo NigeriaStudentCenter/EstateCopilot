@@ -17,7 +17,7 @@ function card(c){
     ['Virtual practicals: Physics, Chemistry, Biology, Agric', '✓', '#labs'],
     ['Weekly leaderboard', 'Ranked', '#board'],
     ['Daily streak', '✓', '#progress']];
-  return `<div class="plan" id="plan-card"><div class="plan-top"><h2>Exam Academy Yearly</h2><span class="pill">365 days</span></div>
+  return `<div class="plan" id="plan-card"><div class="plan-top"><h2>Exam Yearly</h2><span class="pill">365 days</span></div>
     <p class="price">₦7,000</p><ul>${rows.map(([t, v, h]) => `<li><a href="${h}">${t}</a><b>${v}</b></li>`).join('')}</ul>
     <button type="button" class="get">Get full access</button><p class="pay-note">Card, bank transfer or USSD. A parent can pay with a WhatsApp link.</p><div class="pay-out" aria-live="polite"></div></div>`;
 }
