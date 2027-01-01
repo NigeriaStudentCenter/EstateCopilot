@@ -2,10 +2,12 @@
 (() => {
 const A = '/exam-academy/';
 const AREAS = {
-  learn: ['Learn', [[A + '#this-week', 'This week'], [A + '#weeks', 'Ten weeks'], [A + '#videos', 'Video lessons'], ['/jamb-skills.html', 'Reasoning and life skills']]],
-  practise: ['Practise', [[A + '#practise', 'Practice hall'], ['/mock-exams.html', 'Subject mocks'], ['/exam-prep.html', 'Exam coach'], ['/mock-exams.html#daily', 'Daily challenge']]],
-  cbt: ['CBT Mock', [[A + '#cbt', 'Sit a mock'], [A + '#results', 'My results']]],
-  tutor: ['Tutor', [[A + '#tutor', 'Get help'], ['/ai-tutor.html', 'AI Tutor'], ['/scholarship-finder.html', 'Scholarship Finder'], ['/academy.html', 'AI skills']]]
+  learn: ['Learn', [[A + '#this-week', 'This week'], [A + '#weeks', 'Ten weeks'], [A + '#subjects', 'Topic notes'], [A + '#flashcards', 'Flashcards'], [A + '#videos', 'Video lessons'], ['/jamb-skills.html', 'Reasoning and life skills']]],
+  practise: ['Practise', [[A + '#practise', 'Practice hall'], [A + '#labs', 'Virtual practicals'], ['/mock-exams.html', 'Subject mocks'], ['/exam-prep.html', 'Exam coach'], ['/mock-exams.html#daily', 'Daily challenge']]],
+  cbt: ['CBT Mock', [[A + '#cbt', 'Sit a mock'], [A + '#progress', 'My progress'], [A + '#board', 'Leaderboard'], [A + '#results', 'Lesson results']]],
+  tutor: ['Tutor', [[A + '#tutor', 'Get help'], ['/ai-tutor.html', 'AI Tutor'], ['/scholarship-finder.html', 'Scholarship Finder'], ['/academy.html', 'AI skills']]],
+  teach: ['Teachers', [[A + '#teach', 'Dashboard'], [A + 'tv.html', 'Classroom TV'], [A + '#join', 'Join a lesson']]],
+  account: ['Account', [[A + '#account', 'My account'], [A + '#plan', 'Full access']]]
 };
 const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#b794ff"/><circle cx="20" cy="20" r="11.5" fill="#ece2ff"/><circle cx="21" cy="21" r="5.5" fill="#240f52"/></svg>';
 const link = (href, text, current) => `<a href="${href}"${current ? ' aria-current="page"' : ''}>${text}</a>`;

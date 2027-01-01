@@ -71,11 +71,17 @@ const pages = {
       + band(`<h2>What are you here to do?</h2><div class="grid">${[
         ['#weeks', 'Study', 'One hundred SS3 tasks over ten weekly lessons, each with an animated video.'],
         ['#cbt', 'Sit a CBT mock', 'Four subjects, 180 questions, two hours, one clock.'],
+        ['#subjects', 'Topic notes and questions', 'Key points, flashcards and questions for every topic in eight subjects.'],
+        ['#labs', 'Virtual practicals', 'Physics, Chemistry, Biology and Agric experiments you can run on your phone.'],
+        ['#board', 'Weekly leaderboard', 'Earn a point for each question you get right. Keep your daily streak.'],
+        ['#teach', 'For teachers', 'Run live lessons on the classroom TV and follow every student.'],
         ['#practise', 'Practise', 'Subject mocks for JAMB, WAEC, NECO, GCSE, A-Level, SAT, ACT, IELTS and job tests.'],
         ['/jamb-skills.html', 'Reasoning and life skills', 'Six areas JAMB is looking at, each with lessons, activities and practice.'],
         ['/ai-tutor.html', 'Ask the tutor', 'A tutor that asks questions to help you work it out.'],
         ['/scholarship-finder.html', 'Plan what comes next', 'Find the kinds of scholarships that fit you.']].map(x => tile(...x)).join('')}</div>`)
       + band(`<div class="two"><div><h2>${l.n ? 'This week' : 'Begin before Week 1'}</h2><p>${l.n ? 'Watch the video, work through the ten tasks, then sit a CBT mock at the weekend.' : 'Week 1 begins on Monday 4 January. Watch the opening lesson now.'} The ten weeks finish on 14 March.</p><a class="btn" href="#weeks">See all ten weeks</a></div><div>${weekTile(l)}</div></div>`, 'soft');
+    const plan = document.createElement('section'); plan.className = 'band'; plan.innerHTML = '<div id="planbox"></div>'; el.append(plan);
+    window.PlanCard($('#planbox', plan));
     let alive = true;
     import('./campus.js?v=1').then(m => { if (alive && $('#campus')) cleanup.push(m.mountCampus($('#campus'), href => href.startsWith('#') ? location.hash = href : location.assign(href))); })
       .catch(() => $('#campus .hint')?.remove());
@@ -179,34 +185,41 @@ const pages = {
     const cbt = store.get('xa.history', []), other = store.get('mock.history', []).filter(r => r.exam !== 'Exam Academy CBT'), done = progress();
     const table = (heads, rows, empty) => rows.length ? `<div class="scroll"><table><tr>${heads.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>` : `<p>${empty}</p>`;
     el.innerHTML = band(head('My results', 'Saved in this browser on this device.') + '<h2>CBT mocks</h2>'
-        + table(['Date', 'Sitting', 'Score', 'Subjects'], cbt.map(r => [new Date(r.when).toLocaleDateString('en-GB'), r.half ? 'Half mock' : 'Full mock', r.score, r.detail]), 'No CBT mock yet. <a href="#cbt">Sit your first one</a>.'))
+        + table(['Date', 'Sitting', 'Score', 'Subjects'], cbt.map(r => [new Date(r.when).toLocaleDateString('en-GB'), r.custom ? 'Custom mock' : r.half ? 'Half mock' : 'Full mock', r.score, r.detail]), 'No CBT mock yet. <a href="#cbt">Sit your first one</a>.'))
       + band('<h2>Weekly lessons and tasks</h2>' + table(['Lesson', 'Tasks answered', 'Tasks right', 'New questions'], LESSONS.filter(l => done[l.n] || (l.n && answeredIn(l.n).length)).map(l => [(l.n ? `Week ${l.n}: ` : '') + l.title, l.n ? `${answeredIn(l.n).length} of 10` : done[l.n]?.tried ? 'Opening task tried' : 'Not yet', l.n ? answeredIn(l.n).filter(k => answers()[k]).length : '–', done[l.n]?.turn != null ? `${done[l.n].turn} of 3` : 'Not yet']), 'Nothing yet. <a href="#weeks">Open a lesson</a>.'), 'soft')
       + band('<h2>Subject mocks</h2>' + table(['Date', 'Test', 'Score', 'Correct'], other.slice(0, 20).map(r => [new Date(r.when).toLocaleDateString('en-GB'), `${r.exam} · ${r.subject}`, r.score, r.right]), 'No subject mocks yet. <a href="/mock-exams.html">Take one</a>.'));
   },
   cbt(el){ window.CBT.setup(el); },
-  'cbt-sit'(el){ cleanup.push(window.CBT.sit(el)); }
+  'cbt-sit'(el){ return window.CBT.sit(el); }
 };
+Object.assign(pages, window.XAPages);
 
 /* ---------- router ---------- */
-const AREA = {weeks:'learn', videos:'learn', week:'learn', task:'learn', practise:'practise', cbt:'cbt', 'cbt-sit':'cbt', results:'cbt', tutor:'tutor'};
-let first = true;
+const AREA = {weeks:'learn', videos:'learn', week:'learn', task:'learn', subjects:'learn', topic:'learn', flashcards:'learn', practise:'practise', labs:'practise', lab:'practise', cbt:'cbt', 'cbt-sit':'cbt', results:'cbt', progress:'cbt', board:'cbt', tutor:'tutor', teach:'teach', class:'teach', live:'teach', join:'teach', account:'account', plan:'account', privacy:'account', 'pay-return':'account'};
+const WITH_ARGS = ['subjects', 'topic', 'flashcards', 'lab', 'class', 'live', 'join'];
+let first = true, turn = 0;
 function go(){
-  let hash = location.hash.slice(1) || 'home';
+  let hash = location.hash.slice(1) || (new URLSearchParams(location.search).get('reference') ? 'pay-return' : 'home');
   if (hash === 'main-content') return;
   if (hash === 'this-week') return location.replace('#week-' + currentWeek());
-  const m = hash.match(/^(week|task)-(\d+)(-tasks)?$/);
-  const name = m ? m[1] : Object.hasOwn(pages, hash) && hash !== 'week' && hash !== 'task' ? hash : 'home';
+  const m = hash.match(/^(week|task)-(\d+)(-tasks)?$/), [base, ...args] = hash.split('/');
+  const name = m ? m[1] : Object.hasOwn(pages, base) && base !== 'week' && base !== 'task' && (!args.length || WITH_ARGS.includes(base)) ? base : 'home';
   cleanup.forEach(f => f?.()); cleanup = [];
+  const mine = ++turn;
   document.body.classList.toggle('sitting', name === 'cbt-sit');
-  const here = name === 'week' ? (+m[2] === currentWeek() ? '#this-week' : '#weeks') : name === 'task' ? '#weeks' : '#' + name;
+  const here = name === 'week' ? (+m[2] === currentWeek() ? '#this-week' : '#weeks') : name === 'task' ? '#weeks' : name === 'topic' ? '#subjects' : name === 'lab' ? '#labs' : name === 'class' || name === 'live' ? '#teach' : '#' + name;
   $('#xa-top').innerHTML = XA.header(AREA[name], '/exam-academy/' + here);
-  const el = $('#main-content');
-  el.innerHTML = '';
-  pages[name](el, m ? +m[2] : undefined, !!m?.[3]);
-  document.title = name === 'home' ? 'Exam Academy' : `${$('h1', el)?.textContent || 'CBT mock'} · Exam Academy`;
-  if (!first){ scrollTo(0, 0); el.focus({preventScroll: true}); }
+  const main = $('#main-content'), el = document.createElement('div');
+  /* a fresh box for each page, so a slow page cannot write over the next one */
+  main.replaceChildren(el);
+  const made = m ? pages[name](el, +m[2], !!m[3]) : pages[name](el, ...args);
+  const title = () => { const h = $('h1', el)?.textContent || (name === 'cbt-sit' ? 'CBT mock' : ''); if (mine === turn) document.title = name === 'home' || !h ? 'Exam Academy' : `${h} · Exam Academy`; };
+  Promise.resolve(made).then(stop => { title(); if (typeof stop === 'function') mine === turn ? cleanup.push(stop) : stop(); });
+  title();
+  if (!first){ scrollTo(0, 0); main.focus({preventScroll: true}); }
   first = false;
 }
+window.XARefresh = go;
 XA.wire($('#xa-top'));
 addEventListener('hashchange', go);
 go();

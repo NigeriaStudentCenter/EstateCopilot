@@ -1,0 +1,11 @@
+body.tv{background:#150a30;color:#fff;min-height:100dvh;display:flex;flex-direction:column;font-size:clamp(18px,1.7vw,30px)}
+.tv header{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:10px 2vw;background:#240f52}.tv header b{font-family:"Schibsted Grotesk",sans-serif}
+.tv header span{color:#d6c8f5;font-size:.8em}.tv nav{margin-left:auto;display:flex;gap:8px}.tv nav button{background:#45248a;color:#fff}
+.tv main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:2vw 4vw}
+.tv .slide{max-width:1500px;width:100%;margin:auto}.tv h1{font-size:2.6em}.tv h2{font-size:1.7em}.tv li{font-size:1.15em;max-width:none}
+.tv .opts{grid-template-columns:1fr 1fr}.tv .opts button{font-size:1em;padding:1em;background:#331a70;color:#fff;opacity:1}.tv .opts button.right{background:#17693f}
+.tv .why{background:#17693f;color:#fff;max-width:none}.tv .pic{max-width:760px;margin:auto}
+.tv video,.tv iframe.yt{width:100%;max-width:none;height:72vh;border:0;border-radius:14px}
+.tv footer{padding:10px 4vw;background:#240f52;text-align:center;font-size:.9em}
+.tv .tvcode{font:800 clamp(70px,13vw,220px)/1 "Schibsted Grotesk",sans-serif;letter-spacing:.06em;margin:.2em auto;max-width:none;color:#cdb4ff}
+@media(max-width:700px){.tv .opts{grid-template-columns:1fr}}
