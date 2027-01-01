@@ -2,7 +2,7 @@
 (() => {
 const A = '/exam-academy/';
 const AREAS = {
-  learn: ['Learn', [[A + '#this-week', 'This week'], [A + '#weeks', 'Ten weeks'], [A + '#subjects', 'Topic notes'], [A + '#flashcards', 'Flashcards'], [A + '#videos', 'Video lessons'], ['/jamb-skills.html', 'Reasoning and life skills']]],
+  learn: ['Learn', [[A + '#this-week', 'This week'], [A + '#clinic', 'Live clinic'], [A + '#weeks', 'Ten weeks'], [A + '#subjects', 'Topic notes'], [A + '#flashcards', 'Flashcards'], [A + '#videos', 'Video lessons'], ['/jamb-skills.html', 'Reasoning and life skills']]],
   practise: ['Practise', [[A + '#practise', 'Practice hall'], [A + '#labs', 'Virtual practicals'], ['/mock-exams.html', 'Subject mocks'], ['/exam-prep.html', 'Exam coach'], ['/mock-exams.html#daily', 'Daily challenge']]],
   cbt: ['CBT Mock', [[A + '#cbt', 'Sit a mock'], [A + '#progress', 'My progress'], [A + '#board', 'Leaderboard'], [A + '#results', 'Lesson results']]],
   tutor: ['Tutor', [[A + '#tutor', 'Get help'], ['/ai-tutor.html', 'AI Tutor'], ['/scholarship-finder.html', 'Scholarship Finder'], ['/academy.html', 'AI skills']]],

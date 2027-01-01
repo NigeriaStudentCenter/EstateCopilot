@@ -149,7 +149,7 @@ footer{background:var(--deeper);color:var(--lav);font-size:15px;padding:30px 0 4
 <section class="tint"><div class="wrap">
   <h2>What your child gets</h2>
   <div class="gets">
-    <div><h3>A live clinic every week</h3><p>Hosted by Dr. Aikeremiokha, so your child can learn the thinking behind an answer from a person.</p></div>
+    <div><h3>A live clinic every week</h3><p>Saturdays at 4pm Nigeria time with Dr. Aikeremiokha, from 9 January. Your child can send questions and watch the replay.</p></div>
     <div><h3>A lesson every week</h3><p>A short animated video and ten tasks, marked at once with the reason. Ten weeks, from 4 January. Each weekly video is under 1 MB.</p></div>
     <div><h3>Exam day, rehearsed</h3><p>A clock, a question grid and four subjects in one sitting: 180 questions in two hours. Shorter mocks too.</p></div>
     <div><h3>A list of what to fix</h3><p>After each mock the weak topics are named, with notes and questions one tap away.</p></div>
@@ -215,12 +215,12 @@ footer{background:var(--deeper);color:var(--lav);font-size:15px;padding:30px 0 4
     <li>Virtual practicals, weekly leaderboard and daily streak</li>
   </ul>
   <div class="row"><a class="btn" href="./#enrol">Enrol your child</a></div>
-  <p class="under" id="when">Week 1 begins on Monday 4 January.</p>
+  <p class="under" id="when">Week 1 begins on Monday 4 January. The first live clinic is Saturday 9 January.</p>
 </div></section>
 
 <section><div class="wrap">
   <h2>What parents ask</h2>
-  <details><summary>Is there a live teacher?</summary><p>Yes. Dr. John Aikeremiokha hosts a weekly live clinic. Enrolled families are given the day, time and how to join. The animated lessons and marked tasks can be done at any time.</p></details>
+  <details><summary>Is there a live teacher?</summary><p>Yes. Dr. John Aikeremiokha hosts a weekly live clinic. It is on Saturdays at 4pm Nigeria time, starting 9 January. Students watch on the <a href="./#clinic">Live clinic page</a> and type their questions there; only the teacher sees them. The animated lessons and marked tasks can be done at any time.</p></details>
   <details><summary>Are these real past questions?</summary><p>No. They are newly written in exam style, and many of the diagram questions are variations with different numbers. Use official past questions alongside them.</p></details>
   <details><summary>Is the thinking-skills practice the new JAMB format?</summary><p>No. JAMB has not published a format or a date. These exercises train reasoning and do not replace the subject syllabus.</p></details>
   <details><summary>Will it work on our phone without much data?</summary><p>It runs in the phone’s browser, so there is no app to install. Each weekly video is under 1 MB. A live clinic will use more.</p></details>
@@ -257,7 +257,7 @@ footer{background:var(--deeper);color:var(--lav);font-size:15px;padding:30px 0 4
   });
   /* the line under the fee stays true as the ten weeks go by */
   const week = Math.floor((Date.now() - new Date(2027, 0, 4)) / 6048e5) + 1;
-  if (week >= 1) document.getElementById('when').textContent = week <= 10 ? `Week ${week} is running now. Earlier weeks stay open.` : 'All ten weeks are open.';
+  if (week >= 1) document.getElementById('when').textContent = week <= 10 ? `Week ${week} is running now. Earlier weeks stay open. Live clinics are on Saturdays.` : 'All ten weeks are open. Live clinics are on Saturdays.';
 })();
 </script>
 </body>

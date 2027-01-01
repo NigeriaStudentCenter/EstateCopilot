@@ -124,7 +124,7 @@ pages.account = async el => {
 pages.privacy = el => {
   el.innerHTML = band(head('What we keep about you', 'Exam Academy is run by B.S.O.E LTD.')
     + `<ul><li><b>Without an account:</b> your scores and streak stay in your own browser.</li>
-      <li><b>With an account:</b> your name, email, a scrambled form of your password, your results, your streak, the classes you join, and payment references. We never see your card or bank details; Paystack handles those.</li>
+      <li><b>With an account:</b> your name, email, a scrambled form of your password, your results, your streak, the classes you join, questions you send to the live clinic (deleted when that class ends), and payment references. We never see your card or bank details; Paystack handles those.</li>
       <li><b>Who sees it:</b> your class teacher sees your name and results. The leaderboard shows your first name and the first letter of your surname.</li>
       <li><b>Under 18:</b> ask a parent or guardian before you create an account.</li>
       <li><b>Deleting it:</b> use “Delete my account” on your account page. Your results, classes and leaderboard place are removed with it.</li></ul>`);
