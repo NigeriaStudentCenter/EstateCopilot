@@ -136,7 +136,11 @@ pages.progress = async el => {
   let list = JSON.parse(localStorage.getItem('xa.sittings') || '[]'), where = 'Saved on this device. <a href="#account">Sign in</a> to keep it wherever you study.';
   if (API.token) try { list = (await API.call('history')).results; where = 'Saved on your account.'; await API.refresh(); } catch {}
   const s = Streak.now(), weak = weakTopics(list);
-  el.innerHTML = band(head('My progress', where) + `<div class="stats"><div><b>${s.n}</b><span>day streak${s.today ? '' : ' · answer something today'}</span></div><div><b>${s.best}</b><span>best streak</span></div><div><b>${list.length}</b><span>sets marked</span></div></div>`, 'deep')
+  const mocks = list.filter(r => r.kind === 'mock' || r.kind === 'custom').slice(0, 3);
+  const report = ['My Exam Academy progress', `Study streak: ${s.n} day${s.n === 1 ? '' : 's'} (best ${s.best})`, `Sets marked: ${list.length}`,
+    mocks.length ? 'Latest mocks: ' + mocks.map(r => r.score).join(', ') : 'No mock sat yet',
+    weak.length ? 'Topics to work on: ' + weak.slice(0, 3).map(w => w.k.split('|')[1]).join(', ') : ''].filter(Boolean).join('\n');
+  el.innerHTML = band(head('My progress', where) + `<div class="stats"><div><b>${s.n}</b><span>day streak${s.today ? '' : ' · answer something today'}</span></div><div><b>${s.best}</b><span>best streak</span></div><div><b>${list.length}</b><span>sets marked</span></div></div><a class="btn" href="https://wa.me/?text=${encodeURIComponent(report)}" target="_blank" rel="noopener">Send my scores to my parent on WhatsApp</a>`, 'deep')
     + band('<h2>Mock score trend</h2>' + trend(list))
     + band('<h2>Weak topics</h2>' + (weak.length ? `<div class="grid">${weak.map(w => `<a class="tile" href="${topicLink(w.k)}"><h3>${esc(w.k.split('|')[1])}</h3><p>${esc(w.k.split('|')[0])} · ${w.p}% of ${w.b} questions</p></a>`).join('')}</div>` : '<p>No weak topic yet. They appear here once you have answered a few questions in a topic and scored under 60%.</p>'), 'soft')
     + band('<h2>History</h2>' + (list.length ? `<div class="scroll"><table><tr><th>Date</th><th>What</th><th>Score</th><th>Correct</th></tr>${list.slice(0, 40).map(r => `<tr><td>${new Date(r.when).toLocaleDateString('en-GB')}</td><td>${esc(r.label)}</td><td>${esc(r.score)}</td><td>${r.of ? `${r.right} of ${r.of}` : '–'}</td></tr>`).join('')}</table></div>` : '<p>Nothing yet.</p>') + '<p class="gap"><a href="#results">Weekly lessons and subject mocks</a></p>');
