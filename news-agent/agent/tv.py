@@ -115,6 +115,25 @@ def _detect_live(channel_id: str) -> dict | None:
     return {"id": m.group(1), "title": title or "Live now"}
 
 
+def _video_title(video_id: str) -> str:
+    """The video's real title from YouTube's public oEmbed service ("" if it can't say)."""
+    try:
+        r = httpx.get("https://www.youtube.com/oembed",
+                      params={"format": "json", "url": f"https://www.youtube.com/watch?v={video_id}"}, timeout=5)
+        return str(r.json().get("title") or "")[:140] if r.status_code == 200 else ""
+    except Exception:
+        return ""
+
+
+def _detect_own_live() -> dict | None:
+    """NSA's own stream. YouTube's page often leaves the title out for data
+    centres, so viewers would only see "Live now": ask for the real one."""
+    found = _detect_live(CHANNEL_ID)
+    if found and found["title"] == "Live now":
+        found["title"] = _video_title(found["id"]) or found["title"]
+    return found
+
+
 def _cached_live(channel_id: str) -> dict | None:
     now = time.time()
     hit = _live_cache.get(channel_id)
@@ -136,7 +155,7 @@ def live() -> dict | None:
         return None
     if _VIDEO_ID.match(mode):
         return {"id": mode, "title": os.environ.get("TV_LIVE_TITLE") or "Live now"}
-    return shared_cache.cached("tv-live", LIVE_TTL, lambda: _detect_live(CHANNEL_ID))
+    return shared_cache.cached("tv-live", LIVE_TTL, _detect_own_live)
 
 
 def partner_channels() -> list[dict]:

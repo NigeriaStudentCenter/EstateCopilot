@@ -33,6 +33,9 @@
   .chip.on { background:var(--gold); border-color:var(--gold); color:var(--deep); }
   .chip.off { opacity:.4; }
   .chip .dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--red); margin-right:6px; vertical-align:1px; }
+  /* Shown to people watching another channel while NSA itself is live. */
+  #goLive { display:block; width:calc(100% - 32px); margin:0 16px 10px; border:0; border-radius:12px; padding:12px 14px; background:var(--red); color:#fff; font:inherit; font-weight:800; text-align:left; }
+  #goLive[hidden], .embed #goLive { display:none; }
   .stage { position:relative; width:100%; aspect-ratio:16/9; background:#000; }
   .stage #player, .stage iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
   #sound { position:absolute; left:12px; bottom:12px; z-index:2; border:0; border-radius:99px; padding:9px 14px; font:inherit; font-weight:700; background:rgba(0,0,0,.72); color:#fff; display:none; }
@@ -73,6 +76,7 @@
   <div class="pill" id="pill">ON AIR 24/7</div>
 </header>
 <nav class="chips" id="chips" aria-label="Channels"></nav>
+<button id="goLive" type="button" hidden></button>
 <a class="back" id="back" href="#">‹ Back to video</a>
 <div class="stage">
   <div id="player"></div>
@@ -126,6 +130,9 @@
   const store = { get: () => { try { return localStorage.getItem("nsaTvChannel"); } catch { return null; } },
                   set: (v) => { try { localStorage.setItem("nsaTvChannel", v); } catch {} } };
   let channel = new URLSearchParams(location.search).get("ch") || store.get() || "nsa";
+  // A channel remembered from an earlier visit gives way to our own live show;
+  // one picked during this visit does not (the red button offers the switch).
+  let picked = !!new URLSearchParams(location.search).get("ch");
   const partner = () => (state && state.channels || []).find((c) => c.key === channel);
 
   const clock = () => Date.now() / 1000 + skew;
@@ -159,15 +166,19 @@
     const list = [{ key: "nsa", name: "NSA TV", live: true }, ...(state && state.channels || [])];
     $("chips").innerHTML = list.map((c) =>
       '<button type="button" class="chip' + (c.key === channel ? " on" : "") + (c.live ? "" : " off") + '" data-key="' + esc(c.key) + '"' + (c.live ? "" : " disabled") + ">" +
-      (c.key !== "nsa" && c.live ? '<span class="dot"></span>' : "") + esc(c.name) + (c.live ? "" : " · off air") + "</button>").join("");
+      ((c.key !== "nsa" ? c.live : state && state.live) ? '<span class="dot"></span>' : "") + esc(c.name) + (c.live ? "" : " · off air") + "</button>").join("");
   }
+  function choose(key) { channel = key; picked = true; store.set(key); current = null; chips(); tune(); }
   $("chips").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-key]");
-    if (!b || b.disabled) return;
-    channel = b.dataset.key; store.set(channel); current = null; chips(); tune();
+    if (b && !b.disabled) choose(b.dataset.key);
   });
+  $("goLive").addEventListener("click", () => choose("nsa"));
 
   function render(w) {
+    const offer = !!(state && state.live) && channel !== "nsa";
+    $("goLive").hidden = !offer;
+    if (offer) $("goLive").textContent = "🔴 NSA is LIVE now: " + state.live.title + ". Tap to watch";
     $("pill").textContent = w && w.live ? "● LIVE" : "ON AIR 24/7";
     $("pill").className = "pill" + (w && w.live ? " live" : "");
     $("nowLabel").textContent = w && w.partner ? "Live now on " + w.partner.name : w && w.live ? "Live now" : "Now playing";
@@ -259,6 +270,8 @@
       skew = j.serverTime - (t0 + Date.now() / 1000) / 2;
       state = j;
       if (channel !== "nsa" && !(partner() && partner().live)) channel = "nsa";   // that channel went off air
+      if (state.live && !picked) channel = "nsa";
+      picked = true;   // only on opening: never pull anyone off a channel mid-programme
       chips();
       renderTicker();
       $("msg").style.display = "none";
