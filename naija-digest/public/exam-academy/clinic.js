@@ -68,7 +68,7 @@ pages.clinic = async el => {
   let shown = null, mineNow = null;
   function paint(){
     $('#next', el).textContent = when(c.at);
-    if ($('#joinset', el)) $('#joinset', el).textContent = c.join ? 'A class link is set. Ending the class clears it.' : '';
+    if ($('#joinset', el)){ $('#joinset', el).hidden = !c.join; $('#joinset', el).textContent = 'A class link is set. Ending the class clears it.'; }
     /* redrawn only when something changed, so a half-typed request is not wiped */
     const now = JSON.stringify([c.speak, c.consent, c.parent, c.join]);
     if ($('#speak', el) && mineNow !== now){ mineNow = now; $('#speak', el).innerHTML = studentHtml(c); }
