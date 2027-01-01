@@ -1,0 +1,13 @@
+/* Gives the Command Center tool pages the academy's colours and type. Loaded after each page's own styles. */
+@import url("header.css");
+html.xa-skin:root{--ground:#fff;--surface:#fff;--surface-2:#f4eeff;--raise:#e5d8ff;--ink:#1e0d42;--ink-soft:#5b4a80;--line:#d8caf2;--line-strong:#bba8e8;
+  --accent:#6d28d9;--accent-ink:#4c1d95;--ng:#6d28d9;--uk:#8b2fa8;--cam:#9d2a7c;--us:#4f3fd0;--job:#7421c9;--jur:var(--accent);
+  --flag:#b01a35;--flag-bg:#ffe1e4;--good:#17693f;--good-bg:#dff4e7;--code-bg:#f4eeff;--code-ink:#1e0d42;--tutor-bg:#f4eeff;--you-bg:#eae4fb}
+@media (prefers-color-scheme:dark){html.xa-skin:root:not([data-theme="light"]){--ground:#150a30;--surface:#1f1045;--surface-2:#2a1756;--raise:#372066;--ink:#f2ecff;--ink-soft:#c3b4e6;--line:#4a3380;--line-strong:#5b3a9e;
+  --accent:#b794ff;--accent-ink:#e5d8ff;--ng:#b794ff;--uk:#e29af0;--cam:#f29ad4;--us:#a5a0ff;--job:#cdb0ff;
+  --flag:#ff9aa6;--flag-bg:#4c1724;--good:#7fdcab;--good-bg:#173d2b;--code-bg:#2a1756;--code-ink:#f2ecff;--tutor-bg:#2a1756;--you-bg:#331a70}}
+html.xa-skin:root[data-theme="dark"]{--ground:#150a30;--surface:#1f1045;--surface-2:#2a1756;--raise:#372066;--ink:#f2ecff;--ink-soft:#c3b4e6;--line:#4a3380;--line-strong:#5b3a9e;
+  --accent:#b794ff;--accent-ink:#e5d8ff;--ng:#b794ff;--uk:#e29af0;--cam:#f29ad4;--us:#a5a0ff;--job:#cdb0ff;
+  --flag:#ff9aa6;--flag-bg:#4c1724;--good:#7fdcab;--good-bg:#173d2b;--code-bg:#2a1756;--code-ink:#f2ecff;--tutor-bg:#2a1756;--you-bg:#331a70}
+html.xa-skin body{font-family:"Source Sans 3",system-ui,sans-serif;background:var(--ground);color:var(--ink);margin:0}
+html.xa-skin body h1,html.xa-skin body h2,html.xa-skin body h3,html.xa-skin body h4{font-family:"Schibsted Grotesk",system-ui,sans-serif}

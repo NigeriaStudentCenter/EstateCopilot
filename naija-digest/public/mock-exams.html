@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Mock Exam Command Center — School exams · IELTS · Job aptitude</title>
+<title>Mock Exams · Exam Academy — School exams · IELTS · Job aptitude</title>
 <meta name="description" content="Free timed practice tests for JAMB, WAEC, NECO, GCSE, A-Level, SAT, ACT, IELTS and job aptitude, with your score by topic and every missed question explained.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⏱️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -89,12 +89,14 @@ td,th{text-align:left;padding:.4rem .5rem .4rem 0;border-bottom:1px solid var(--
 .feature b{display:block;color:var(--jur)}.feature span{font-size:.85rem;color:var(--ink-soft)}
 @media print{.mast,.tabs,.noprint,.note{display:none!important}body{background:#fff;color:#000}.box{border:none;padding:0}.miss{break-inside:avoid}}
 </style>
+<link rel="stylesheet" href="/exam-academy/skin.css?v=1">
+<script src="/exam-academy/skin.js?v=1" data-area="practise"></script>
 </head>
 <body>
 <div class="wrap">
   <header class="mast">
-    <p class="eyebrow">AI Academy for Teens · Command Center</p>
-    <h1>Mock Exam Command&nbsp;Center</h1>
+    <p class="eyebrow">Exam Academy · Mock exams</p>
+    <h1>Mock Exams</h1>
     <p class="sub">Free practice tests for Nigerian, British and American exams, IELTS and job aptitude: learn at your own pace, or race the clock. Get your score by topic and see every missed answer explained. No sign-up.</p>
     <nav class="links" aria-label="Other command centres">
       <a href="/exam-prep.html">Exam Revision coach →</a>
@@ -682,6 +684,9 @@ if (['ng','uk','us','job'].includes(wanted)){
     if (EXAMS[exam].subjects.includes(subject)){ $('#subject').value = subject; setSubject(); }
   }
 }
+const openHash = () => { if (location.hash === '#daily') $('[data-tab="daily"]').click(); };
+addEventListener('hashchange', openHash);
+openHash();
 </script>
 </body>
 </html>

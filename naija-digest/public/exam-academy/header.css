@@ -1,0 +1,20 @@
+/* The deep violet header, used by the academy and by the skinned tool pages. */
+#xa-top{display:block;background:#240f52;font-family:"Source Sans 3",system-ui,sans-serif;position:relative;z-index:30}
+#xa-top .xa-bar{display:flex;align-items:center;gap:18px;max-width:1400px;margin:auto;padding:10px max(16px,2.5vw)}
+#xa-top .xa-brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 19px/1.1 "Schibsted Grotesk",system-ui,sans-serif;white-space:nowrap}
+#xa-top .xa-brand svg{width:34px;height:34px}
+#xa-top .xa-nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+#xa-top .xa-nav a{color:#fff;text-decoration:none;padding:9px 13px;border-radius:8px;font-weight:600;font-size:16px}
+#xa-top .xa-nav a:hover{background:#45248a}
+#xa-top .xa-nav a[aria-current]{background:#b794ff;color:#240f52}
+#xa-top .xa-menu{display:none;margin-left:auto;font:600 16px "Source Sans 3",system-ui,sans-serif;background:#45248a;color:#fff;border:0;border-radius:9px;min-height:44px;padding:8px 16px;cursor:pointer}
+#xa-top .xa-sub{display:flex;gap:6px;overflow-x:auto;padding:8px max(16px,2.5vw);background:#1b0b40}
+#xa-top .xa-sub a{flex:none;color:#e5d8ff;text-decoration:none;padding:7px 13px;border-radius:99px;font-weight:600;font-size:15px}
+#xa-top .xa-sub a:hover{background:#372066}
+#xa-top .xa-sub a[aria-current]{background:#45248a;color:#fff}
+@media(max-width:700px){
+  #xa-top .xa-menu{display:block}
+  #xa-top .xa-nav{display:none;position:absolute;top:64px;left:0;right:0;background:#240f52;padding:8px 16px 16px;flex-direction:column;z-index:40}
+  #xa-top .xa-nav.open{display:flex}
+}
+@media print{#xa-top{display:none}}
