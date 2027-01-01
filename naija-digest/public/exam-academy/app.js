@@ -83,7 +83,7 @@ const pages = {
     el.innerHTML = band(`<div class="hero"><div><h1>Nothing on exam day will feel new</h1><p>A lesson every week with an animated video, self-marked practice, and a timed CBT mock with a clock, a question grid and four subjects in one sitting.</p><div class="row"><a class="btn" href="#week-${l.n}">${l.n ? 'This week’s lesson' : 'Start here'}</a><a class="btn alt" href="#cbt">Sit a timed CBT mock</a></div></div><div class="stage" id="campus"><span class="hint">Drag to turn. Tap a room to enter.</span></div></div>`, 'deep')
       + band(`<h2>What are you here to do?</h2><div class="grid">${[
         ['#weeks', 'Study', 'One hundred SS3 tasks over ten weekly lessons, each with an animated video.'],
-        ['#clinic', 'Weekly live clinic', 'Saturdays at 4pm Nigeria time with Dr. John Aikeremiokha, from 9 January.'],
+        ['#clinic', 'Weekly live clinic', 'Saturdays at 4pm Nigeria time with Dr. John Aikeremiokha, from 9 January. Paid monthly.'],
         ['#cbt', 'Sit a CBT mock', 'Four subjects, 180 questions, two hours, one clock.'],
         ['#subjects', 'Topic notes and questions', 'Key points, flashcards and questions for every topic in eight subjects.'],
         ['#labs', 'Virtual practicals', 'Physics, Chemistry, Biology and Agric experiments you can run on your phone.'],

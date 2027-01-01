@@ -30,7 +30,7 @@ pages.teach = async el => {
       <label>Slides<textarea name="text" rows="12" required placeholder="## Photosynthesis&#10;- Plants make food from carbon dioxide and water&#10;- They need light and chlorophyll&#10;? Which gas is released? | Oxygen | Nitrogen | Hydrogen | Carbon dioxide | Light splits water&#10;= Green pigment | Chlorophyll&#10;video: https://youtu.be/your-video"></textarea></label>
       <p class="small"><b>##</b> starts a slide · lines under it are points · <b>?</b> question | right answer | wrong | wrong | wrong | reason · <b>=</b> flashcard front | back · <b>video:</b> a YouTube link</p><button type="submit">Save lesson</button><p class="why" hidden></p></form></details>`)
     + (me.role === 'admin' ? band(`<h2>Academy owner</h2><h3>Teachers</h3><div id="teachers">Loading…</div>
-      <h3 class="gap">Give a student free access</h3><form id="gift" class="row"><input type="email" name="email" placeholder="Student’s email" required aria-label="Student email" style="max-width:300px"><input type="text" name="days" value="365" aria-label="Days" style="max-width:100px"><button type="submit">Give access</button></form><p class="why" id="gmsg" hidden></p>
+      <h3 class="gap">Give a student free access</h3><form id="gift" class="row"><select name="plan" aria-label="What to give" onchange="this.form.days.value = this.value === 'month' ? 30 : 365" style="max-width:200px"><option value="year">Materials</option><option value="month">Live lessons</option></select><input type="email" name="email" placeholder="Student’s email" required aria-label="Student email" style="max-width:300px"><input type="text" name="days" value="365" aria-label="Days" style="max-width:100px"><button type="submit">Give access</button></form><p class="why" id="gmsg" hidden></p>
       <h3 class="gap">Forgotten password</h3><form id="reset" class="row"><input type="email" name="email" placeholder="Account email" required aria-label="Account email" style="max-width:300px"><button type="submit">Make a new password</button></form><p class="why" id="rmsg" hidden></p>`, 'soft') : '');
 
   const form = $('#start', el);
@@ -96,7 +96,7 @@ pages.teach = async el => {
     try { const r = await API.call(action, Object.fromEntries(new FormData(ev.target))); note.className = 'why'; note.textContent = done(r); } catch (e) { note.className = 'why no'; note.textContent = e.message; }
     note.hidden = false;
   };
-  owner('#gift', '#gmsg', 'adminAccess', r => r.paidUntil ? `${r.name} has full access until ${new Date(r.paidUntil).toLocaleDateString('en-GB')}.` : `${r.name}’s extra access is removed.`);
+  owner('#gift', '#gmsg', 'adminAccess', r => { const what = r.plan === 'month' ? 'live lessons' : 'the materials'; return r.until ? `${r.name} has ${what} until ${new Date(r.until).toLocaleDateString('en-GB')}.` : `${r.name}’s access to ${what} is removed.`; });
   owner('#reset', '#rmsg', 'adminReset', r => `New password for ${r.name}: ${r.password} — give it to them and ask them to change it.`);
 };
 

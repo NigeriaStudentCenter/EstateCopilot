@@ -13,7 +13,7 @@ const first = name => String(name).trim().split(/\s+/)[0];
 const whatsapp = (r) => {
   let n = r.parent.phone.replace(/\D/g, '');
   if (/^0\d{10}$/.test(n)) n = '234' + n.slice(1);
-  const text = `Hello ${r.parent.name}. This is Dr. John Aikeremiokha of Exam Academy. ${first(r.name)} has asked to speak in our online Saturday classes, starting with "${r.topic}". ${first(r.name)} would be heard live, and it would stay in the class recording, which enrolled students can watch. May ${first(r.name)} take part? Please reply NO, YES (voice only) or YES WITH CAMERA. You can change your mind at any time.`;
+  const text = `Hello ${r.parent.name}. This is Dr. John Aikeremiokha of Exam Academy. ${first(r.name)} has asked to speak in our online Saturday classes, starting with "${r.topic}". ${first(r.name)} would be heard live, and it would stay in the class recording, which the other live-lesson students can watch. May ${first(r.name)} take part? Please reply NO, YES (voice only) or YES WITH CAMERA. You can change your mind at any time.`;
   return `https://wa.me/${n}?text=${encodeURIComponent(text)}`;
 };
 function speakerHtml(r){
@@ -36,7 +36,7 @@ function studentHtml(c){
     + (c.consent ? '' : `<label>Your parent’s name<input type="text" name="parent" maxlength="60"${c.parent ? ' placeholder="Already given. Fill in only to change it."' : ' required'}></label>
     <label>Your parent’s WhatsApp number<input type="text" inputmode="tel" autocomplete="off" name="phone" maxlength="20"${c.parent ? '' : ' required'}></label>`)
     + `<div class="row"><button type="submit">${c.speak ? 'Update my request' : 'I want to speak'}</button>${c.speak ? '<button type="button" class="alt" id="unask">Withdraw</button>' : ''}</div><p class="why no" id="sorry" hidden aria-live="polite"></p></form>
-    <p>Speaking is your choice. If you speak, your voice is in the class recording, which enrolled students can watch.</p>`;
+    <p>Speaking is your choice. If you speak, your voice is in the class recording, which the other live-lesson students can watch.</p>`;
 }
 
 pages.clinic = async el => {
@@ -46,7 +46,8 @@ pages.clinic = async el => {
 
   const intro = `<h1>Weekly live clinic</h1><p>With Dr. John Aikeremiokha. Next class: <b id="next">${when(c.at)}</b>, Nigeria time.</p>`;
   if (!c.open){
-    el.innerHTML = band(intro, 'deep') + band(`<h2>For enrolled students</h2><p>Enrolled students watch the class here, send questions while it runs and catch up with replays.</p>
+    const price = await API.catalog().then(k => '₦' + k.livePrice.toLocaleString('en-GB') + ' a month. ', () => '');
+    el.innerHTML = band(intro, 'deep') + band(`<h2>Live lessons with Dr. John</h2><p>${price}Academy students who have paid for the month watch the class here, send questions while it runs and catch up with replays.</p>
       <div class="row">${API.me ? '<a class="btn" href="#enrol">Enrol</a>' : '<a class="btn" href="#account">Sign in</a><a class="btn alt" href="#enrol">Enrol</a>'}</div>`);
     return;
   }
