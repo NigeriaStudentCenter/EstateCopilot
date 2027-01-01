@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>For Parents · Exam Academy</title>
-<meta name="description" content="Weekly lessons, timed CBT mocks and explained practice questions. ₦5,000 covers one child for a year. Try the opening lesson free.">
+<meta name="description" content="Weekly live clinics with Dr. John Aikeremiokha, lessons and timed CBT mocks. ₦5,000 covers one child for a year. Try the opening lesson free.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Past questions alone don’t teach your child how to think">
-<meta property="og:description" content="Weekly lessons, timed CBT mocks and explained practice questions. ₦5,000 a year. The opening lesson is free.">
+<meta property="og:description" content="Weekly live clinics with a UK qualified teacher, lessons and timed CBT mocks. ₦5,000 a year. The opening lesson is free.">
 <meta property="og:url" content="https://news.nigeriastudentambassador.com/exam-academy/parents.html">
 <meta property="og:image" content="https://news.nigeriastudentambassador.com/exam-academy/videos/week-0.jpg">
 <meta name="theme-color" content="#240f52">
@@ -18,7 +18,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "Source Sans 3",system-ui,sans-serif}
 h1,h2,h3{font-family:"Schibsted Grotesk",system-ui,sans-serif;line-height:1.15;margin:0 0 .5em;text-wrap:balance}
-h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.01em}h2{font-size:clamp(27px,3.8vw,40px)}h3{font-size:20px;margin-bottom:.25em}
+h1{font-size:clamp(32px,4.6vw,50px);letter-spacing:-.01em}h2{font-size:clamp(27px,3.8vw,40px)}h3{font-size:20px;margin-bottom:.25em}
 p{margin:0 0 1em;max-width:62ch}a{color:var(--violet)}
 .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
 section{padding:clamp(44px,7vw,84px) 0}
@@ -44,16 +44,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 #verdict{margin:14px 0 0}#verdict p{margin:0 0 8px}
 .strip{background:var(--deeper);color:#fff;font-weight:600}.strip ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 34px;list-style:none;margin:0 auto;padding:16px 22px}
 .strip li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-right:10px}
-.by{display:flex;gap:12px;align-items:flex-start;margin-top:22px;padding-top:18px;border-top:1px solid #ffffff2b}
+.by{display:flex;gap:14px;align-items:center;margin-bottom:22px}
 .by svg{flex:none;margin-top:3px}.hero .by p{font-size:16px;margin:0;color:#fff}
 .shots{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:22px}
 .shots figure{flex:1 0 min(72vw,260px);max-width:330px;margin:0;scroll-snap-align:start}
 .shots img{display:block;width:100%;height:auto;border-radius:22px;border:6px solid var(--deeper);background:var(--paper)}
 .shots figcaption{margin-top:12px;font-weight:700;line-height:1.35}.shots figcaption span{display:block;font-weight:400;color:var(--mute)}
+.teacher{display:grid;gap:36px;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start}
+.teacher img{display:block;width:100%;height:auto;border-radius:22px}
+.teacher figure{margin:0}.teacher figcaption{margin-top:12px;font-weight:700;line-height:1.35}.teacher figcaption span{display:block;font-weight:400;color:var(--mute)}
+.teacher blockquote{margin:0}.teacher blockquote p{font-size:20px}
+.fine{font-size:15px;color:var(--mute)}
+.by img{flex:none;width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:top}.hero .by{align-items:center}
+@media(max-width:700px){.teacher{grid-template-columns:1fr}.teacher figure{max-width:260px}}
 .two{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start}
 .big{font:800 clamp(24px,3vw,32px)/1.3 "Schibsted Grotesk",sans-serif;text-wrap:balance}
 .gets{display:grid;gap:0 44px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));margin-top:10px}
-.gets div{border-top:2px solid var(--line);padding:20px 0}.gets p{margin:0;color:var(--mute)}
+.gets div{border-top:2px solid var(--line);padding:20px 0}.gets p{margin:0;color:var(--mute)}.dark .gets div{border-color:#ffffff2b}.dark .gets p{color:var(--lav)}
 table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:16px;overflow:hidden}
 th,td{text-align:left;vertical-align:top;padding:16px 18px;border-top:1px solid var(--line);width:50%}
 thead th{border:0;font:800 19px "Schibsted Grotesk",sans-serif}thead th:first-child{background:#ece8f3;color:var(--mute)}thead th:last-child{background:var(--violet);color:#fff}
@@ -80,12 +87,12 @@ footer{background:var(--deeper);color:var(--lav);font-size:15px;padding:30px 0 4
 <main>
 <section class="dark hero"><div class="wrap">
   <div>
-    <h1>Past questions alone don’t teach your child how to think.</h1>
-    <p>Give them ten weeks of guided lessons, timed CBT mocks and more than 1,300 practice questions that show why the answer is right. Built around JAMB, and useful for WAEC and NECO revision.</p>
+    <div class="by"><img src="parents-teacher.jpg" width="58" height="58" alt="">
+      <p><b>Taught live by <a href="#teacher">Dr. John Aikeremiokha</a></b><br>UK Qualified Teacher, 20+ years · Global Nigeria Student Ambassador</p></div>
+    <h1>Past questions alone don’t teach your child how to think. Live teaching does.</h1>
+    <p>Give them a weekly live clinic with a qualified teacher, ten weeks of guided lessons, timed CBT mocks and more than 1,300 practice questions that show why the answer is right. Built around JAMB, and useful for WAEC and NECO revision.</p>
     <div class="row"><a class="btn" href="./#enrol">Enrol your child · ₦5,000 a year</a><a class="btn line" href="./#week-0">Watch the free lesson</a></div>
     <p class="under">The opening lesson needs no payment. One fee, with no automatic renewal.</p>
-    <div class="by"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f0bd45" stroke-width="2" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-      <p>From the <b>British School of Outdoor Education</b>, on the <a href="https://trcn.gov.ng/mcpd-accredited-providers" target="_blank" rel="noopener">Teachers Registration Council of Nigeria’s list</a> of accredited providers of teachers’ professional development.</p></div>
   </div>
   <div class="sheet" id="try">
     <p class="tag">Try one yourself first</p>
@@ -98,7 +105,34 @@ footer{background:var(--deeper);color:var(--lav);font-size:15px;padding:30px 0 4
   </div>
 </div></section>
 
-<div class="strip"><ul><li>JAMB-style CBT · WAEC revision</li><li>A lesson every week</li><li>Reasoning drills</li><li>Scores sent to you on WhatsApp by your child</li></ul></div>
+<div class="strip"><ul><li>UK QTS (20+ yrs)</li><li>TRCN-registered CPD trainer</li><li>Live weekly clinics</li><li>WAEC &amp; JAMB CBT</li></ul></div>
+
+<section id="teacher"><div class="wrap">
+  <h2>Taught live by Dr. John Aikeremiokha, not left to an algorithm</h2>
+  <div class="teacher">
+    <figure><img src="parents-teacher.jpg" width="600" height="800" alt="Dr. John Aikeremiokha"><figcaption>Dr. John Aikeremiokha<span>Global Nigeria Student Ambassador</span></figcaption></figure>
+    <div>
+      <blockquote>
+        <p>UK Qualified Teacher (QTS) with 20+ years helping young people raise standards, TRCN-registered CPD teacher trainer, and Global Nigeria Student Ambassador. I personally host our weekly live clinics so students learn how to think, not just how to guess.</p>
+        <p><b>Standards that travel:</b> the same focus on discipline, preparation and composure under pressure that helped shape my own family, including my son Omo Aikeremiokha, a British Champion, European Champion, and World Championship and World Games silver medallist for Great Britain, now powers the study habits and reasoning drills inside this programme.</p>
+      </blockquote>
+      <p>He has taught at Cambridge College, New City College London and Central Bedfordshire College.</p>
+      <p class="fine">Omo’s athletic titles come from separate competitive training; they are not academic results of this programme.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <h2>Leadership and impact</h2>
+  <p>Dr. Aikeremiokha’s work with young Nigerians reaches beyond the classroom.</p>
+  <div class="gets">
+    <div><h3>Return to Nigeria Initiative</h3><p>A student-led movement he launched at the Presidential Villa, Abuja, in the presence of the First Lady, Senator Oluremi Tinubu.</p></div>
+    <div><h3>On UNODC’s WhatsOn platform</h3><p>The British School of Outdoor Education’s <a href="https://whatson.unodc.org/whatson/en/joined-impact-story_-the-return-to-nigeria-initiative_-empowering-migrants-and-combating-organized-crime.html" target="_blank" rel="noopener">impact story on the initiative</a> is published there.</p></div>
+    <div><h3>Nigeria High Commission, London</h3><p>The initiative was featured in the High Commission’s news.</p></div>
+    <div><h3>Training the trainers</h3><p>Continuing professional development for teachers with TRCN, and for ECOWAS.</p></div>
+  </div>
+  <p><a href="https://bsoedu.org/impact/" target="_blank" rel="noopener">See the full record</a></p>
+</div></section>
 
 <section><div class="wrap two">
   <div>
@@ -115,11 +149,11 @@ footer{background:var(--deeper);color:var(--lav);font-size:15px;padding:30px 0 4
 <section class="tint"><div class="wrap">
   <h2>What your child gets</h2>
   <div class="gets">
+    <div><h3>A live clinic every week</h3><p>Hosted by Dr. Aikeremiokha, so your child can learn the thinking behind an answer from a person.</p></div>
     <div><h3>A lesson every week</h3><p>A short animated video and ten tasks, marked at once with the reason. Ten weeks, from 4 January. Each weekly video is under 1 MB.</p></div>
     <div><h3>Exam day, rehearsed</h3><p>A clock, a question grid and four subjects in one sitting: 180 questions in two hours. Shorter mocks too.</p></div>
     <div><h3>A list of what to fix</h3><p>After each mock the weak topics are named, with notes and questions one tap away.</p></div>
-    <div><h3>Eight subjects, topic by topic</h3><p>English, Mathematics, Physics, Chemistry, Biology, Agricultural Science, Economics and Government: notes, flashcards and questions.</p></div>
-    <div><h3>Practicals without a laboratory</h3><p>Eight virtual experiments in Physics, Chemistry, Biology and Agriculture: take readings, then answer.</p></div>
+    <div><h3>Eight subjects, topic by topic</h3><p>English, Mathematics, Physics, Chemistry, Biology, Agricultural Science, Economics and Government: notes, flashcards, questions and eight virtual practicals.</p></div>
     <div><h3>Scores you can see</h3><p>Your child can send you their streak, mock scores and weak topics on WhatsApp in one tap.</p></div>
   </div>
 </div></section>
@@ -151,6 +185,7 @@ footer{background:var(--deeper);color:var(--lav);font-size:15px;padding:30px 0 4
   <table>
     <thead><tr><th>Cramming answers</th><th>Studying in Exam Academy</th></tr></thead>
     <tbody>
+      <tr><td>Guesses, with nobody to ask</td><td>Learns with a qualified teacher in the weekly live clinic</td></tr>
       <tr><td>Remembers which option was ticked</td><td>Reads why it is right</td></tr>
       <tr><td>Revises whatever comes to hand</td><td>Works on the topics the mock shows are weak</td></tr>
       <tr><td>Meets the exam clock on the day</td><td>Has practised against it</td></tr>
@@ -173,6 +208,7 @@ footer{background:var(--deeper);color:var(--lav);font-size:15px;padding:30px 0 4
   <p class="amount">₦5,000</p>
   <p>That is under ₦14 a day. Another yearly CBT practice plan is listed at ₦7,000 (checked 1 January 2027).</p>
   <ul>
+    <li>A weekly live clinic with Dr. John Aikeremiokha</li>
     <li>All ten weekly lessons, their videos and tasks</li>
     <li>Timed CBT mocks, with weak topics after each one</li>
     <li>Notes, flashcards and explained questions for eight subjects</li>
@@ -184,10 +220,10 @@ footer{background:var(--deeper);color:var(--lav);font-size:15px;padding:30px 0 4
 
 <section><div class="wrap">
   <h2>What parents ask</h2>
-  <details><summary>Is there a live teacher?</summary><p>Not at the moment. The weekly lessons are narrated, animated videos with marked tasks. A school or lesson teacher can run any of them with their own class from a teacher account.</p></details>
+  <details><summary>Is there a live teacher?</summary><p>Yes. Dr. John Aikeremiokha hosts a weekly live clinic. Enrolled families are given the day, time and how to join. The animated lessons and marked tasks can be done at any time.</p></details>
   <details><summary>Are these real past questions?</summary><p>No. They are newly written in exam style, and many of the diagram questions are variations with different numbers. Use official past questions alongside them.</p></details>
   <details><summary>Is the thinking-skills practice the new JAMB format?</summary><p>No. JAMB has not published a format or a date. These exercises train reasoning and do not replace the subject syllabus.</p></details>
-  <details><summary>Will it work on our phone without much data?</summary><p>It runs in the phone’s browser, so there is no app to install. Each weekly video is under 1 MB.</p></details>
+  <details><summary>Will it work on our phone without much data?</summary><p>It runs in the phone’s browser, so there is no app to install. Each weekly video is under 1 MB. A live clinic will use more.</p></details>
   <details><summary>I live somewhere else. Can I still pay?</summary><p>Yes. Your child taps “Ask a parent to pay” and sends you the link on WhatsApp. You can pay by card, bank transfer or USSD.</p></details>
   <details><summary>What if we join after 4 January?</summary><p>Nothing is lost. Earlier weeks stay open, and access lasts 365 days from payment.</p></details>
 </div></section>
@@ -200,7 +236,7 @@ footer{background:var(--deeper);color:var(--lav);font-size:15px;padding:30px 0 4
 </main>
 
 <footer><div class="wrap">
-  <p>Exam Academy is run by B.S.O.E LTD, company 08938266, registered in England and Wales. It is not affiliated with or endorsed by JAMB, WAEC or NECO; those names, and UTME, belong to their owners. The reasoning and life-skills exercises are preparation only.</p>
+  <p>Exam Academy is run by B.S.O.E LTD, company 08938266, registered in England and Wales. It is not affiliated with or endorsed by JAMB, WAEC or NECO; those names, and UTME, belong to their owners. The critical-thinking and life-skills drills are preparatory while JAMB’s review remains unfinalised. Athletic titles mentioned on this page reflect separate competitive training.</p>
   <p><a href="./">Exam Academy</a><a href="./#privacy">What we keep about you</a></p>
 </div></footer>
 

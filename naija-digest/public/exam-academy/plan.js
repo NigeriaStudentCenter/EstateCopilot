@@ -8,7 +8,7 @@ const date = t => new Date(t).toLocaleDateString('en-GB', {day: 'numeric', month
 function offer(c){
   const count = c ? (Math.floor(c.counts.questions / 100) * 100).toLocaleString('en-GB') + '+ ' : '';
   const groups = [
-    ['Learn', [['Weekly lessons: a video and ten tasks', 'Ten weeks', '#weeks'], ['Topic notes', 'Every topic', '#subjects'], ['Flashcard decks', 'Every deck', '#flashcards'], ['Virtual practicals: Physics, Chemistry, Biology, Agric', '', '#labs']]],
+    ['Learn', [['Weekly lessons: video, ten tasks and a live clinic', 'Ten weeks', '#weeks'], ['Topic notes', 'Every topic', '#subjects'], ['Flashcard decks', 'Every deck', '#flashcards'], ['Virtual practicals: Physics, Chemistry, Biology, Agric', '', '#labs']]],
     ['Practise', [['Exam-style questions, every answer explained', 'Unlimited', '#subjects'], [`${count}Exam Academy questions, with diagrams`, '', '#subjects'], ['Timed CBT mocks (full and custom)', 'Unlimited', '#cbt']]],
     ['Track', [['Weak topics after each mock', '', '#progress'], ['Mock history and score trend', '', '#progress'], ['Weekly leaderboard', 'Ranked', '#board'], ['Daily streak', '', '#progress']]]];
   return `<div class="offer-head"><h2>Exam Yearly</h2><span class="pill">365 days</span></div>
@@ -28,7 +28,7 @@ pages.enrol = async el => {
   try { c = await API.catalog(); } catch (e) { el.innerHTML = band(head('Enrol', esc(e.message))); return; }
   const me = await API.refresh(), fee = '₦' + c.price.toLocaleString('en-GB'), paid = me?.paidUntil > Date.now();
   if (!c.paywall){ el.innerHTML = band(head('Enrol', 'Enrolment is not open yet. Everything in the academy is free for now.') + `<a class="btn" href="${me ? '#weeks' : '#account'}">${me ? 'Go to the weekly lessons' : 'Create your account'}</a>`); return; }
-  el.innerHTML = band(head('Enrol', `${fee} covers one student for ${c.days} days: all ten weekly lessons with their videos, every topic, mocks and practicals.`)
+  el.innerHTML = band(head('Enrol', `${fee} covers one student for ${c.days} days: all ten weekly lessons with their videos, a weekly live clinic, every topic, mocks and practicals.`)
     + `<ol class="enrol"><li><h2>Create the student’s account</h2>${me ? `<p>Done. Signed in as ${esc(me.name)}.</p>` : '<button type="button" id="make">Create account or sign in</button>'}</li>
       <li><h2>Pay ${fee}</h2>${paid ? `<p>Done. Enrolled until ${date(me.paidUntil)}.</p>` : me?.full ? '<p>Your account already has free access.</p>' : me ? '<button type="button" id="pay">Continue to payment</button><div id="payout" aria-live="polite"></div>' : '<p>After step 1.</p>'}</li>
       <li><h2>Start learning</h2><p><a href="#week-0">Opening lesson (free)</a> · <a href="#weeks">Weekly lessons</a></p></li></ol>`);
